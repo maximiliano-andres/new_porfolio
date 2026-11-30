@@ -1,7 +1,7 @@
 /* Draggable, minimizable, maximizable window that grows out of its dock icon. */
 import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { m, useMotionValue } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { SectionBoundary, WindowSkeleton } from "./SectionBoundary.jsx";
 import { AudienceToggle } from "./audience.jsx";
 import { useT } from "../app/context.js";
@@ -19,7 +19,9 @@ export function FloatingWindow({
   // Measured once on mount and again only when the slot changes or the window minimizes — never on every
   // render of the shell (each measurement is a synchronous layout read).
   const measureToDock = () => {
-    const iconEl = typeof document !== "undefined" ? document.querySelector(`[data-dock-id="${id}"]`) : null;
+    const iconEl = typeof document !== "undefined"
+      ? [...document.querySelectorAll(`[data-dock-id="${id}"]`)].find((el) => el.getBoundingClientRect().width > 0)
+      : null;
     if (!iconEl || typeof pos.left !== "number") return { x: 0, y: 40 };
     const r = iconEl.getBoundingClientRect();
     return { x: r.left + r.width / 2 - (pos.left + pos.width / 2), y: r.top + r.height / 2 - (pos.top + 80) };
@@ -93,33 +95,45 @@ export function FloatingWindow({
       {/* title bar */}
       <m.div
         onPanEnd={isMobile && switcher ? onPanEnd : undefined}
-        className="flex items-center gap-2 px-3 py-2.5 border-b select-none shrink-0"
-        style={{ borderColor: "rgba(255,255,255,0.06)", cursor: isMobile || isMaximized ? "default" : "grab", zoom: scale, touchAction: isMobile ? "pan-y" : undefined }}
+        className="flex items-center gap-2 px-3 py-2 sm:py-2.5 border-b select-none shrink-0"
+        style={{ borderColor: "rgba(255,255,255,0.08)", cursor: isMobile || isMaximized ? "default" : "grab", zoom: scale, touchAction: isMobile ? "pan-y" : undefined }}
       >
-        <div className="flex items-center gap-2.5 sm:gap-1.5 mr-1" onPointerDown={(e) => e.stopPropagation()}>
-          <button aria-label={`${t("Cerrar", "Close")} ${title}`} onClick={() => onClose(id)} className={`${dotCls} bg-[#ff5f56]`} />
-          <button aria-label={`${t("Minimizar", "Minimize")} ${title}`} onClick={() => onMinimize(id)} className={`${dotCls} bg-[#ffbd2e]`} />
-          <button aria-label={`${t("Maximizar", "Maximize")} ${title}`} onClick={() => onMaximize(id)} className={`${dotCls} bg-[#27c93f]`} />
-        </div>
-        <IconCmp size={13} style={{ color: accent }} />
+        {isMobile ? (
+          <button
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => onClose(id)}
+            aria-label={`${t("Cerrar", "Close")} ${title}`}
+            className="inline-flex items-center gap-1 min-h-[38px] px-2.5 rounded-lg border border-red-400/35 bg-red-500/15 text-red-200 active:bg-red-500/25 text-[12px] font-medium shrink-0 focus-visible:ring-2 focus-visible:ring-red-300/60 focus:outline-hidden"
+          >
+            <X size={15} />
+            <span>{t("Cerrar", "Close")}</span>
+          </button>
+        ) : (
+          <div className="flex items-center gap-1.5 mr-1" onPointerDown={(e) => e.stopPropagation()}>
+            <button aria-label={`${t("Cerrar", "Close")} ${title}`} onClick={() => onClose(id)} className={`${dotCls} bg-[#ff5f56]`} />
+            <button aria-label={`${t("Minimizar", "Minimize")} ${title}`} onClick={() => onMinimize(id)} className={`${dotCls} bg-[#ffbd2e]`} />
+            <button aria-label={`${t("Maximizar", "Maximize")} ${title}`} onClick={() => onMaximize(id)} className={`${dotCls} bg-[#27c93f]`} />
+          </div>
+        )}
+        <IconCmp size={14} className="shrink-0" style={{ color: accent }} />
         <span
-          className="text-[12.5px] font-medium text-white/85 truncate min-w-0"
+          className="text-[13px] sm:text-[12.5px] font-medium text-white/90 sm:text-white/85 truncate min-w-0"
           style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}
         >
           {title}
         </span>
-        <div className="ml-auto pl-2 shrink-0">
+        <div className="ml-auto pl-1 shrink-0">
           <AudienceToggle />
         </div>
       </m.div>
       {isMobile && switcher && !isMinimized && (
-        <div className="flex items-center justify-between gap-2 px-2 py-1 border-b border-white/[0.06] shrink-0 text-[10.5px]" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          <button onClick={() => onSwitch(switcher.prev.id)} className="inline-flex items-center gap-1 min-w-0 rounded-md px-1.5 py-1.5 text-white/65 active:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden" aria-label={`${t("Ir a", "Go to")} ${switcher.prev.label}`}>
-            <ChevronLeft size={13} className="shrink-0" /><span className="truncate">{switcher.prev.label}</span>
+        <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 border-b border-white/[0.08] shrink-0 text-[11.5px]" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+          <button onClick={() => onSwitch(switcher.prev.id)} className="inline-flex items-center gap-1 min-w-0 min-h-[38px] rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-white/80 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden" aria-label={`${t("Ir a", "Go to")} ${switcher.prev.label}`}>
+            <ChevronLeft size={15} className="shrink-0" /><span className="truncate">{switcher.prev.label}</span>
           </button>
-          <span className="shrink-0 text-white/60">{switcher.index + 1} / {switcher.total} · {t("desliza", "swipe")}</span>
-          <button onClick={() => onSwitch(switcher.next.id)} className="inline-flex items-center gap-1 min-w-0 rounded-md px-1.5 py-1.5 text-white/65 active:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden" aria-label={`${t("Ir a", "Go to")} ${switcher.next.label}`}>
-            <span className="truncate">{switcher.next.label}</span><ChevronRight size={13} className="shrink-0" />
+          <span className="shrink-0 text-white/60 text-[11px]">{switcher.index + 1}/{switcher.total}</span>
+          <button onClick={() => onSwitch(switcher.next.id)} className="inline-flex items-center gap-1 min-w-0 min-h-[38px] rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-white/80 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden" aria-label={`${t("Ir a", "Go to")} ${switcher.next.label}`}>
+            <span className="truncate">{switcher.next.label}</span><ChevronRight size={15} className="shrink-0" />
           </button>
         </div>
       )}

@@ -2,7 +2,7 @@
    and composes the components, windows and overlays from the modules below. */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, m, MotionConfig } from "framer-motion";
-import { BookOpen, Code2, Compass, Cpu, FileText, FolderGit2, Github, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { BookOpen, Code2, Compass, Cpu, FileText, FolderGit2, Github, HelpCircle, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { BootScreen } from "../components/BootScreen.jsx";
 import { CircuitBackground } from "../components/CircuitBackground.jsx";
 import { Dock } from "../components/Dock.jsx";
@@ -13,7 +13,7 @@ import { TopBar } from "../components/TopBar.jsx";
 import { AudienceSwap } from "../components/audience.jsx";
 import { AudienceContext, LangContext, SystemContext } from "./context.js";
 import { AUDIENCES, NOTIFICATION_MESSAGES, PROFILE_NOTIFICATION } from "../data/shell.js";
-import { ACHIEVEMENTS, ALL_ITEMS, AUTO_TOUR, DOCK_ITEMS, EXTRA_ITEMS, PROJECT_WIN_WIDTH, WINDOW_ALIASES, WINDOW_CIRCUIT, itemLabel, loc } from "../data/system.js";
+import { ACHIEVEMENTS, ALL_ITEMS, AUTO_TOUR, DOCK_ITEMS, EXTRA_ITEMS, PROJECT_WIN_WIDTH, WINDOW_ALIASES, WINDOW_CIRCUIT, itemDesc, itemLabel, loc } from "../data/system.js";
 import { centeredPos, corePosition, deskArea, dockSpaceFor, isCompactViewport, makeInitialWindows, maximizedPos, tileWindows, uiScaleFor } from "./layout.js";
 import { circuit } from "../lib/circuitStore.js";
 import { sound } from "../lib/sound.js";
@@ -48,6 +48,7 @@ const loadMotionFeatures = () =>
 const CommandPalette = lazyWithRetry(() => importWithRetry(() => import("../overlays/CommandPalette.jsx")).then((m) => m.CommandPalette));
 const CoachTour = lazyWithRetry(() => importWithRetry(() => import("../overlays/CoachTour.jsx")).then((m) => m.CoachTour));
 const CoreMenu = lazyWithRetry(() => importWithRetry(() => import("../overlays/CoreMenu.jsx")).then((m) => m.CoreMenu));
+const ButtonGuideModal = lazyWithRetry(() => importWithRetry(() => import("../overlays/ButtonGuideModal.jsx")).then((m) => m.ButtonGuideModal));
 
 // project catalogue for the detail window: fetched on demand, kept once loaded
 let projectLookup = null;
@@ -131,6 +132,7 @@ export default function PolyglotPortfolio() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [coachOpen, setCoachOpen] = useState(false);
   const [coreOpen, setCoreOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   // overlays mount on first use and then stay mounted, so their exit animations keep working
   const paletteMounted = useRef(false);
   const coachMounted = useRef(false);
@@ -495,6 +497,7 @@ export default function PolyglotPortfolio() {
     setCoachOpen(false);
     setPaletteOpen(false);
     setCoreOpen(false);
+    setGuideOpen(false);
     setAutoTour({ steps: AUTO_TOUR[audienceRef.current], i: 0, playing: true });
   }, []);
   const stopAutoTour = useCallback(() => setAutoTour(null), []);
@@ -524,14 +527,15 @@ export default function PolyglotPortfolio() {
       // e.key can be missing on synthetic keydowns (Chrome's autofill)
       if ((e.ctrlKey || e.metaKey) && e.key?.toLowerCase() === "k") {
         e.preventDefault();
-        // one modal at a time: CORE closes (the palette's commands open windows that CORE would cover)
+        // one modal at a time: CORE and guide close (the palette's commands open windows they would cover)
         setCoreOpen(false);
+        setGuideOpen(false);
         setPaletteOpen((o) => !o);
         unlock("shortcut");
         return;
       }
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName) || e.target?.isContentEditable;
-      if (typing || paletteOpen || coachOpen || coreOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (typing || paletteOpen || coachOpen || coreOpen || guideOpen || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "Escape") {
         if (autoTour) return stopAutoTour();
         const open = Object.entries(windows).filter(([, w]) => w.open && !w.minimized).map(([id, w]) => ({ id, z: w.z }));
@@ -553,7 +557,7 @@ export default function PolyglotPortfolio() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [booted, paletteOpen, coachOpen, coreOpen, autoTour, windows, projectWin, singleKeys, unlock, toggleWindow, closeWindow, closeProject, stopAutoTour, startCoachTour]);
+  }, [booted, paletteOpen, coachOpen, coreOpen, guideOpen, autoTour, windows, projectWin, singleKeys, unlock, toggleWindow, closeWindow, closeProject, stopAutoTour, startCoachTour]);
 
   const hr = audience === "rrhh";
   const toggleFromDock = useCallback((id) => { setCoreOpen(false); toggleWindow(id); }, [toggleWindow]);
@@ -578,9 +582,9 @@ export default function PolyglotPortfolio() {
       default: return null;
     }
   };
-  const dockItems = useMemo(() => DOCK_ITEMS.map((it) => ({ ...it, label: itemLabel(it, hr, lang) })), [hr, lang]);
+  const dockItems = useMemo(() => DOCK_ITEMS.map((it) => ({ ...it, label: itemLabel(it, hr, lang), desc: itemDesc(it, hr, lang) })), [hr, lang]);
   const allItems = useMemo(
-    () => [...dockItems, ...EXTRA_ITEMS.map((it) => ({ ...it, label: itemLabel(it, hr, lang) }))],
+    () => [...dockItems, ...EXTRA_ITEMS.map((it) => ({ ...it, label: itemLabel(it, hr, lang), desc: itemDesc(it, hr, lang) }))],
     [dockItems, hr, lang]
   );
 
@@ -652,6 +656,7 @@ export default function PolyglotPortfolio() {
     { id: "badges", group: G.experiences, label: t("Insignias y progreso", "Badges and progress"), Icon: Trophy, color: HR_ACCENT, keywords: "logros progreso achievements explorar badges", action: () => openWindow("badges") },
     { id: "autotour", group: G.experiences, label: t("Recorrido guiado de 60 segundos", "60-second guided walkthrough"), Icon: Route, color: HR_ACCENT, keywords: "tour presentacion resumen rapido walkthrough", action: startAutoTour },
     { id: "coach", group: G.experiences, label: t("Tour por la interfaz", "Interface tour"), Icon: Compass, hint: singleKeys ? "?" : undefined, keywords: "ayuda help guia tutorial como funciona", action: startCoachTour },
+    { id: "button-guide", group: G.experiences, label: t("Guía específica de cada botón", "Button-by-button guide"), Icon: HelpCircle, color: CORE, keywords: "guia botones ayuda manual controles como usar button guide help", action: () => setGuideOpen(true) },
     { id: "core", group: G.experiences, label: t("Centro de control CORE", "CORE control center"), Icon: Hexagon, keywords: "nucleo menu modulos modules", action: openCore },
     {
       id: "mode", group: G.prefs, label: hr ? t("Cambiar a perfil TI (técnico)", "Switch to Tech profile") : t("Cambiar a perfil RRHH (negocio)", "Switch to HR profile (plain language)"),
@@ -704,6 +709,7 @@ export default function PolyglotPortfolio() {
         progress={progress}
         onPalette={() => setPaletteOpen(true)}
         onBadges={() => openWindow("badges")}
+        onGuide={() => setGuideOpen(true)}
         soundOn={soundOn}
         onToggleSound={() => setSoundOn(!soundOn)}
       />
@@ -809,7 +815,7 @@ export default function PolyglotPortfolio() {
         </AnimatePresence>
       </div>
 
-      {booted && <Dock items={dockItems} windows={windows} onToggle={toggleFromDock} scale={uiScale} shortcuts={singleKeys} />}
+      {booted && <Dock items={dockItems} windows={windows} onToggle={toggleFromDock} onOpenMenu={openCore} hr={hr} scale={uiScale} shortcuts={singleKeys} />}
 
       <AnimatePresence>
         {coreOpen && (
@@ -821,7 +827,35 @@ export default function PolyglotPortfolio() {
                 origin={core}
                 area={area}
                 items={allItems}
+                isMobile={isMobile}
+                windows={windows}
+                progress={progress}
+                soundOn={soundOn}
+                onPalette={() => setPaletteOpen(true)}
+                onBadges={() => openWindow("badges")}
+                onToggleSound={() => setSoundOn(!soundOn)}
+                onGuide={() => setGuideOpen(true)}
                 onPick={(id) => { setCoreOpen(false); openWindow(id); }}
+              />
+            </Suspense>
+          </SectionBoundary>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {guideOpen && (
+          <SectionBoundary key="button-guide" name="button-guide" silent resetKey={guideOpen}>
+            <Suspense fallback={null}>
+              <ButtonGuideModal
+                open={guideOpen}
+                onClose={() => setGuideOpen(false)}
+                items={allItems}
+                onOpenWindow={(id) => openWindow(id)}
+                onOpenCore={openCore}
+                onOpenPalette={() => setPaletteOpen(true)}
+                onToggleSound={() => setSoundOn(!soundOn)}
+                onStartAutoTour={startAutoTour}
+                onStartCoachTour={startCoachTour}
               />
             </Suspense>
           </SectionBoundary>
@@ -869,7 +903,7 @@ export default function PolyglotPortfolio() {
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: 100 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed bottom-[66px] sm:bottom-auto sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[400px] short:w-[330px] short:max-h-[calc(100dvh-150px)] short:overflow-y-auto rounded-xl border p-3 sm:p-4 short:p-3 pointer-events-auto flex items-start gap-3 sm:gap-4 shadow-2xl select-none"
+            className="fixed bottom-[80px] sm:bottom-auto sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[400px] short:w-[330px] short:max-h-[calc(100dvh-150px)] short:overflow-y-auto rounded-xl border p-3 sm:p-4 short:p-3 pointer-events-auto flex items-start gap-3 sm:gap-4 shadow-2xl select-none"
             style={{
               zoom: uiScale,
               // opaque enough that a backdrop blur would be invisible: skipping it saves a re-blur per frame (BG-1)

@@ -39,15 +39,15 @@ export function AutoTourBar({ tour, bottom, onNext, onTogglePlay, onStop }) {
           {tour.i + 1}/{tour.steps.length}
         </span>
         <p className="flex-1 min-w-0 text-[12px] sm:text-[12.5px] text-white/85 leading-5" aria-live="polite">{loc(step, "text", lang)}</p>
-        <div className="flex items-center gap-1 shrink-0">
-          <button onClick={onTogglePlay} aria-label={tour.playing ? t("Pausar recorrido", "Pause walkthrough") : t("Reanudar recorrido", "Resume walkthrough")} className="w-8 h-8 rounded-md flex items-center justify-center text-white/70 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
-            {tour.playing ? <Pause size={14} /> : <Play size={14} />}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button onClick={onTogglePlay} aria-label={tour.playing ? t("Pausar recorrido", "Pause walkthrough") : t("Reanudar recorrido", "Resume walkthrough")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
+            {tour.playing ? <Pause size={16} /> : <Play size={16} />}
           </button>
-          <button onClick={onNext} aria-label={t("Siguiente paso", "Next step")} className="w-8 h-8 rounded-md flex items-center justify-center text-white/70 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
-            <SkipForward size={14} />
+          <button onClick={onNext} aria-label={t("Siguiente paso", "Next step")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
+            <SkipForward size={16} />
           </button>
-          <button onClick={onStop} aria-label={t("Terminar recorrido", "End walkthrough")} className="w-8 h-8 rounded-md flex items-center justify-center text-white/70 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
-            <X size={14} />
+          <button onClick={onStop} aria-label={t("Terminar recorrido", "End walkthrough")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-red-400/25 bg-red-500/10 flex items-center justify-center text-red-200 hover:bg-red-500/20 active:scale-95 focus-visible:ring-2 focus-visible:ring-red-300/50 focus:outline-hidden">
+            <X size={16} />
           </button>
         </div>
       </div>

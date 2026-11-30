@@ -7,12 +7,14 @@ import { useLang, useT } from "../app/context.js";
 import { loc } from "../data/system.js";
 
 const COACH_STEPS = [
-  { target: '[data-tour="dock"]', title: "Tu barra de navegación", titleEn: "Your navigation bar", text: "Cada ícono abre una sección como una ventana. Tócalo de nuevo para minimizarla.", textEn: "Each icon opens a section as a window. Tap it again to minimize it." },
+  { target: '[data-tour="dock"]', title: "Tu barra de navegación", titleEn: "Your navigation bar", text: "Cada botón abre una sección como una ventana. En móvil tienes accesos directos con nombre y el botón central Menú.", textEn: "Each button opens a section as a window. On mobile you have labeled shortcuts plus the center Menu button." },
+  { target: '[data-tour="core-mobile"]', title: "Menú completo (14 módulos)", titleEn: "Full menu (14 modules)", text: "Toca Menú para ver todas las secciones con su descripción, además de Buscar, Insignias y Sonido.", textEn: "Tap Menu to see every section with its description, plus Search, Badges and Sound." },
   { target: '[data-tour="audience"]', title: "Dos formas de leer", titleEn: "Two ways to read", text: "TI muestra el detalle técnico; RRHH lo explica en lenguaje de negocio. Cámbialo cuando quieras.", textEn: "Tech shows the technical detail; HR explains it in business terms. Switch anytime." },
   { target: '[data-tour="lang"]', title: "Español o inglés", titleEn: "Spanish or English", text: "Todo el portafolio está disponible en ambos idiomas.", textEn: "The whole portfolio is available in both languages." },
   { target: '[data-tour="core"]', title: "El núcleo CORE", titleEn: "The CORE hub", text: "Es el centro de control del sistema: tócalo para ver todos los módulos a la vez.", textEn: "The system's control center: tap it to see every module at once." },
   { target: '[data-tour="palette"]', title: "Busca lo que quieras", titleEn: "Search for anything", text: "Escribe «contacto», «hobbies» o «simulador» y llega directo. Con teclado: Ctrl + K.", textEn: "Type “contact”, “hobbies” or “simulator” and go straight there. Keyboard: Ctrl + K." },
   { target: '[data-tour="progress"]', title: "Explora y gana insignias", titleEn: "Explore and earn badges", text: "Tu avance se guarda aquí. ¿Llegarás al 100%?", textEn: "Your progress is saved here. Can you reach 100%?" },
+  { target: '[data-tour="guide"]', title: "Guía de cada botón", titleEn: "Guide to every button", text: "¿Dudas sobre para qué sirve un botón? Toca Guía cuando quieras para ver la explicación y probarlo.", textEn: "Unsure what a button does? Tap Guide anytime to read what it does and try it." },
 ];
 
 export function CoachTour({ open, onClose, onFinish }) {
@@ -93,21 +95,21 @@ export function CoachTour({ open, onClose, onFinish }) {
         <div className="text-[14px] font-semibold text-white mb-1" style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}>{loc(step, "title", lang)}</div>
         <p className="text-[12.5px] text-white/70 leading-5">{loc(step, "text", lang)}</p>
         <div className="flex items-center justify-between gap-2 mt-4">
-          <button onClick={onClose} className="text-[11.5px] text-white/65 hover:text-white px-1 py-1.5 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden rounded-sm">
+          <button onClick={onClose} className="min-h-[40px] text-[12px] text-white/70 hover:text-white px-2 py-2 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden rounded-lg">
             {t("Saltar tour", "Skip tour")}
           </button>
           <div className="flex gap-2">
             <button
               onClick={() => setI((n) => n - 1)}
               disabled={i === 0}
-              className="rounded-md border border-white/15 px-3 py-1.5 text-[12px] text-white/75 disabled:opacity-40 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+              className="min-h-[40px] rounded-lg border border-white/15 px-3.5 py-2 text-[12.5px] text-white/80 disabled:opacity-40 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
             >
               {t("Atrás", "Back")}
             </button>
             <button
               data-autofocus
               onClick={() => (last ? onFinish() : setI((n) => n + 1))}
-              className="rounded-md px-3 py-1.5 text-[12px] font-medium focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+              className="min-h-[40px] rounded-lg px-4 py-2 text-[12.5px] font-semibold focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
               style={{ background: CORE, color: "#05070b" }}
             >
               {last ? t("¡Listo!", "Done!") : t("Siguiente", "Next")}

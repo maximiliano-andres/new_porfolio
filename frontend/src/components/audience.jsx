@@ -6,10 +6,10 @@ import { useAudience, useLang } from "../app/context.js";
 import { AUDIENCES, LANGUAGES } from "../data/shell.js";
 import { loc } from "../data/system.js";
 
-/* Fitts, top bar only (`edge`): each 24px segment's hit area (an invisible ::after) reaches up to the screen edge
-   (11px above it) and 5px down, stopping where windows start (y = 40px on phones). Segments touch each other, so
-   their areas never grow sideways. Not used in window title bars or the hero, where there is no edge to lean on. */
-const EDGE_HIT = "after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-[5px]";
+/* Fitts, top bar only (`edge`): each segment's hit area (an invisible ::after) reaches up to the screen edge
+   and down to where windows start. Segments touch each other, so their areas never grow sideways.
+   Not used in window title bars or the hero, where there is no edge to lean on. */
+const EDGE_HIT = "after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-2";
 
 /* radiogroup with a roving tabindex: one Tab stop, arrow keys switch the profile (WAI-ARIA radio pattern) */
 export function AudienceToggle({ variant = "compact", edge = false }) {
@@ -32,7 +32,7 @@ export function AudienceToggle({ variant = "compact", edge = false }) {
       ref={groupRef}
       role="radiogroup"
       aria-label={lang === "en" ? "Content profile" : "Lenguaje del contenido"}
-      className="inline-flex items-center shrink-0 rounded-full border border-white/10 bg-black/40 p-0.5"
+      className="inline-flex items-center shrink-0 rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 p-0.5"
       onPointerDown={(e) => e.stopPropagation()}
       onKeyDown={onKeyDown}
     >
@@ -47,7 +47,7 @@ export function AudienceToggle({ variant = "compact", edge = false }) {
             tabIndex={active ? 0 : -1}
             title={loc(a, "hint", lang)}
             onClick={() => setAudience(a.id)}
-            className={`relative inline-flex items-center rounded-full font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden ${edge ? EDGE_HIT : ""} ${long ? "gap-1.5 px-3.5 py-1.5 text-[12px]" : "gap-1 px-2.5 py-[7px] text-[10px] leading-none"
+            className={`relative inline-flex items-center rounded-full font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden ${edge ? EDGE_HIT : ""} ${long ? "gap-1.5 px-4 py-2 text-[12.5px]" : "gap-1 px-3 sm:px-2.5 py-2 sm:py-[7px] text-[11px] sm:text-[10px] leading-none"
               }`}
             style={{ color: active ? "#05070b" : "rgba(255,255,255,0.68)", fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}
           >
@@ -86,7 +86,7 @@ export function LangToggle({ className = "", edge = false }) {
       ref={groupRef}
       role="radiogroup"
       aria-label={lang === "en" ? "Language" : "Idioma"}
-      className={`inline-flex items-center shrink-0 rounded-full border border-white/10 bg-black/40 p-0.5 ${className}`}
+      className={`inline-flex items-center shrink-0 rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 p-0.5 ${className}`}
       onPointerDown={(e) => e.stopPropagation()}
       onKeyDown={onKeyDown}
     >
@@ -103,7 +103,7 @@ export function LangToggle({ className = "", edge = false }) {
             tabIndex={active ? 0 : -1}
             title={l.name}
             onClick={() => setLang(l.id)}
-            className={`relative rounded-full px-2 py-[7px] text-[10px] leading-none font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden ${edge ? EDGE_HIT : ""}`}
+            className={`relative rounded-full px-2.5 sm:px-2 py-2 sm:py-[7px] text-[11px] sm:text-[10px] leading-none font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden ${edge ? EDGE_HIT : ""}`}
             style={{
               color: active ? "#05070b" : "rgba(255,255,255,0.68)",
               background: active ? "rgba(255,255,255,0.85)" : "transparent",

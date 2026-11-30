@@ -34,17 +34,17 @@ export function isCompactViewport({ width, height }) {
 }
 
 /* dock size follows the `sm` breakpoint (viewport width), not the compact flag:
-   36px buttons + padding below 640px, 44px buttons + padding above; plus its bottom offset.
+   64px ergonomic labeled bar + 8px offset below 640px; 62px icon dock + 16px offset above.
    CSS `zoom` on the dock scales both its height and its `bottom` offset. */
 export function dockSpaceFor({ width }, scale) {
   const wide = width >= 640;
-  return ((wide ? 62 : 50) + (wide ? 16 : 8)) * scale;
+  return ((wide ? 62 : 64) + (wide ? 16 : 8)) * scale;
 }
 
 /* extraBottom: room reserved above the dock (e.g. the guided-tour narration bar) */
 export function deskArea(size, compact, scale, extraBottom = 0) {
   const { width, height } = size;
-  const top = compact ? 40 : Math.round(48 * scale);
+  const top = compact ? 54 : Math.round(48 * scale);
   const bottom = Math.round(dockSpaceFor(size, scale) + (compact ? 8 : TILE_GAP) + extraBottom);
   const padX = compact ? 8 : 16;
   return {

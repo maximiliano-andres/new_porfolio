@@ -1,12 +1,12 @@
-/* Top bar: live-ish system metrics, exploration progress, search, sound and profile toggle. */
+/* Top bar: live-ish system metrics, exploration progress, search, guide, sound and profile toggle. */
 import { useCallback, useEffect, useState } from "react";
-import { Cpu, Gauge, Github, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
+import { Cpu, Gauge, Github, HelpCircle, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
 import { AudienceToggle, LangToggle } from "./audience.jsx";
 import { useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
 
 /* metrics follow what the visitor does: every open window is a "process" that adds load */
-export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBadges, soundOn, onToggleSound }) {
+export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBadges, onGuide, soundOn, onToggleSound }) {
   const loadFor = useCallback((n) => ({
     cpu: Math.min(96, 6 + n * 9 + Math.round(Math.random() * 5)),
     mem: Math.min(94, 18 + n * 6 + Math.round(Math.random() * 3)),
@@ -32,10 +32,10 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBa
       <span className="text-[10.5px] tabular-nums" style={{ color }}>{val}{unit}</span>
     </div>
   );
-  /* Fitts: 28px buttons whose hit area (invisible ::after) reaches the top edge of the screen (9px above them), goes
-     3px down (to y = 40px, where windows start on phones) and fills half the gap to each neighbour
-     (gap-1.5 = 6px → 3px, sm:gap-2.5 = 10px → 5px) */
-  const iconBtn = "relative inline-flex items-center justify-center gap-1.5 h-7 min-w-[28px] rounded-full border border-white/10 bg-black/40 px-2 text-white/70 hover:text-white hover:border-white/25 transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
+  /* Fitts: desktop 28px pills / mobile 36px+ pills whose invisible ::after hit area reaches the top edge
+     of the screen and fills half the gap to each neighbour without overlapping */
+  const iconBtn = "relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-7 min-w-[36px] sm:min-w-[28px] rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 px-2.5 sm:px-2 text-white/80 sm:text-white/70 hover:text-white hover:border-white/30 transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-2 sm:after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
+  const guideBtn = "relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-7 rounded-full border border-cyan-400/40 bg-cyan-400/12 px-3 sm:px-2.5 text-[11.5px] sm:text-[10.5px] font-medium text-cyan-200 hover:bg-cyan-400/20 hover:border-cyan-300/60 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-2 sm:after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
   // GitHub / LinkedIn (desktop): same reach to the top edge. Their -m-1.5 already makes the two boxes touch,
   // so their areas don't grow sideways
   const socialHit = "relative after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-[3px]";
@@ -43,10 +43,19 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBa
   return (
     <div
       className="fixed top-0 inset-x-0 z-[90] flex items-center justify-between gap-2 px-3 sm:px-6 py-2 pointer-events-none"
-      style={{ zoom: scale, background: "linear-gradient(to bottom, rgba(5,7,11,0.75), transparent)" }}
+      style={{ zoom: scale, background: "linear-gradient(to bottom, rgba(5,7,11,0.86), rgba(5,7,11,0.35) 75%, transparent)" }}
     >
-      <div className="flex items-center gap-3 pointer-events-auto min-w-0">
-
+      <div className="flex items-center gap-2 pointer-events-auto min-w-0">
+        <button
+          data-tour="guide"
+          onClick={onGuide}
+          className={guideBtn}
+          aria-label={t("Abrir guía de botones y controles", "Open button and controls guide")}
+          title={t("Guía de botones: qué hace cada control", "Button guide: what every control does")}
+        >
+          <HelpCircle size={14} className="shrink-0" style={{ color: CORE }} />
+          <span style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>{t("Guía", "Guide")}</span>
+        </button>
       </div>
       <div data-live className="hidden lg:flex items-center gap-4 pointer-events-auto" title={t("Carga simulada: cada ventana abierta es un proceso", "Simulated load: every open window is a process")}>
         {item(Cpu, "CPU", stats.cpu, "%", LANG.python.c2)}
@@ -55,19 +64,19 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBa
         {item(Zap, "PROC", openCount, "", CORE)}
         {item(ShieldCheck, "TLS", "OK", "", CORE)}
       </div>
-      <div className="flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto shrink-0">
-        <button data-live data-tour="progress" onClick={onBadges} className={iconBtn} aria-label={t(`Exploración ${progress}%. Ver insignias`, `Explored ${progress}%. View badges`)} title={t("Progreso de exploración e insignias", "Exploration progress and badges")}>
+      <div className="flex items-center gap-2 sm:gap-2.5 pointer-events-auto shrink-0">
+        <button data-live data-tour="progress" onClick={onBadges} className={`hidden sm:inline-flex ${iconBtn}`} aria-label={t(`Exploración ${progress}%. Ver insignias`, `Explored ${progress}%. View badges`)} title={t("Progreso de exploración e insignias", "Exploration progress and badges")}>
           <Trophy size={13} style={{ color: HR_ACCENT }} />
           <span className="hidden sm:block w-10 h-1 rounded-full bg-white/10 overflow-hidden">
             <span className="block h-full rounded-full transition-[width] duration-700" style={{ width: `${progress}%`, background: HR_ACCENT }} />
           </span>
           <span className="text-[10px] tabular-nums" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>{progress}%</span>
         </button>
-        <button data-tour="palette" onClick={onPalette} className={iconBtn} aria-label={t("Buscar o ejecutar un comando", "Search or run a command")} aria-keyshortcuts="Control+K Meta+K" title={t("Buscar (Ctrl+K)", "Search (Ctrl+K)")}>
+        <button data-tour="palette" onClick={onPalette} className={`hidden sm:inline-flex ${iconBtn}`} aria-label={t("Buscar o ejecutar un comando", "Search or run a command")} aria-keyshortcuts="Control+K Meta+K" title={t("Buscar (Ctrl+K)", "Search (Ctrl+K)")}>
           <Search size={13} />
           {!import.meta.env.SSR && <kbd className="hidden md:inline text-[9.5px] text-white/60" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>{isMac ? "⌘K" : "Ctrl K"}</kbd>}
         </button>
-        <button data-live onClick={onToggleSound} className={iconBtn} aria-pressed={soundOn} aria-label={soundOn ? t("Desactivar sonidos", "Turn sounds off") : t("Activar sonidos", "Turn sounds on")} title={soundOn ? t("Sonidos activados", "Sounds on") : t("Sonidos desactivados", "Sounds off")}>
+        <button data-live onClick={onToggleSound} className={`hidden sm:inline-flex ${iconBtn}`} aria-pressed={soundOn} aria-label={soundOn ? t("Desactivar sonidos", "Turn sounds off") : t("Activar sonidos", "Turn sounds on")} title={soundOn ? t("Sonidos activados", "Sounds on") : t("Sonidos desactivados", "Sounds off")}>
           {soundOn ? <Volume2 size={13} style={{ color: CORE }} /> : <VolumeX size={13} />}
         </button>
         <div data-tour="lang"><LangToggle edge /></div>

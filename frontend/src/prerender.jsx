@@ -39,11 +39,11 @@ export function renderShell() {
             </div>
           ))}
         </div>
-        {/* the dock looks the same for both audiences (only its accessible labels differ); one per language */}
-        {LANGS.map((lang) => (
-          <div key={lang} data-shell-hero data-shell-lang={lang}>
-            {withAudience("ti", (
-              <Dock items={DOCK_ITEMS.map((it) => ({ ...it, label: itemLabel(it, false, lang) }))} windows={makeInitialWindows()} onToggle={noop} scale="var(--ui-scale, 1)" />
+        {/* the mobile dock adapts its first tab to the active audience (Proyectos vs RRHH), so render per variant */}
+        {VARIANTS.map(({ lang, audience: a }) => (
+          <div key={`dock-${lang}-${a}`} data-shell={a} data-shell-hero data-shell-lang={lang}>
+            {withAudience(a, (
+              <Dock items={DOCK_ITEMS.map((it) => ({ ...it, label: itemLabel(it, a === "rrhh", lang) }))} windows={makeInitialWindows()} onToggle={noop} hr={a === "rrhh"} scale="var(--ui-scale, 1)" />
             ), lang)}
           </div>
         ))}

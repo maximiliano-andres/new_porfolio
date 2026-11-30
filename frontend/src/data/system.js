@@ -33,24 +33,24 @@ export const WINDOW_CIRCUIT = {
 /* `hrLabel`: window/dock name shown in RRHH mode (falls back to `label`).
    Nine items at most: the dock must fit a 320 px screen and the 1–9 shortcuts. */
 export const DOCK_ITEMS = [
-  { id: "about", label: "Sobre mí", labelEn: "About me", IconCmp: User, accent: CORE, width: 560 },
-  { id: "hr", label: "Para RRHH", labelEn: "For recruiters", IconCmp: Users, accent: HR_ACCENT, width: 700 },
-  { id: "skills", label: "Skills", labelEn: "Skills", hrLabel: "Competencias", hrLabelEn: "Strengths", IconCmp: Code2, accent: LANG.python.c1, width: 720 },
-  { id: "projects", label: "Proyectos", labelEn: "Projects", hrLabel: "Logros", hrLabelEn: "Achievements", IconCmp: FolderGit2, accent: LANG.node.c1, width: 680 },
-  { id: "experience", label: "Experiencia", labelEn: "Experience", hrLabel: "Trayectoria", hrLabelEn: "Career", IconCmp: Briefcase, accent: LANG.java.c1, width: 620 },
-  { id: "education", label: "Formación", labelEn: "Education", IconCmp: GraduationCap, accent: LANG.python.c2, width: 600 },
-  { id: "hobbies", label: "Hobbies", labelEn: "Hobbies", IconCmp: Mountain, accent: "#38bdf8", width: 680 },
-  { id: "contact", label: "Contacto", labelEn: "Contact", IconCmp: Mail, accent: LANG.node.c2, width: 480 },
-  { id: "terminal", label: "Terminal.exe", labelEn: "Terminal.exe", IconCmp: Terminal, accent: LANG.node.c1, width: 580 },
+  { id: "about", label: "Sobre mí", labelEn: "About me", desc: "Perfil profesional y forma de trabajo", descEn: "Professional profile and work style", IconCmp: User, accent: CORE, width: 560 },
+  { id: "hr", label: "Para RRHH", labelEn: "For recruiters", desc: "Resumen ejecutivo, disponibilidad y vCard", descEn: "Executive summary, availability and vCard", IconCmp: Users, accent: HR_ACCENT, width: 700 },
+  { id: "skills", label: "Skills", labelEn: "Skills", hrLabel: "Competencias", hrLabelEn: "Strengths", desc: "Tecnologías usadas con evidencia por proyecto", descEn: "Technologies backed by project evidence", hrDesc: "Capacidades clave en lenguaje de negocio", hrDescEn: "Core strengths in plain business language", IconCmp: Code2, accent: LANG.python.c1, width: 720 },
+  { id: "projects", label: "Proyectos", labelEn: "Projects", hrLabel: "Logros", hrLabelEn: "Achievements", desc: "Casos de estudio con métricas reales", descEn: "Case studies with measured metrics", hrDesc: "Resultados concretos y ahorro medido", hrDescEn: "Concrete outcomes and measured savings", IconCmp: FolderGit2, accent: LANG.node.c1, width: 680 },
+  { id: "experience", label: "Experiencia", labelEn: "Experience", hrLabel: "Trayectoria", hrLabelEn: "Career", desc: "Línea de tiempo laboral y académica", descEn: "Combined work and academic timeline", IconCmp: Briefcase, accent: LANG.java.c1, width: 620 },
+  { id: "education", label: "Formación", labelEn: "Education", desc: "Estudios, certificaciones y aprendizaje actual", descEn: "Degrees, certifications and current study", IconCmp: GraduationCap, accent: LANG.python.c2, width: 600 },
+  { id: "hobbies", label: "Hobbies", labelEn: "Hobbies", desc: "Natación, MTB y estudio con mini-juegos", descEn: "Swimming, MTB and learning with mini-games", IconCmp: Mountain, accent: "#38bdf8", width: 680 },
+  { id: "contact", label: "Contacto", labelEn: "Contact", desc: "Envía un correo prellenado o copia mi email", descEn: "Send a prefilled email or copy my address", IconCmp: Mail, accent: LANG.node.c2, width: 480 },
+  { id: "terminal", label: "Terminal.exe", labelEn: "Terminal.exe", desc: "Explora el portafolio con comandos", descEn: "Explore the portfolio via CLI commands", IconCmp: Terminal, accent: LANG.node.c1, width: 580 },
 ];
 
 /* windows reachable from the CORE hub, palette, terminal and links, but not from the dock */
 export const EXTRA_ITEMS = [
-  { id: "cv", label: "Mi CV", labelEn: "My CV", IconCmp: FileText, accent: CORE, width: 700 },
-  { id: "simulator", label: "Simulador", labelEn: "Simulator", IconCmp: Zap, accent: CORE, width: 560 },
-  { id: "notes", label: "Notas técnicas", labelEn: "Tech notes", IconCmp: BookOpen, accent: LANG.python.c1, width: 640 },
-  { id: "site", label: "Cómo está hecho", labelEn: "How it's built", IconCmp: Cpu, accent: CORE, width: 640 },
-  { id: "badges", label: "Insignias", labelEn: "Badges", IconCmp: Trophy, accent: HR_ACCENT, width: 600 },
+  { id: "cv", label: "Mi CV", labelEn: "My CV", desc: "Visor del currículum (2 págs.) y descarga PDF", descEn: "2-page resume viewer and PDF download", IconCmp: FileText, accent: CORE, width: 700 },
+  { id: "simulator", label: "Simulador", labelEn: "Simulator", desc: "Prueba hilos, caché e índices en vivo", descEn: "Test threads, cache and indexes live", IconCmp: Zap, accent: CORE, width: 560 },
+  { id: "notes", label: "Notas técnicas", labelEn: "Tech notes", desc: "Guía de concurrencia y acceso a datos", descEn: "Concurrency and data access guide", IconCmp: BookOpen, accent: LANG.python.c1, width: 640 },
+  { id: "site", label: "Cómo está hecho", labelEn: "How it's built", desc: "Arquitectura, rendimiento y seguridad del sitio", descEn: "Architecture, performance and site security", IconCmp: Cpu, accent: CORE, width: 640 },
+  { id: "badges", label: "Insignias", labelEn: "Badges", desc: "Tu progreso y 15 logros desbloqueables", descEn: "Your progress and 15 unlockable badges", IconCmp: Trophy, accent: HR_ACCENT, width: 600 },
 ];
 
 /* old window ids (shared links, saved progress) that now live inside another window */
@@ -60,6 +60,9 @@ export const ALL_ITEMS = [...DOCK_ITEMS, ...EXTRA_ITEMS];
 
 /* window title / dock label for the current profile and language */
 export const itemLabel = (it, hr, lang) => (hr && it.hrLabel ? loc(it, "hrLabel", lang) : loc(it, "label", lang));
+
+/* short description for mobile menu cards and the button guide */
+export const itemDesc = (it, hr, lang) => (hr && it.hrDesc ? loc(it, "hrDesc", lang) : loc(it, "desc", lang));
 
 export const PROJECT_WIN_WIDTH = 560;
 

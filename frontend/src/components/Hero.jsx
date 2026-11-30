@@ -7,9 +7,9 @@ import { AudienceToggle } from "./audience.jsx";
 import { useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
 
-/* low: (≤ 640px tall) 38px instead of 42px, so the three rows of buttons clear the dock on 320×568 */
+/* Fitts: minimum 46px touch height on mobile (42px compact on low/short screens) */
 const heroBtn =
-  "flex items-center justify-center gap-2 rounded-lg px-4 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[13.5px] 2xl:text-[15px] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
+  "flex items-center justify-center gap-2 rounded-xl sm:rounded-lg min-h-[46px] low:min-h-[40px] sm:min-h-0 px-4 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[14px] sm:text-[13.5px] 2xl:text-[15px] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
 
 /* insets: { top, bottom } — px numbers in the app, CSS variables in the prerendered shell.
    animateIn: false when taking over a prerendered shell, so the hero doesn't fade in a second time. */
@@ -78,40 +78,40 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
           </span>
           <AudienceToggle variant="long" />
         </div>
-        {/* 2×2 grid of equal buttons on phones, a single row from sm up */}
-        <div className="grid grid-cols-2 gap-2.5 low:gap-2 w-full max-w-[340px] sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:w-auto sm:max-w-none pointer-events-auto">
+        {/* Fitts mobile grid: primary CTA and 60s tour span full width (col-span-2) for largest touch target */}
+        <div className="grid grid-cols-2 gap-2.5 low:gap-2 w-full max-w-[360px] sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3 sm:w-auto sm:max-w-none pointer-events-auto">
           {hr ? (
             <button
               data-hero-action="primary"
               onClick={onPrimary}
-              className={`${heroBtn} hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60`}
+              className={`${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
               style={{ background: `linear-gradient(90deg, ${HR_ACCENT}, ${LANG.java.c1})`, color: "#05070b" }}
             >
-              <Users size={14} /> {t("Ficha para RRHH", "Recruiter summary")}
+              <Users size={16} /> {t("Ficha para RRHH", "Recruiter summary")}
             </button>
           ) : (
             <button
               data-hero-action="primary"
               onClick={onPrimary}
-              className={`${heroBtn} hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60`}
+              className={`${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
               style={{ background: `linear-gradient(90deg, ${CORE}, ${LANG.node.c1})`, color: "#05070b" }}
             >
-              <FolderGit2 size={14} /> {t("Ver proyectos", "View projects")}
+              <FolderGit2 size={16} /> {t("Ver proyectos", "View projects")}
             </button>
           )}
           <button
             data-hero-action="about"
             onClick={onAbout}
-            className={`${heroBtn} border border-white/15 text-white/80 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`${heroBtn} border border-white/20 sm:border-white/15 bg-white/[0.04] sm:bg-transparent text-white/90 sm:text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
-            <User size={14} /> {t("Sobre mí", "About me")}
+            <User size={15} /> {t("Sobre mí", "About me")}
           </button>
           <button
             data-hero-action="cv"
             onClick={onCv}
-            className={`${heroBtn} border border-white/15 text-white/80 hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`${heroBtn} border border-white/20 sm:border-white/15 bg-white/[0.04] sm:bg-transparent text-white/90 sm:text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
-            <FileText size={14} /> {t("Ver CV", "View CV")}
+            <FileText size={15} /> {t("Ver CV", "View CV")}
           </button>
           <a
             href={SOCIAL_LINKS.linkedin}
@@ -126,22 +126,27 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${heroBtn} border border-white/20 bg-black/40 text-white hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`${heroBtn} border border-white/25 sm:border-white/20 bg-black/50 sm:bg-black/40 text-white hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <Github size={15} /> GitHub
           </a>
           <button
             data-hero-action="tour"
             onClick={onTour}
-            className={`${heroBtn} border hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
-            style={{ borderColor: `${HR_ACCENT}66`, color: HR_ACCENT }}
+            className={`${heroBtn} col-span-2 sm:col-span-1 border bg-amber-400/[0.07] sm:bg-transparent hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
+            style={{ borderColor: `${HR_ACCENT}77`, color: HR_ACCENT }}
           >
-            <Play size={14} /> {t("Recorrido de 60 s", "60-second tour")}
+            <Play size={15} /> {t("Recorrido de 60 s", "60-second tour")}
           </button>
         </div>
-        <p className="mt-6 sm:mt-8 low:mt-4 short:mt-4 text-[10.5px] 2xl:text-[12px] text-white/60 max-w-[300px] sm:max-w-none" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          {t("explora desde el dock inferior o toca el núcleo", "explore from the bottom dock or tap the")} <span style={{ color: CORE }}>CORE</span>{t("", " hub")}
-          <span className="hidden sm:inline"> · {t("pulsa", "press")} <kbd className="text-white/75">Ctrl K</kbd> {t("para buscar", "to search")}</span>
+        <p className="mt-5 sm:mt-8 low:mt-3 short:mt-3 text-[11px] sm:text-[10.5px] 2xl:text-[12px] text-white/65 max-w-[320px] sm:max-w-none" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+          <span className="sm:hidden">
+            {t("usa la barra inferior, toca", "use the bottom bar, tap")} <span style={{ color: CORE }}>{t("Menú", "Menu")}</span> {t("o abre", "or open")} <span style={{ color: CORE }}>{t("Guía", "Guide")}</span> {t("arriba", "above")}
+          </span>
+          <span className="hidden sm:inline">
+            {t("explora desde el dock inferior o toca el núcleo", "explore from the bottom dock or tap the")} <span style={{ color: CORE }}>CORE</span>{t("", " hub")}
+            {" · "}{t("pulsa", "press")} <kbd className="text-white/75">Ctrl K</kbd> {t("para buscar", "to search")}
+          </span>
         </p>
       </div>
     </m.div>
