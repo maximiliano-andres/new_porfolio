@@ -20,7 +20,7 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 ![Caddy](https://img.shields.io/badge/Caddy-2.11-1F88C0?style=flat-square&logo=caddy&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-2.14-E92063?style=flat-square&logo=pydantic&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-137_pasando-2EA44F?style=flat-square&logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-144_pasando-2EA44F?style=flat-square&logo=pytest&logoColor=white)
 
 [En 30 segundos](#-el-proyecto-en-30-segundos) · [Capturas](#-capturas) · [Funcionalidades](#-funcionalidades) · [Tecnología](#-tecnología) · [Diagramas](#️-mapas-del-sistema) · [Instalación](#-instalación) · [Manual de uso](#-manual-de-uso) · [Seguridad](#-seguridad) · [FAQ](#-preguntas-frecuentes)
 
@@ -36,7 +36,7 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 | **La solución** | Un sitio web interactivo que presenta el mismo perfil de dos formas: **Perfil TI** (tecnologías, arquitectura y métricas) y **Perfil RRHH** (lenguaje de negocio, sin tecnicismos). Se cambia con un clic. |
 | **Para quién** | Reclutadores, equipos de RRHH y líderes técnicos que evalúan al candidato. También sirve como referencia para desarrolladores que buscan un ejemplo de arquitectura limpia. |
 | **Seguridad** | No pide cuentas ni contraseñas, y el sitio no recibe datos del visitante: el contacto se hace por correo, desde la aplicación de correo de cada persona. |
-| **Alcance** | 14 ventanas de contenido (incluye Hobbies, Notas técnicas y «Cómo está hecho»), casos de estudio por proyecto, terminal con comandos, simulador, 15 insignias, tour guiado, visor del CV, contacto por correo y todo el sitio en español e inglés. La API tiene 2 endpoints: estado y contacto. |
+| **Alcance** | 14 ventanas de contenido (incluye Hobbies, Notas técnicas y «Cómo está hecho»), casos de estudio por proyecto, terminal con comandos, simulador, 15 insignias, tour guiado, guía interactiva de botones (`Guía (?)`), visor del CV, contacto por correo y todo el sitio en español e inglés. La API tiene 3 endpoints: estado, métricas (Prometheus/JSON) y contacto. |
 
 > [!IMPORTANT]
 > **Es un sitio público de solo lectura, sin cuentas de usuario.** Cualquier persona puede visitarlo sin registrarse. Las preferencias del visitante (perfil elegido, insignias, sonido) se guardan en su propio navegador y no viajan al servidor. El contacto se hace por correo electrónico, así que el sitio no guarda mensajes.
@@ -81,6 +81,7 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 | 📊 | **Ficha para RRHH** | Ver en una pantalla la experiencia, la ubicación, la modalidad, el nivel de inglés, la disponibilidad, los resultados medibles (por ejemplo, «un proceso de más de 1 hora reducido a 5–10 minutos»), qué busca, el dominio de negocio de RRHH y nómina, cómo trabaja (cada punto con su evidencia) y los cargos donde encaja. |
 | ▶️ | **Recorrido de 60 segundos** | Ver un resumen narrado que abre las ventanas clave por sí solo, sin tener que explorar. |
 | 🧭 | **Tour por la interfaz** | Recibir una guía de 5 pasos la primera vez que se entra al sitio. |
+| ❓ | **Guía interactiva de botones** | Botón **Guía (?)** siempre visible en la barra superior: abre un manual por pestañas (*Barra superior*, *Portada*, *Dock y Menú*, *Ventanas*) que explica cada control y permite probar cada acción al instante. |
 | ⚡ | **Simulador** | Probar cómo un proceso de unos 62 minutos baja de tiempo al ajustar hilos, caché e índices. Es un modelo ilustrativo inspirado en un caso real. |
 | 🏊 | **Hobbies** | Natación, mountain bike y estudio constante, cada uno con un mini-juego (nadar largos, pedalear cerro arriba, recorrer los temas que estudia) y una galería de fotos con visor. |
 | 🎓 | **Formación** | Estudios, certificaciones y **Aprendiendo ahora** en una sola ventana. |
@@ -97,14 +98,15 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 | 📚 | **Notas técnicas** | Vitrina de la guía propia de concurrencia y acceso a datos (43 problemas, ejemplos en Java, Python y Node.js), con enlace al texto completo. |
 | 🔬 | **Cómo está hecho** | Las cifras del propio sitio (pruebas, peso con Brotli, viewports verificados, CI) y sus capas: frontend, backend, seguridad y entrega. |
 | 🔎 | **SEO y vista previa** | Imagen para compartir en LinkedIn o WhatsApp (`public/img/og-cover.png`, 1200×630), datos estructurados `schema.org/Person` y enlaces `hreflang` ES/EN. Con `SITE_URL` definido, las URLs son absolutas. |
-| 📈 | **Skills basado en evidencia** | En lugar de porcentajes autoevaluados, un gráfico cuenta en cuántos proyectos del histórico (2023–2026) se usó cada tecnología. Los conteos se calculan desde `PROJECT_HISTORY`, y se navega con flechas (radiogroup accesible). |
-| 🪟 | **Gestor de ventanas** | Ventanas arrastrables, minimizables y maximizables, con orden z, motor de layout responsivo y atajos `1`–`9` y `Esc`. |
+| 📈 | **Skills basado en evidencia** | En lugar de porcentajes autoevaluados, un gráfico cuenta en cuántos proyectos del histórico (2023–2026) se usó cada tecnología, con encabezado de columna **Proyectos / Projects** sobre los conteos `n/10`. Los conteos se calculan desde `PROJECT_HISTORY`, y se navega con flechas (radiogroup accesible). |
+| 🪟 | **Gestor de ventanas** | Ventanas arrastrables, minimizables y maximizables, con orden z, motor de layout responsivo, menú **CORE** adaptable (radial en escritorio y *bottom sheet* ergonómico en móvil) y atajos `1`–`9` y `Esc`. |
 | ⌨️ | **Paleta de comandos y terminal** | Búsqueda sin distinguir acentos (`Ctrl/⌘ + K`) y una terminal con `help`, `ls`, `open <sección>`, `neofetch` y otros comandos. |
 | 🧩 | **Code-splitting por ventana** | Cada grupo de ventanas es un chunk `lazy()` que se precarga al pasar el cursor por el dock o cuando el navegador queda inactivo. |
 | 🚀 | **Portada pre-renderizada** | El build hace SSR de la portada dentro de `index.html` y verifica el layout en 18 viewports, así que el primer pintado no espera a JavaScript. |
-| 📦 | **Assets precomprimidos** | Archivos Brotli (calidad 11) y gzip (nivel 9) generados en el build (≈730 KB → ≈180 KB en Brotli); no se escribe la variante si no es más chica que el original. FastAPI y Caddy los sirven según `Accept-Encoding`. |
+| 📦 | **Assets precomprimidos** | Archivos Brotli (calidad 11) y gzip (nivel 9) generados en el build (≈830 KB → ≈191 KB en Brotli); no se escribe la variante si no es más chica que el original. FastAPI y Caddy los sirven según `Accept-Encoding`. |
 | 📴 | **Service Worker** | Usa cache-first para assets con hash, fuentes e imágenes, y network-first (con timeout de 3 s y navigation preload) para las páginas. Solo guarda la portada HTML: abrir el PDF del CV nunca reemplaza la copia offline. El build estampa un hash en `sw.js`, así que cada deploy renueva las cachés. No intercepta `/api/*`. |
-| 🏛️ | **API hexagonal** | Dominio y casos de uso en Python puro. Los adaptadores HTTP, de archivo JSONL y de rate limiter implementan puertos `Protocol`. |
+| 🏛️ | **API hexagonal** | Dominio y casos de uso en Python puro. Los adaptadores HTTP, de archivo JSONL, de rate limiter y de métricas en memoria implementan puertos `Protocol`. |
+| 📊 | **Métricas Prometheus y JSON** | `GET /api/metrics` expone consumo real HTTP, histogramas de latencia (`p95`, promedio y máximo) y eventos de contacto en formato Prometheus (`text/plain; version=0.0.4`) o JSON (`?format=json` / `Accept: application/json`). Middleware ASGI puro, cardinalidad acotada, cero PII y protección opcional con Bearer token (`METRICS_TOKEN`). |
 | 🩺 | **Readiness probe** | `GET /api/status` devuelve `503` si no se puede escribir el archivo de mensajes, si queda poco disco (`MIN_FREE_DISK_MB`) o si falta el build en producción. Lo usan los healthchecks de Docker. |
 
 ---
@@ -116,7 +118,7 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 | Interfaz | React 18.3.1 · Framer Motion 11.18 (`LazyMotion`) · Lucide 0.424 | Escritorio, ventanas, animaciones e íconos |
 | Estilos | Tailwind CSS 4.3.3 · fuentes autoalojadas (Inter, Space Grotesk, JetBrains Mono) | Tema en CSS, sin peticiones a terceros |
 | Build | Vite 8.3.5 (Rolldown 1.2) · scripts Node propios | Bundle, SSR de la portada, compresión y CSP para Caddy |
-| API | Python 3.14 · FastAPI 0.141.1 · Pydantic 2.14 · Starlette 1.10 | Endpoints `/api/status` y `/api/contact` |
+| API | Python 3.14 · FastAPI 0.141.1 · Pydantic 2.14 · Starlette 1.10 | Endpoints `/api/status`, `/api/metrics` y `/api/contact` |
 | Servidor ASGI | Granian 2.8.7 (Rust) con uvloop | 1 worker en producción y recarga automática en desarrollo |
 | Proxy y estáticos | Caddy 2.11 | TLS automático, HTTP/2 y HTTP/3 con dominio, archivos estáticos y proxy de `/api/*` |
 | Contenedores | Docker multi-stage · Docker Compose · Node 24 (build) | Imágenes `api` y `web` a partir de un único build del frontend |
@@ -126,11 +128,11 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 
 ### Competencias técnicas que demuestra
 
-- **Arquitectura y patrones**: puertos y adaptadores (`backend/app/domain/ports.py`) con una raíz de composición única (`create_app(settings)`). Para pasar de JSONL a PostgreSQL o de memoria a Redis basta un adaptador nuevo.
-- **Seguridad aplicada**: CSP sin `'unsafe-inline'` en scripts, con el hash SHA-256 del script de la portada. El rate limit por IP resiste cabeceras `X-Forwarded-For` falsificadas, y el cuerpo de las peticiones se limita antes de leerlo.
-- **Rendimiento**: middleware ASGI puro en lugar de `BaseHTTPMiddleware`, assets precomprimidos con ETag y `304`, portada pre-renderizada y chunks por ventana.
-- **UX y accesibilidad**: navegación completa por teclado, focus trap en los diálogos, `aria-*` en los controles, respeto de `prefers-reduced-motion` y textos de error que indican qué hacer.
-- **Ingeniería de software**: 137 pruebas, lint con cero advertencias, lockfiles verificados en CI, comprobación de que la CSP generada coincide con la versión en el repositorio y smoke test del stack Docker completo.
+- **Arquitectura y patrones**: puertos y adaptadores (`backend/app/domain/ports.py`) con una raíz de composición única (`create_app(settings)`). Para pasar de JSONL a PostgreSQL, de memoria a Redis o exportar métricas a otro backend basta un adaptador nuevo.
+- **Seguridad aplicada**: CSP sin `'unsafe-inline'` en scripts, con el hash SHA-256 del script de la portada. El rate limit por IP resiste cabeceras `X-Forwarded-For` falsificadas, `/api/metrics` admite Bearer token en tiempo constante (`hmac.compare_digest`) sin PII, y el cuerpo de las peticiones se limita antes de leerlo.
+- **Rendimiento**: middlewares ASGI puros (seguridad y métricas) en lugar de `BaseHTTPMiddleware`, assets precomprimidos con ETag y `304`, portada pre-renderizada y chunks por ventana.
+- **UX y accesibilidad**: navegación completa por teclado, guía interactiva de controles (`Guía (?)`), focus trap en los diálogos, `aria-*` en los controles, respeto de `prefers-reduced-motion` y textos de error que indican qué hacer.
+- **Ingeniería de software**: 144 pruebas, lint con cero advertencias, lockfiles verificados en CI, comprobación de que la CSP generada coincide con la versión en el repositorio y smoke test del stack Docker completo.
 
 ---
 
@@ -154,7 +156,7 @@ flowchart LR
     end
 
     subgraph BE["⚙️ API · FastAPI + Granian"]
-        HTTP["Adaptador HTTP<br/>seguridad y validación"]
+        HTTP["Adaptador HTTP<br/>seguridad, métricas y validación"]
         UC["Casos de uso<br/>SubmitContact · SystemStatus"]
         DOM["Dominio y puertos"]
     end
@@ -162,16 +164,18 @@ flowchart LR
     subgraph DATA["💾 Datos"]
         J[("contact_messages.jsonl<br/>permisos 0600")]
         RL[("Rate limiter<br/>en memoria")]
+        MET[("Métricas en memoria<br/>Prometheus / JSON")]
     end
 
     U --> UI
     UI --- LS
     UI --- SW
     UI -->|"GET /, /assets/*"| ST
-    UI -->|"POST /api/contact"| RP
+    UI -->|"GET /api/status · /api/metrics<br/>POST /api/contact"| RP
     RP --> HTTP --> UC --> DOM
     UC -->|"ContactRepository"| J
     UC -->|"RateLimiter"| RL
+    HTTP -->|"MetricsRecorder"| MET
 ```
 
 ### 2. Recorrido del usuario
@@ -238,9 +242,11 @@ flowchart LR
 
     P --> B4
     B4 --> CAD["deploy/security-headers.caddy<br/>Caddy"]
+    B4 --> VEC["frontend/vercel.json<br/>Vercel"]
     P --> API["SecurityPolicy<br/>FastAPI"]
     B2 -->|"dist/index.html"| API
     CI{{"CI: git diff<br/>CSP sincronizada"}} -.-> CAD
+    CI -.-> VEC
 ```
 
 ### 5. Modelo de datos
@@ -321,6 +327,7 @@ Ninguna variable es obligatoria: sin `.env`, el stack arranca en `http://localho
 | `CONTACT_LOG_MAX_MB` | — | Tamaño máximo del archivo de mensajes (`503` al superarlo). | `50` |
 | `CONTACT_RETENTION_DAYS` | — | Los mensajes más antiguos se borran solos (al arrancar y una vez al día). `0` lo desactiva. | `365` |
 | `CONTACT_NOTIFY_WEBHOOK` | — | URL `https` que recibe un aviso (sin datos personales) por cada mensaje nuevo. Vacío = desactivado. | vacío |
+| `METRICS_TOKEN` | — | Token Bearer opcional para proteger `GET /api/metrics` en producción. Vacío = abierto. | vacío |
 | `MIN_FREE_DISK_MB` | — | Espacio libre mínimo para que `/api/status` responda `ok`. | `100` |
 
 <details>
@@ -414,7 +421,7 @@ Abre **http://localhost:8000**: FastAPI sirve la API y el build compilado. Si qu
 
 **Paso 2 · Seguir el tour.** Un tour de 6 pasos muestra las partes del escritorio. Avanza con **Siguiente**, vuelve con **Atrás**, cierra con **Saltar tour** o termina con **¡Listo!**. Para repetirlo, pulsa la tecla `?`.
 
-**Paso 3 · Explorar las secciones.** Cada ícono del dock inferior abre una ventana: **Sobre mí**, **Para RRHH**, **Skills**, **Proyectos**, **Experiencia**, **Formación**, **Hobbies**, **Contacto** y **Terminal.exe**. También puedes usar las teclas `1` a `9` (se pueden desactivar desde `Ctrl` + `K` → «Desactivar atajos de una tecla»). El CV, el simulador, las notas técnicas, «Cómo está hecho» y las insignias se abren desde el núcleo **CORE**, la paleta o la terminal. Las ventanas se arrastran, se minimizan, se maximizan y se cierran con los botones de su barra o con `Esc`.
+**Paso 3 · Explorar las secciones.** Cada ícono del dock inferior abre una ventana: **Sobre mí**, **Para RRHH**, **Skills**, **Proyectos**, **Experiencia**, **Formación**, **Hobbies**, **Contacto** y **Terminal.exe**. También puedes usar las teclas `1` a `9` (se pueden desactivar desde `Ctrl` + `K` → «Desactivar atajos de una tecla»). El CV, el simulador, las notas técnicas, «Cómo está hecho» y las insignias se abren desde el núcleo **CORE** (menú radial en escritorio y panel inferior en celulares, con acceso rápido a búsqueda, progreso, sonido y guía), la paleta o la terminal. En cualquier momento puedes pulsar **Guía (?)** en la barra superior para ver qué hace cada botón y probarlo desde el mismo modal. Las ventanas se arrastran, se minimizan, se maximizan y se cierran con los botones de su barra o con `Esc`.
 
 **Paso 4 · Ver el resumen rápido.** En la portada, pulsa **Recorrido de 60 s** para un resumen automático. Con **Ficha para RRHH** (perfil RRHH) o **Ver proyectos** (perfil TI) vas directo a lo principal, y con **Ver CV** abres el currículum para leerlo o descargarlo.
 
@@ -451,6 +458,7 @@ Abre **http://localhost:8000**: FastAPI sirve la API y el build compilado. Si qu
 | Dependencias alteradas | Python se instala con `--require-hashes`. El CI ejecuta `pip-audit` y `npm audit`, y verifica que los lockfiles estén al día. |
 | Navegación sin cifrar | Caddy envía HSTS con arranque gradual (`max-age=300`) y obtiene HTTPS automático al configurar un dominio. |
 | Datos personales en mensajes | El sitio no recoge datos: el contacto es por `mailto:`. La API heredada `POST /api/contact` (sin uso desde el sitio) borra lo guardado a los 12 meses y avisa por webhook sin datos personales. |
+| Exposición de métricas y cardinalidad | `GET /api/metrics` admite autenticación Bearer (`METRICS_TOKEN`, comparación en tiempo constante con `hmac.compare_digest`), responde `Cache-Control: no-store`, normaliza las rutas a un conjunto fijo (sin explosión de cardinalidad) y nunca expone PII. |
 
 ### Agregar tus fotos a Hobbies
 
@@ -467,7 +475,7 @@ Abre **http://localhost:8000**: FastAPI sirve la API y el build compilado. Si qu
 
 ```bash
 # backend/
-python -m pytest     # 137 pruebas: 62 unitarias + 75 de integración HTTP
+python -m pytest     # 144 pruebas: 64 unitarias + 80 de integración HTTP
 ruff check .         # lint de Python (incluye reglas de seguridad tipo bandit)
 
 # frontend/
@@ -475,7 +483,7 @@ npm run lint         # oxlint con cero advertencias permitidas
 npm run build        # bundle + pre-render (verifica 18 viewports) + Brotli/gzip + CSP
 ```
 
-Las pruebas cubren las reglas del dominio (limpieza de texto y validación de email), los casos de uso con dobles de prueba, el rate limiter (incluida la rotación de IPv6 y el cupo global), el honeypot, los intentos de falsificar la IP, la retención y el webhook de avisos, las cabeceras de seguridad, la CSP con hash, la entrega de archivos precomprimidos, ETag y `304`, el path traversal y los `404` honestos.
+Las pruebas cubren las reglas del dominio (limpieza de texto y validación de email), los casos de uso con dobles de prueba, el rate limiter (incluida la rotación de IPv6 y el cupo global), el honeypot, los intentos de falsificar la IP, la retención y el webhook de avisos, las métricas en memoria (cardinalidad acotada, histogramas, formato Prometheus/JSON, Bearer token y cero PII), las cabeceras de seguridad, la CSP con hash, la entrega de archivos precomprimidos, ETag y `304`, el path traversal y los `404` honestos.
 
 El CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) ejecuta todo esto en Linux, macOS y Windows en cada push a `main` y en cada pull request, con las Actions y las imágenes base fijadas por SHA y digest. Audita ambos lockfiles de Python. Después construye el stack Docker y hace un smoke test a través de Caddy (incluye el PDF del CV, HSTS, logs de acceso y que Caddy no corra como root). Dependabot propone actualizaciones semanales.
 
@@ -489,7 +497,7 @@ El CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) ejecuta todo esto
 │   ├── app/
 │   │   ├── domain/          Entidades, reglas de validación y puertos (sin dependencias)
 │   │   ├── application/     Casos de uso: SubmitContact y SystemStatus
-│   │   ├── adapters/        Entrada HTTP (rutas, seguridad, proxy, SPA) y salida (JSONL, rate limiter)
+│   │   ├── adapters/        Entrada HTTP (rutas, seguridad, métricas, proxy, SPA) y salida (JSONL, rate limiter, métricas en memoria)
 │   │   ├── config.py        Configuración desde variables de entorno
 │   │   └── main.py          Raíz de composición: create_app()
 │   └── tests/               Pruebas unitarias e integración
@@ -498,7 +506,7 @@ El CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) ejecuta todo esto
 │   │   ├── app/             Gestor de ventanas, contextos, layout y ErrorBoundary
 │   │   ├── components/      Barra superior, dock, ventana flotante, portada y fondo
 │   │   ├── windows/         Contenido de cada ventana (carga bajo demanda)
-│   │   ├── overlays/        Paleta de comandos, tours, menú CORE e insignias
+│   │   ├── overlays/        Paleta de comandos, tours, guía de botones, menú CORE e insignias
 │   │   ├── data/            Textos del portafolio (perfil TI y RRHH)
 │   │   ├── lib/             Utilidades: almacenamiento, sonido, focus trap
 │   │   └── styles/          Tema, fuentes y colores
@@ -563,7 +571,6 @@ Alcanzaste el límite de 5 mensajes en 10 minutos. El propio mensaje indica cuá
 | Los mensajes se guardan en un archivo JSONL y se leen por consola. No hay aviso al recibirlos. | Un adaptador que además notifique por email, o un repositorio sobre PostgreSQL con un panel de lectura protegido. |
 | El frontend se valida con lint y build (incluida la verificación de layout), pero no hay pruebas E2E automáticas en el CI. | Incorporar al CI el script de Playwright que ya existe en `docs/auditoria/e2e.mjs`. |
 | Los textos del portafolio están en el código (`frontend/src/data/`), en dos archivos por idioma (`content.js` / `content.en.js`, `hr.js` / `hr.en.js`): un cambio debe hacerse en ambos y requiere un nuevo build. | Moverlos a archivos de contenido (JSON o Markdown) editables sin tocar componentes. |
-| El contenedor `web` (Caddy) usa el usuario por defecto de la imagen oficial. | Definir un usuario sin privilegios también para Caddy, manteniendo `NET_BIND_SERVICE`. |
 | El repositorio no declara una licencia. | Agregar un archivo `LICENSE` que indique cómo puede reutilizarse el código. |
 
 ---
