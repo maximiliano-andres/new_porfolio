@@ -1,9 +1,10 @@
 """JSON API routes (/api/*). Translates HTTP ↔ use cases and domain errors ↔ status codes."""
+import hmac
 import logging
 from collections.abc import Callable
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 from app.adapters.inbound.http.schemas import ContactRequest, StatusResponse
 from app.application.contact_retention import PurgeExpiredContacts
@@ -11,11 +12,26 @@ from app.application.notify_owner import NotifyOwner
 from app.application.submit_contact import SubmitContact, SubmitResult
 from app.application.system_status import SystemStatus
 from app.domain.errors import ContactStorageError, ContactStorageFull, RateLimitExceeded
+from app.domain.ports import MetricsRecorder
 
 log = logging.getLogger("portfolio")
 
-API_METHODS = {"status": "GET, HEAD", "contact": "POST"}
+API_METHODS = {"status": "GET, HEAD", "contact": "POST", "metrics": "GET, HEAD"}
 ALL_METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
+PROMETHEUS_CONTENT_TYPE = "text/plain; version=0.0.4; charset=utf-8"
+
+
+def _authorize_metrics(request: Request, token: str) -> None:
+    if not token:
+        return
+    auth = request.headers.get("authorization", "")
+    scheme, _, provided = auth.partition(" ")
+    if scheme.lower() != "bearer" or not hmac.compare_digest(provided, token):
+        raise HTTPException(
+            status_code=401,
+            detail="Autenticación requerida para métricas.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
 
 def build_api_router(
@@ -25,6 +41,8 @@ def build_api_router(
     client_ip: Callable[[Request], str],
     notify_owner: NotifyOwner,
     purge_expired: PurgeExpiredContacts,
+    metrics: MetricsRecorder | None = None,
+    metrics_token: str = "",
 ) -> APIRouter:
     router = APIRouter()
 
@@ -35,6 +53,20 @@ def build_api_router(
         if not system_status.is_ready():
             return JSONResponse({"status": "degraded"}, status_code=503)
         return StatusResponse(status="ok")
+
+    @router.api_route("/api/metrics", methods=["GET", "HEAD"])
+    def get_metrics(request: Request):
+        """Real consumption metrics in Prometheus text format (default) or JSON (?format=json / Accept: application/json)."""
+        _authorize_metrics(request, metrics_token)
+        if metrics is None:
+            raise HTTPException(status_code=404, detail="Métricas deshabilitadas.")
+        wants_json = (
+            request.query_params.get("format", "").lower() == "json"
+            or "application/json" in request.headers.get("accept", "").lower()
+        )
+        if wants_json:
+            return JSONResponse(metrics.snapshot())
+        return PlainTextResponse(metrics.render_prometheus(), media_type=PROMETHEUS_CONTENT_TYPE)
 
     @router.post("/api/contact")
     def post_contact(payload: ContactRequest, request: Request, background: BackgroundTasks) -> StatusResponse:
@@ -48,6 +80,8 @@ def build_api_router(
                 headers={"Retry-After": str(exc.retry_after_s)},
             ) from None
         except ContactStorageFull:
+            if metrics is not None:
+                metrics.record_contact_event("storage_full")
             log.error("Contact log is full (CONTACT_LOG_MAX_MB): message refused; archive or purge the log")
             raise HTTPException(
                 status_code=503,
@@ -55,6 +89,8 @@ def build_api_router(
                 headers={"Retry-After": "3600"},
             ) from None
         except ContactStorageError:
+            if metrics is not None:
+                metrics.record_contact_event("storage_error")
             log.exception("Could not write the contact log")
             raise HTTPException(status_code=500, detail="No se pudo guardar el mensaje.") from None
         if result is SubmitResult.STORED:

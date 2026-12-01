@@ -16,6 +16,7 @@
   CONTACT_LOG_MAX_MB   contact log size cap; above it new messages get 503 (default 50, 0 = off)
   CONTACT_RETENTION_DAYS  messages older than this are purged at startup and at most once a day (default 365, 0 = keep)
   CONTACT_NOTIFY_WEBHOOK  optional https:// URL that gets a POST (no personal data) for each new message; empty = off
+  METRICS_TOKEN        optional Bearer token to protect /api/metrics in production (empty = open)
   MIN_FREE_DISK_MB     /api/status answers 503 when the contact log's disk has less free space (default 100)
   FRONTEND_DIST        compiled frontend (default: frontend/dist)
   SECURITY_HEADERS_FILE  HTTP security policy (default: config/security-headers.json)
@@ -54,6 +55,7 @@ class Settings:
     contact_log_max_bytes: int = 50 * 1024 * 1024
     contact_retention_days: int = 365  # the privacy notice in the contact form promises 12 months
     contact_notify_webhook: str = ""
+    metrics_token: str = ""
     min_free_disk_bytes: int = 100 * 1024 * 1024
 
     @property
@@ -87,6 +89,7 @@ class Settings:
             contact_log_max_bytes=_int(env, "CONTACT_LOG_MAX_MB", defaults.contact_log_max_bytes // MB) * MB,
             contact_retention_days=_int(env, "CONTACT_RETENTION_DAYS", defaults.contact_retention_days),
             contact_notify_webhook=_webhook_url(env.get("CONTACT_NOTIFY_WEBHOOK", "")),
+            metrics_token=env.get("METRICS_TOKEN", "").strip(),
             min_free_disk_bytes=_int(env, "MIN_FREE_DISK_MB", defaults.min_free_disk_bytes // MB) * MB,
         )
 

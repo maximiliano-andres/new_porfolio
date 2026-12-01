@@ -231,7 +231,15 @@ export function SkillsContent() {
       <div ref={chartRef} role="radiogroup" aria-label={t("Tecnologías por cantidad de proyectos", "Technologies by number of projects")} onKeyDown={onChartKey} className="grid grid-cols-1 @2xl:grid-cols-2 gap-x-6 gap-y-4">
         {usage.map((g) => (
           <section key={g.id} className="min-w-0">
-            <h4 className="text-[10.5px] uppercase tracking-wider text-white/60 mb-1 px-1.5" style={MONO}>{g.label}</h4>
+            <div className="flex items-baseline justify-between gap-2 px-1.5 pb-1 mb-1 border-b border-white/[0.06]" style={MONO}>
+              <h4 className="text-[10.5px] uppercase tracking-wider text-white/60 min-w-0">{g.label}</h4>
+              <span
+                className="text-[10px] uppercase tracking-wider text-white/50 shrink-0 text-right"
+                title={t(`Cantidad de proyectos (de ${total}) donde se aplicó`, `Number of projects (out of ${total}) where it was used`)}
+              >
+                {t("Proyectos", "Projects")}
+              </span>
+            </div>
             {g.rows.map((row) => (
               <UsageRow key={row.tech} row={row} total={total} active={row.tech === sel.tech} onSelect={setSelected} />
             ))}

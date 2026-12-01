@@ -40,3 +40,21 @@ class FrontendBuild(Protocol):
     def is_built(self) -> bool:
         """True when the compiled frontend is available to be served."""
         ...
+
+
+class MetricsRecorder(Protocol):
+    def record_request(self, method: str, route: str, status: int, duration_s: float) -> None:
+        """Records one completed HTTP request. Labels must have bounded cardinality and contain no PII."""
+        ...
+
+    def record_contact_event(self, outcome: str) -> None:
+        """Records a contact pipeline outcome (stored, honeypot, rate_limited, etc.). No PII."""
+        ...
+
+    def snapshot(self) -> dict:
+        """Returns a JSON-serializable summary of process consumption metrics."""
+        ...
+
+    def render_prometheus(self) -> str:
+        """Renders metrics in Prometheus text exposition format (version 0.0.4)."""
+        ...

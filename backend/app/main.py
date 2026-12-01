@@ -14,10 +14,12 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.adapters.inbound.http.api import build_api_router
 from app.adapters.inbound.http.errors import register_exception_handlers
+from app.adapters.inbound.http.metrics import MetricsMiddleware
 from app.adapters.inbound.http.proxy import client_ip_resolver, with_proxy_headers
 from app.adapters.inbound.http.security import SecurityAndLimits, SecurityHeaders, SecurityPolicy
 from app.adapters.inbound.http.static_files import StaticFrontend, build_frontend_router
 from app.adapters.outbound.jsonl_contact_repository import JsonlContactRepository
+from app.adapters.outbound.memory_metrics import InMemoryMetricsRecorder
 from app.adapters.outbound.memory_rate_limiter import InMemoryRateLimiter
 from app.adapters.outbound.webhook_notifier import WebhookNotifier
 from app.application.contact_retention import PurgeExpiredContacts
@@ -40,10 +42,11 @@ def create_app(settings: Settings) -> FastAPI:
         if settings.global_rate_limit > 0 else None
     )
     notifier = WebhookNotifier(settings.contact_notify_webhook) if settings.contact_notify_webhook else None
+    metrics = InMemoryMetricsRecorder()
     frontend = StaticFrontend(settings.frontend_dir)
 
     # ---- use cases ----
-    submit_contact = SubmitContact(repository, rate_limiter, global_limiter=global_limiter)
+    submit_contact = SubmitContact(repository, rate_limiter, global_limiter=global_limiter, metrics=metrics)
     system_status = SystemStatus(repository, frontend, require_frontend=not settings.is_dev)
     notify_owner = NotifyOwner(notifier)
     purge_expired = PurgeExpiredContacts(repository, settings.contact_retention_days)
@@ -78,6 +81,7 @@ def create_app(settings: Settings) -> FastAPI:
         enable_hsts=settings.enable_hsts,
     )
     app.add_middleware(SecurityAndLimits, headers=security_headers, max_body_bytes=settings.max_body_bytes)
+    app.add_middleware(MetricsMiddleware, metrics=metrics)  # outermost: counts early 411/413 and 404/405 too
     register_exception_handlers(app, security_headers)  # the 500 handler runs outside the middleware
 
     client_ip = client_ip_resolver(
@@ -90,6 +94,8 @@ def create_app(settings: Settings) -> FastAPI:
             client_ip=client_ip,
             notify_owner=notify_owner,
             purge_expired=purge_expired,
+            metrics=metrics,
+            metrics_token=settings.metrics_token,
         )
     )
     app.include_router(build_frontend_router(frontend))  # catch-all: always last
