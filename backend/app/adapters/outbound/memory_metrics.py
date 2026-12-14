@@ -77,75 +77,87 @@ class InMemoryMetricsRecorder:
     def snapshot(self) -> dict:
         with self._lock:
             uptime_s = round(max(0.0, self._clock() - self._started_at), 2)
-            total_requests = sum(self._requests.values())
-            by_status_class: dict[str, int] = defaultdict(int)
-            by_route: dict[str, dict] = {}
-            for (_method, route, status), count in self._requests.items():
-                cls = f"{status // 100}xx"
-                by_status_class[cls] += count
-                entry = by_route.setdefault(route, {"requests": 0, "errors": 0, "rate_limited": 0})
-                entry["requests"] += count
-                if status >= 500:
-                    entry["errors"] += count
-                if status == 429:
-                    entry["rate_limited"] += count
+            requests_copy = dict(self._requests)
+            hist_sum_copy = dict(self._hist_sum)
+            hist_count_copy = dict(self._hist_count)
+            samples_copy = {route: list(buf) for route, buf in self._samples.items()}
+            contact_copy = dict(self._contact_events)
 
-            for route, entry in by_route.items():
-                samples = sorted(self._samples.get(route, ()))
-                if samples:
-                    p95_idx = min(len(samples) - 1, int(len(samples) * 0.95))
-                    entry["avg_ms"] = round((self._hist_sum[route] / self._hist_count[route]) * 1000, 2)
-                    entry["p95_ms"] = round(samples[p95_idx] * 1000, 2)
-                    entry["max_ms"] = round(samples[-1] * 1000, 2)
+        total_requests = sum(requests_copy.values())
+        by_status_class: dict[str, int] = defaultdict(int)
+        by_route: dict[str, dict] = {}
+        for (_method, route, status), count in requests_copy.items():
+            cls = f"{status // 100}xx"
+            by_status_class[cls] += count
+            entry = by_route.setdefault(route, {"requests": 0, "errors": 0, "rate_limited": 0})
+            entry["requests"] += count
+            if status >= 500:
+                entry["errors"] += count
+            if status == 429:
+                entry["rate_limited"] += count
 
-            return {
-                "uptime_seconds": uptime_s,
-                "requests_total": total_requests,
-                "status_classes": dict(sorted(by_status_class.items())),
-                "routes": dict(sorted(by_route.items())),
-                "contact_events": dict(sorted(self._contact_events.items())),
-            }
+        for route, entry in by_route.items():
+            samples = sorted(samples_copy.get(route, ()))
+            if samples:
+                p95_idx = min(len(samples) - 1, int(len(samples) * 0.95))
+                entry["avg_ms"] = round((hist_sum_copy[route] / hist_count_copy[route]) * 1000, 2)
+                entry["p95_ms"] = round(samples[p95_idx] * 1000, 2)
+                entry["max_ms"] = round(samples[-1] * 1000, 2)
+
+        return {
+            "uptime_seconds": uptime_s,
+            "requests_total": total_requests,
+            "status_classes": dict(sorted(by_status_class.items())),
+            "routes": dict(sorted(by_route.items())),
+            "contact_events": dict(sorted(contact_copy.items())),
+        }
 
     def render_prometheus(self) -> str:
         with self._lock:
             uptime_s = max(0.0, self._clock() - self._started_at)
-            lines = [
-                "# HELP portfolio_uptime_seconds Process uptime in seconds.",
-                "# TYPE portfolio_uptime_seconds gauge",
-                f"portfolio_uptime_seconds {uptime_s:.3f}",
-                "# HELP portfolio_http_requests_total Total HTTP requests handled by method, route and status code.",
-                "# TYPE portfolio_http_requests_total counter",
-            ]
-            for (method, route, status), count in sorted(self._requests.items()):
-                lines.append(
-                    f'portfolio_http_requests_total{{method="{method}",route="{route}",status="{status}"}} {count}'
-                )
+            requests_copy = dict(self._requests)
+            hist_buckets_copy = {route: list(buckets) for route, buckets in self._hist_buckets.items()}
+            hist_sum_copy = dict(self._hist_sum)
+            hist_count_copy = dict(self._hist_count)
+            contact_copy = dict(self._contact_events)
 
-            lines.extend([
-                "# HELP portfolio_http_request_duration_seconds HTTP request latency in seconds.",
-                "# TYPE portfolio_http_request_duration_seconds histogram",
-            ])
-            for route in sorted(self._hist_buckets):
-                buckets = self._hist_buckets[route]
-                for idx, le in enumerate(LATENCY_BUCKETS):
-                    lines.append(
-                        f'portfolio_http_request_duration_seconds_bucket{{route="{route}",le="{le}"}} {buckets[idx]}'
-                    )
-                lines.append(
-                    f'portfolio_http_request_duration_seconds_bucket{{route="{route}",le="+Inf"}} {buckets[-1]}'
-                )
-                lines.append(
-                    f'portfolio_http_request_duration_seconds_sum{{route="{route}"}} {self._hist_sum[route]:.6f}'
-                )
-                lines.append(
-                    f'portfolio_http_request_duration_seconds_count{{route="{route}"}} {self._hist_count[route]}'
-                )
+        lines = [
+            "# HELP portfolio_uptime_seconds Process uptime in seconds.",
+            "# TYPE portfolio_uptime_seconds gauge",
+            f"portfolio_uptime_seconds {uptime_s:.3f}",
+            "# HELP portfolio_http_requests_total Total HTTP requests handled by method, route and status code.",
+            "# TYPE portfolio_http_requests_total counter",
+        ]
+        for (method, route, status), count in sorted(requests_copy.items()):
+            lines.append(
+                f'portfolio_http_requests_total{{method="{method}",route="{route}",status="{status}"}} {count}'
+            )
 
-            lines.extend([
-                "# HELP portfolio_contact_events_total Contact submission pipeline outcomes (zero PII).",
-                "# TYPE portfolio_contact_events_total counter",
-            ])
-            for outcome, count in sorted(self._contact_events.items()):
-                lines.append(f'portfolio_contact_events_total{{outcome="{outcome}"}} {count}')
+        lines.extend([
+            "# HELP portfolio_http_request_duration_seconds HTTP request latency in seconds.",
+            "# TYPE portfolio_http_request_duration_seconds histogram",
+        ])
+        for route in sorted(hist_buckets_copy):
+            buckets = hist_buckets_copy[route]
+            for idx, le in enumerate(LATENCY_BUCKETS):
+                lines.append(
+                    f'portfolio_http_request_duration_seconds_bucket{{route="{route}",le="{le}"}} {buckets[idx]}'
+                )
+            lines.append(
+                f'portfolio_http_request_duration_seconds_bucket{{route="{route}",le="+Inf"}} {buckets[-1]}'
+            )
+            lines.append(
+                f'portfolio_http_request_duration_seconds_sum{{route="{route}"}} {hist_sum_copy[route]:.6f}'
+            )
+            lines.append(
+                f'portfolio_http_request_duration_seconds_count{{route="{route}"}} {hist_count_copy[route]}'
+            )
 
-            return "\n".join(lines) + "\n"
+        lines.extend([
+            "# HELP portfolio_contact_events_total Contact submission pipeline outcomes (zero PII).",
+            "# TYPE portfolio_contact_events_total counter",
+        ])
+        for outcome, count in sorted(contact_copy.items()):
+            lines.append(f'portfolio_contact_events_total{{outcome="{outcome}"}} {count}')
+
+        return "\n".join(lines) + "\n"

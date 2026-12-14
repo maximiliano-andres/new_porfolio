@@ -698,6 +698,13 @@ export default function PolyglotPortfolio() {
     <SystemContext.Provider value={systemCtx}>
     <div className="relative w-full h-dvh overflow-hidden" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif" }}>
 
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:rounded-lg focus:px-3 focus:py-2 focus:text-[12px] focus:font-medium focus:bg-[#0d1117] focus:text-white focus:border focus:border-cyan-400/60 focus:shadow-xl focus:outline-hidden"
+      >
+        {t("Saltar al contenido principal", "Skip to main content")}
+      </a>
+
       <AnimatePresence>
         {!booted && <BootScreen onDone={finishBoot} onChoose={(id) => setAudience(id, { silent: true })} current={audience} />}
       </AnimatePresence>
@@ -715,7 +722,7 @@ export default function PolyglotPortfolio() {
       />
 
       {/* bounds container for draggable windows */}
-      <div ref={boundsRef} className="absolute inset-0 z-10 pointer-events-none">
+      <main id="main-content" tabIndex={-1} ref={boundsRef} className="absolute inset-0 z-10 pointer-events-none outline-hidden">
 
         {/* CORE: the hexagon of the background becomes a button (control hub). It sits under the hero,
             whose text is click-through, so the hexagon stays clickable wherever nothing interactive covers it */}
@@ -813,7 +820,7 @@ export default function PolyglotPortfolio() {
             </FloatingWindow>
           )}
         </AnimatePresence>
-      </div>
+      </main>
 
       {booted && <Dock items={dockItems} windows={windows} onToggle={toggleFromDock} onOpenMenu={openCore} hr={hr} scale={uiScale} shortcuts={singleKeys} />}
 

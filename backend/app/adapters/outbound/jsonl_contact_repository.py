@@ -45,28 +45,31 @@ class JsonlContactRepository:
             with self._lock:
                 if not self.path.exists():
                     return 0
-                with self.path.open(encoding="utf-8", newline="\n") as f:
-                    first = f.readline()
-                    if not first or not _expired(first, cutoff):
-                        return 0
-                    f.seek(0)
-                    kept, removed = [], 0
-                    for line in f:
-                        if _expired(line, cutoff):
-                            removed += 1
-                        else:
-                            kept.append(line)
-                fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=".contact-purge-")  # same FS → atomic replace
+                tmp = None
                 try:
-                    os.chmod(tmp, 0o600)
-                    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
-                        out.writelines(kept)
-                        out.flush()
-                        os.fsync(out.fileno())
+                    with self.path.open(encoding="utf-8", newline="\n") as f:
+                        first = f.readline()
+                        if not first or not _expired(first, cutoff):
+                            return 0
+                        f.seek(0)
+                        removed = 0
+                        fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=".contact-purge-")  # same FS → atomic replace
+                        os.chmod(tmp, 0o600)
+                        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
+                            for line in f:
+                                if _expired(line, cutoff):
+                                    removed += 1
+                                else:
+                                    out.write(line)
+                            out.flush()
+                            os.fsync(out.fileno())
+                    # f is closed here: os.replace() on an open file fails with PermissionError on Windows
                     os.replace(tmp, self.path)
+                    tmp = None
                 except BaseException:
-                    with contextlib.suppress(OSError):
-                        os.unlink(tmp)
+                    if tmp is not None:
+                        with contextlib.suppress(OSError):
+                            os.unlink(tmp)
                     raise
                 return removed
         except OSError as exc:

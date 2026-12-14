@@ -82,6 +82,8 @@ def cache_policy(path: str) -> str:
         return "public, max-age=2592000"  # 30 days; rename the file if a font ever changes
     if path.startswith("cv/"):
         return "no-cache"  # unversioned file name (CV_….pdf): an updated CV must be seen at once (same as Caddy)
+    if path.startswith("img/"):
+        return "public, max-age=3600, stale-while-revalidate=86400"
     return "public, max-age=3600"
 
 

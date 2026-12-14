@@ -58,16 +58,31 @@ class SecurityHeaders:
         self.policy = policy
         self.is_dev = is_dev
         self.enable_hsts = enable_hsts
+        self._hsts_header = (b"strict-transport-security", policy.hsts.encode()) if enable_hsts else None
+        # In production the frontend build is immutable (read-only container FS), so precompute the final byte
+        # tuples once to avoid 2 blocking stat() syscalls + UTF-8 encoding on the event loop per request.
+        if not is_dev:
+            base = list(policy.headers)
+            base.append((b"content-security-policy", policy.content_security_policy().encode()))
+            if self._hsts_header is not None:
+                base.append(self._hsts_header)
+            self._prod_page: tuple[tuple[bytes, bytes], ...] | None = tuple(base)
+            self._prod_api: tuple[tuple[bytes, bytes], ...] | None = ((b"cache-control", b"no-store"), *base)
+        else:
+            self._prod_page = None
+            self._prod_api = None
 
-    def for_path(self, path: str) -> list[tuple[bytes, bytes]]:
+    def for_path(self, path: str) -> tuple[tuple[bytes, bytes], ...] | list[tuple[bytes, bytes]]:
         is_api = path == "/api" or path.startswith("/api/")
+        if self._prod_api is not None and self._prod_page is not None:
+            return self._prod_api if is_api else self._prod_page
         extra = [(b"cache-control", b"no-store")] if is_api else []
         extra += self.policy.headers
         if not (self.is_dev and path.startswith(("/docs", "/openapi.json"))):
             extra.append((b"content-security-policy", self.policy.content_security_policy().encode()))
-        if self.enable_hsts:
+        if self._hsts_header is not None:
             # same gradual value as Caddy (config/security-headers.json "hsts"); Caddy overrides it when in front
-            extra.append((b"strict-transport-security", self.policy.hsts.encode()))
+            extra.append(self._hsts_header)
         return extra
 
 

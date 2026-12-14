@@ -266,7 +266,7 @@ function Lightbox({ photos, index, onIndex, onClose, color }) {
     >
       <figure className="m-0 max-w-[min(92vw,1100px)] max-h-full flex flex-col items-center">
         <img src={p.src} alt={loc(p, "alt", lang)} width={p.w} height={p.h} className="max-h-[78dvh] w-auto h-auto rounded-md shadow-2xl object-contain" />
-        <figcaption className="mt-2 text-[12px] text-white/75 text-center">{loc(p, "alt", lang)} <span className="text-white/40 ml-2" style={MONO}>{index + 1}/{photos.length}</span></figcaption>
+        <figcaption className="mt-2 text-[12px] text-white/75 text-center">{loc(p, "alt", lang)} <span className="text-white/60 ml-2" style={MONO}>{index + 1}/{photos.length}</span></figcaption>
       </figure>
       <button onClick={onClose} aria-label={t("Cerrar", "Close")} data-autofocus className="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center bg-white/10 text-white hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"><X size={16} /></button>
       {photos.length > 1 && (

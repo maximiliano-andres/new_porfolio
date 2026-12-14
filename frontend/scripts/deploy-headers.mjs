@@ -56,7 +56,7 @@ const vercel = {
     },
     cache("/assets/(.*)", "public, max-age=31536000, immutable"), // content-hashed by the build
     cache("/fonts/(.*)", "public, max-age=2592000"),
-    cache("/img/(.*)", "public, max-age=3600"),
+    cache("/img/(.*)", "public, max-age=3600, stale-while-revalidate=86400"),
     cache("/cv/(.*)", "no-cache"),
     cache("/sw.js", "no-cache"),
   ],

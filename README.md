@@ -1,42 +1,18 @@
+* [ ] 
+
 <div align="center">
-
-<img src="frontend/public/img/foto2_webp.webp" alt="Avatar de Maximiliano Caniullan" width="110" />
-
-# Polyglot Core · Portafolio de Maximiliano Caniullan
-
-**Un portafolio con forma de escritorio de computador. Muestra el perfil de un desarrollador backend en lenguaje técnico o en lenguaje de negocio, según quien lo visite.**
-
-El visitante abre ventanas, usa una terminal, prueba un simulador y gana insignias mientras recorre la trayectoria, los proyectos y los resultados medibles del autor. Detrás hay un backend en Python con arquitectura hexagonal y un despliegue en contenedores pensado para producción.
-
-[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](frontend/package.json)
-[![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)](frontend/package.json)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](frontend/package.json)
-[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](Dockerfile)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.141-009688?style=for-the-badge&logo=fastapi&logoColor=white)](backend/requirements.txt)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
-
-[![CI](https://img.shields.io/github/actions/workflow/status/maximiliano-andres/new_porfolio/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/maximiliano-andres/new_porfolio/actions/workflows/ci.yml)
-![Granian](https://img.shields.io/badge/Granian-2.8-B7410E?style=flat-square&logo=rust&logoColor=white)
-![Caddy](https://img.shields.io/badge/Caddy-2.11-1F88C0?style=flat-square&logo=caddy&logoColor=white)
-![Pydantic](https://img.shields.io/badge/Pydantic-2.14-E92063?style=flat-square&logo=pydantic&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?style=flat-square&logo=framer&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-144_pasando-2EA44F?style=flat-square&logo=pytest&logoColor=white)
-
-[En 30 segundos](#-el-proyecto-en-30-segundos) · [Capturas](#-capturas) · [Funcionalidades](#-funcionalidades) · [Tecnología](#-tecnología) · [Diagramas](#️-mapas-del-sistema) · [Instalación](#-instalación) · [Manual de uso](#-manual-de-uso) · [Seguridad](#-seguridad) · [FAQ](#-preguntas-frecuentes)
-
-</div>
 
 ---
 
 ## 🧭 El proyecto en 30 segundos
 
-| | |
-|---|---|
-| **El problema** | Un CV en PDF no muestra cómo trabaja un desarrollador. A un reclutador le cuesta entender los términos técnicos, y a un líder técnico le faltan detalles. |
-| **La solución** | Un sitio web interactivo que presenta el mismo perfil de dos formas: **Perfil TI** (tecnologías, arquitectura y métricas) y **Perfil RRHH** (lenguaje de negocio, sin tecnicismos). Se cambia con un clic. |
-| **Para quién** | Reclutadores, equipos de RRHH y líderes técnicos que evalúan al candidato. También sirve como referencia para desarrolladores que buscan un ejemplo de arquitectura limpia. |
-| **Seguridad** | No pide cuentas ni contraseñas, y el sitio no recibe datos del visitante: el contacto se hace por correo, desde la aplicación de correo de cada persona. |
-| **Alcance** | 14 ventanas de contenido (incluye Hobbies, Notas técnicas y «Cómo está hecho»), casos de estudio por proyecto, terminal con comandos, simulador, 15 insignias, tour guiado, guía interactiva de botones (`Guía (?)`), visor del CV, contacto por correo y todo el sitio en español e inglés. La API tiene 3 endpoints: estado, métricas (Prometheus/JSON) y contacto. |
+|                        |                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **El problema**  | Un CV en PDF no muestra cómo trabaja un desarrollador. A un reclutador le cuesta entender los términos técnicos, y a un líder técnico le faltan detalles.                                                                                                                                                                                                                    |
+| **La solución** | Un sitio web interactivo que presenta el mismo perfil de dos formas: **Perfil TI** (tecnologías, arquitectura y métricas) y **Perfil RRHH** (lenguaje de negocio, sin tecnicismos). Se cambia con un clic.                                                                                                                                                          |
+| **Para quién**  | Reclutadores, equipos de RRHH y líderes técnicos que evalúan al candidato. También sirve como referencia para desarrolladores que buscan un ejemplo de arquitectura limpia.                                                                                                                                                                                                   |
+| **Seguridad**    | No pide cuentas ni contraseñas, y el sitio no recibe datos del visitante: el contacto se hace por correo, desde la aplicación de correo de cada persona.                                                                                                                                                                                                                        |
+| **Alcance**      | 14 ventanas de contenido (incluye Hobbies, Notas técnicas y «Cómo está hecho»), casos de estudio por proyecto, terminal con comandos, simulador, 15 insignias, tour guiado, guía interactiva de botones (`Guía (?)`), visor del CV, contacto por correo y todo el sitio en español e inglés. La API tiene 3 endpoints: estado, métricas (Prometheus/JSON) y contacto. |
 
 > [!IMPORTANT]
 > **Es un sitio público de solo lectura, sin cuentas de usuario.** Cualquier persona puede visitarlo sin registrarse. Las preferencias del visitante (perfil elegido, insignias, sonido) se guardan en su propio navegador y no viajan al servidor. El contacto se hace por correo electrónico, así que el sitio no guarda mensajes.
@@ -72,59 +48,59 @@ El visitante abre ventanas, usa una terminal, prueba un simulador y gana insigni
 
 ### Para el usuario de negocio
 
-| | Funcionalidad | Qué permite hacer |
-|---|---|---|
-| 👥 | **Dos perfiles de lectura** | Ver el mismo contenido explicado para TI o para RRHH. Por ejemplo, en RRHH «Skills» pasa a llamarse «Competencias» y «Proyectos» pasa a «Logros». |
-| 🌎 | **Español e inglés** | Todo el sitio, en ambos perfiles, con un selector **ES / EN** en la barra superior y en la pantalla de inicio. Se elige solo según el idioma del navegador, y `?lang=en` fuerza el inglés. |
-| 🔗 | **Enlaces directos** | `?vista=rrhh` abre el perfil RRHH, `?ventana=hobbies` abre una ventana y `?proyecto=buk-migration` abre un caso de estudio. Un enlace directo salta la pantalla de inicio y el tour. Cada proyecto tiene un botón **Copiar enlace**. |
-| 🧰 | **Kit para el reclutador** | En la ficha RRHH: **Copiar resumen** (texto listo para pegar en un ATS o en un correo), **Descargar contacto (vCard)** sin teléfono, y **Copiar enlace a esta ficha**. |
-| 📊 | **Ficha para RRHH** | Ver en una pantalla la experiencia, la ubicación, la modalidad, el nivel de inglés, la disponibilidad, los resultados medibles (por ejemplo, «un proceso de más de 1 hora reducido a 5–10 minutos»), qué busca, el dominio de negocio de RRHH y nómina, cómo trabaja (cada punto con su evidencia) y los cargos donde encaja. |
-| ▶️ | **Recorrido de 60 segundos** | Ver un resumen narrado que abre las ventanas clave por sí solo, sin tener que explorar. |
-| 🧭 | **Tour por la interfaz** | Recibir una guía de 5 pasos la primera vez que se entra al sitio. |
-| ❓ | **Guía interactiva de botones** | Botón **Guía (?)** siempre visible en la barra superior: abre un manual por pestañas (*Barra superior*, *Portada*, *Dock y Menú*, *Ventanas*) que explica cada control y permite probar cada acción al instante. |
-| ⚡ | **Simulador** | Probar cómo un proceso de unos 62 minutos baja de tiempo al ajustar hilos, caché e índices. Es un modelo ilustrativo inspirado en un caso real. |
-| 🏊 | **Hobbies** | Natación, mountain bike y estudio constante, cada uno con un mini-juego (nadar largos, pedalear cerro arriba, recorrer los temas que estudia) y una galería de fotos con visor. |
-| 🎓 | **Formación** | Estudios, certificaciones y **Aprendiendo ahora** en una sola ventana. |
-| 📅 | **Línea de tiempo** | Trabajos y estudios sobre un mismo eje de años, en la ventana Experiencia. |
-| 🏆 | **Insignias y progreso** | Ver qué secciones faltan por revisar. Hay 15 insignias, como «Reclutador», «Explorador» o «Más allá del código». |
-| 📄 | **Mi CV** | Ver el CV completo (2 páginas) en cualquier navegador o celular, descargarlo en PDF o abrirlo en otra pestaña. Se abre desde **Ver CV** en la portada, la ficha RRHH, `Ctrl/⌘ + K` o el comando `cv` de la terminal. |
-| ✉️ | **Contacto** | Pulsar **Enviar un correo** (o la dirección) abre la aplicación de correo del visitante con el destinatario y el asunto ya completos. La dirección queda visible para copiarla si el equipo no tiene correo configurado. |
+|      | Funcionalidad                          | Qué permite hacer                                                                                                                                                                                                                                                                                                                     |
+| ---- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 👥   | **Dos perfiles de lectura**      | Ver el mismo contenido explicado para TI o para RRHH. Por ejemplo, en RRHH «Skills» pasa a llamarse «Competencias» y «Proyectos» pasa a «Logros».                                                                                                                                                                              |
+| 🌎   | **Español e inglés**           | Todo el sitio, en ambos perfiles, con un selector **ES / EN** en la barra superior y en la pantalla de inicio. Se elige solo según el idioma del navegador, y `?lang=en` fuerza el inglés.                                                                                                                                   |
+| 🔗   | **Enlaces directos**             | `?vista=rrhh` abre el perfil RRHH, `?ventana=hobbies` abre una ventana y `?proyecto=buk-migration` abre un caso de estudio. Un enlace directo salta la pantalla de inicio y el tour. Cada proyecto tiene un botón **Copiar enlace**.                                                                                      |
+| 🧰   | **Kit para el reclutador**       | En la ficha RRHH: **Copiar resumen** (texto listo para pegar en un ATS o en un correo), **Descargar contacto (vCard)** sin teléfono, y **Copiar enlace a esta ficha**.                                                                                                                                              |
+| 📊   | **Ficha para RRHH**              | Ver en una pantalla la experiencia, la ubicación, la modalidad, el nivel de inglés, la disponibilidad, los resultados medibles (por ejemplo, «un proceso de más de 1 hora reducido a 5–10 minutos»), qué busca, el dominio de negocio de RRHH y nómina, cómo trabaja (cada punto con su evidencia) y los cargos donde encaja. |
+| ▶️ | **Recorrido de 60 segundos**     | Ver un resumen narrado que abre las ventanas clave por sí solo, sin tener que explorar.                                                                                                                                                                                                                                               |
+| 🧭   | **Tour por la interfaz**         | Recibir una guía de 5 pasos la primera vez que se entra al sitio.                                                                                                                                                                                                                                                                     |
+| ❓   | **Guía interactiva de botones** | Botón **Guía (?)** siempre visible en la barra superior: abre un manual por pestañas (*Barra superior*, *Portada*, *Dock y Menú*, *Ventanas*) que explica cada control y permite probar cada acción al instante.                                                                                                    |
+| ⚡   | **Simulador**                    | Probar cómo un proceso de unos 62 minutos baja de tiempo al ajustar hilos, caché e índices. Es un modelo ilustrativo inspirado en un caso real.                                                                                                                                                                                     |
+| 🏊   | **Hobbies**                      | Natación, mountain bike y estudio constante, cada uno con un mini-juego (nadar largos, pedalear cerro arriba, recorrer los temas que estudia) y una galería de fotos con visor.                                                                                                                                                      |
+| 🎓   | **Formación**                   | Estudios, certificaciones y **Aprendiendo ahora** en una sola ventana.                                                                                                                                                                                                                                                           |
+| 📅   | **Línea de tiempo**             | Trabajos y estudios sobre un mismo eje de años, en la ventana Experiencia.                                                                                                                                                                                                                                                            |
+| 🏆   | **Insignias y progreso**         | Ver qué secciones faltan por revisar. Hay 15 insignias, como «Reclutador», «Explorador» o «Más allá del código».                                                                                                                                                                                                             |
+| 📄   | **Mi CV**                        | Ver el CV completo (2 páginas) en cualquier navegador o celular, descargarlo en PDF o abrirlo en otra pestaña. Se abre desde **Ver CV** en la portada, la ficha RRHH, `Ctrl/⌘ + K` o el comando `cv` de la terminal.                                                                                                      |
+| ✉️ | **Contacto**                     | Pulsar **Enviar un correo** (o la dirección) abre la aplicación de correo del visitante con el destinatario y el asunto ya completos. La dirección queda visible para copiarla si el equipo no tiene correo configurado.                                                                                                      |
 
 ### Para el perfil técnico
 
-| | Funcionalidad | Detalle técnico |
-|---|---|---|
-| 🧪 | **Casos de estudio** | Cada proyecto muestra contexto, enfoque técnico, resultado y, cuando aplica, cómo se midió, más un fragmento de código (marcado como ilustrativo cuando no es el código del cliente). |
-| 📚 | **Notas técnicas** | Vitrina de la guía propia de concurrencia y acceso a datos (43 problemas, ejemplos en Java, Python y Node.js), con enlace al texto completo. |
-| 🔬 | **Cómo está hecho** | Las cifras del propio sitio (pruebas, peso con Brotli, viewports verificados, CI) y sus capas: frontend, backend, seguridad y entrega. |
-| 🔎 | **SEO y vista previa** | Imagen para compartir en LinkedIn o WhatsApp (`public/img/og-cover.png`, 1200×630), datos estructurados `schema.org/Person` y enlaces `hreflang` ES/EN. Con `SITE_URL` definido, las URLs son absolutas. |
-| 📈 | **Skills basado en evidencia** | En lugar de porcentajes autoevaluados, un gráfico cuenta en cuántos proyectos del histórico (2023–2026) se usó cada tecnología, con encabezado de columna **Proyectos / Projects** sobre los conteos `n/10`. Los conteos se calculan desde `PROJECT_HISTORY`, y se navega con flechas (radiogroup accesible). |
-| 🪟 | **Gestor de ventanas** | Ventanas arrastrables, minimizables y maximizables, con orden z, motor de layout responsivo, menú **CORE** adaptable (radial en escritorio y *bottom sheet* ergonómico en móvil) y atajos `1`–`9` y `Esc`. |
-| ⌨️ | **Paleta de comandos y terminal** | Búsqueda sin distinguir acentos (`Ctrl/⌘ + K`) y una terminal con `help`, `ls`, `open <sección>`, `neofetch` y otros comandos. |
-| 🧩 | **Code-splitting por ventana** | Cada grupo de ventanas es un chunk `lazy()` que se precarga al pasar el cursor por el dock o cuando el navegador queda inactivo. |
-| 🚀 | **Portada pre-renderizada** | El build hace SSR de la portada dentro de `index.html` y verifica el layout en 18 viewports, así que el primer pintado no espera a JavaScript. |
-| 📦 | **Assets precomprimidos** | Archivos Brotli (calidad 11) y gzip (nivel 9) generados en el build (≈830 KB → ≈191 KB en Brotli); no se escribe la variante si no es más chica que el original. FastAPI y Caddy los sirven según `Accept-Encoding`. |
-| 📴 | **Service Worker** | Usa cache-first para assets con hash, fuentes e imágenes, y network-first (con timeout de 3 s y navigation preload) para las páginas. Solo guarda la portada HTML: abrir el PDF del CV nunca reemplaza la copia offline. El build estampa un hash en `sw.js`, así que cada deploy renueva las cachés. No intercepta `/api/*`. |
-| 🏛️ | **API hexagonal** | Dominio y casos de uso en Python puro. Los adaptadores HTTP, de archivo JSONL, de rate limiter y de métricas en memoria implementan puertos `Protocol`. |
-| 📊 | **Métricas Prometheus y JSON** | `GET /api/metrics` expone consumo real HTTP, histogramas de latencia (`p95`, promedio y máximo) y eventos de contacto en formato Prometheus (`text/plain; version=0.0.4`) o JSON (`?format=json` / `Accept: application/json`). Middleware ASGI puro, cardinalidad acotada, cero PII y protección opcional con Bearer token (`METRICS_TOKEN`). |
-| 🩺 | **Readiness probe** | `GET /api/status` devuelve `503` si no se puede escribir el archivo de mensajes, si queda poco disco (`MIN_FREE_DISK_MB`) o si falta el build en producción. Lo usan los healthchecks de Docker. |
+|      | Funcionalidad                           | Detalle técnico                                                                                                                                                                                                                                                                                                                                             |
+| ---- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 🧪   | **Casos de estudio**              | Cada proyecto muestra contexto, enfoque técnico, resultado y, cuando aplica, cómo se midió, más un fragmento de código (marcado como ilustrativo cuando no es el código del cliente).                                                                                                                                                                  |
+| 📚   | **Notas técnicas**               | Vitrina de la guía propia de concurrencia y acceso a datos (43 problemas, ejemplos en Java, Python y Node.js), con enlace al texto completo.                                                                                                                                                                                                                |
+| 🔬   | **Cómo está hecho**             | Las cifras del propio sitio (pruebas, peso con Brotli, viewports verificados, CI) y sus capas: frontend, backend, seguridad y entrega.                                                                                                                                                                                                                       |
+| 🔎   | **SEO y vista previa**            | Imagen para compartir en LinkedIn o WhatsApp (`public/img/og-cover.png`, 1200×630), datos estructurados `schema.org/Person` y enlaces `hreflang` ES/EN. Con `SITE_URL` definido, las URLs son absolutas.                                                                                                                                            |
+| 📈   | **Skills basado en evidencia**    | En lugar de porcentajes autoevaluados, un gráfico cuenta en cuántos proyectos del histórico (2023–2026) se usó cada tecnología, con encabezado de columna **Proyectos / Projects** sobre los conteos `n/10`. Los conteos se calculan desde `PROJECT_HISTORY`, y se navega con flechas (radiogroup accesible).                                |
+| 🪟   | **Gestor de ventanas**            | Ventanas arrastrables, minimizables y maximizables, con orden z, motor de layout responsivo, menú **CORE** adaptable (radial en escritorio y *bottom sheet* ergonómico en móvil) y atajos `1`–`9` y `Esc`.                                                                                                                                 |
+| ⌨️ | **Paleta de comandos y terminal** | Búsqueda sin distinguir acentos (`Ctrl/⌘ + K`) y una terminal con `help`, `ls`, `open <sección>`, `neofetch` y otros comandos.                                                                                                                                                                                                                  |
+| 🧩   | **Code-splitting por ventana**    | Cada grupo de ventanas es un chunk `lazy()` que se precarga al pasar el cursor por el dock o cuando el navegador queda inactivo.                                                                                                                                                                                                                           |
+| 🚀   | **Portada pre-renderizada**       | El build hace SSR de la portada dentro de `index.html` y verifica el layout en 18 viewports, así que el primer pintado no espera a JavaScript.                                                                                                                                                                                                            |
+| 📦   | **Assets precomprimidos**         | Archivos Brotli (calidad 11) y gzip (nivel 9) generados en el build (≈830 KB → ≈191 KB en Brotli); no se escribe la variante si no es más chica que el original. FastAPI y Caddy los sirven según `Accept-Encoding`.                                                                                                                                  |
+| 📴   | **Service Worker**                | Usa cache-first para assets con hash, fuentes e imágenes, y network-first (con timeout de 3 s y navigation preload) para las páginas. Solo guarda la portada HTML: abrir el PDF del CV nunca reemplaza la copia offline. El build estampa un hash en `sw.js`, así que cada deploy renueva las cachés. No intercepta `/api/*`.                        |
+| 🏛️ | **API hexagonal**                 | Dominio y casos de uso en Python puro. Los adaptadores HTTP, de archivo JSONL, de rate limiter y de métricas en memoria implementan puertos `Protocol`.                                                                                                                                                                                                   |
+| 📊   | **Métricas Prometheus y JSON**   | `GET /api/metrics` expone consumo real HTTP, histogramas de latencia (`p95`, promedio y máximo) y eventos de contacto en formato Prometheus (`text/plain; version=0.0.4`) o JSON (`?format=json` / `Accept: application/json`). Middleware ASGI puro, cardinalidad acotada, cero PII y protección opcional con Bearer token (`METRICS_TOKEN`). |
+| 🩺   | **Readiness probe**               | `GET /api/status` devuelve `503` si no se puede escribir el archivo de mensajes, si queda poco disco (`MIN_FREE_DISK_MB`) o si falta el build en producción. Lo usan los healthchecks de Docker.                                                                                                                                                      |
 
 ---
 
 ## 🧰 Tecnología
 
-| Capa | Tecnología | Uso en el proyecto |
-|---|---|---|
-| Interfaz | React 18.3.1 · Framer Motion 11.18 (`LazyMotion`) · Lucide 0.424 | Escritorio, ventanas, animaciones e íconos |
-| Estilos | Tailwind CSS 4.3.3 · fuentes autoalojadas (Inter, Space Grotesk, JetBrains Mono) | Tema en CSS, sin peticiones a terceros |
-| Build | Vite 8.3.5 (Rolldown 1.2) · scripts Node propios | Bundle, SSR de la portada, compresión y CSP para Caddy |
-| API | Python 3.14 · FastAPI 0.141.1 · Pydantic 2.14 · Starlette 1.10 | Endpoints `/api/status`, `/api/metrics` y `/api/contact` |
-| Servidor ASGI | Granian 2.8.7 (Rust) con uvloop | 1 worker en producción y recarga automática en desarrollo |
-| Proxy y estáticos | Caddy 2.11 | TLS automático, HTTP/2 y HTTP/3 con dominio, archivos estáticos y proxy de `/api/*` |
-| Contenedores | Docker multi-stage · Docker Compose · Node 24 (build) | Imágenes `api` y `web` a partir de un único build del frontend |
-| Calidad | pytest 8.4 · httpx 0.28 · ruff 0.17 · oxlint 1.91 · pip-audit · npm audit | Pruebas, lint y auditoría de dependencias |
-| Dependencias | uv 0.13.7 con lockfiles universales (`--require-hashes`) | Instalaciones reproducibles y verificadas |
-| CI | GitHub Actions | Matriz Linux, macOS y Windows, más build y smoke test de Docker |
+| Capa               | Tecnología                                                                       | Uso en el proyecto                                                                      |
+| ------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Interfaz           | React 18.3.1 · Framer Motion 11.18 (`LazyMotion`) · Lucide 0.424              | Escritorio, ventanas, animaciones e íconos                                             |
+| Estilos            | Tailwind CSS 4.3.3 · fuentes autoalojadas (Inter, Space Grotesk, JetBrains Mono) | Tema en CSS, sin peticiones a terceros                                                  |
+| Build              | Vite 8.3.5 (Rolldown 1.2) · scripts Node propios                                 | Bundle, SSR de la portada, compresión y CSP para Caddy                                 |
+| API                | Python 3.14 · FastAPI 0.141.1 · Pydantic 2.14 · Starlette 1.10                 | Endpoints `/api/status`, `/api/metrics` y `/api/contact`                          |
+| Servidor ASGI      | Granian 2.8.7 (Rust) con uvloop                                                   | 1 worker en producción y recarga automática en desarrollo                             |
+| Proxy y estáticos | Caddy 2.11                                                                        | TLS automático, HTTP/2 y HTTP/3 con dominio, archivos estáticos y proxy de `/api/*` |
+| Contenedores       | Docker multi-stage · Docker Compose · Node 24 (build)                           | Imágenes `api` y `web` a partir de un único build del frontend                    |
+| Calidad            | pytest 8.4 · httpx 0.28 · ruff 0.17 · oxlint 1.91 · pip-audit · npm audit    | Pruebas, lint y auditoría de dependencias                                              |
+| Dependencias       | uv 0.13.7 con lockfiles universales (`--require-hashes`)                        | Instalaciones reproducibles y verificadas                                               |
+| CI                 | GitHub Actions                                                                    | Matriz Linux, macOS y Windows, más build y smoke test de Docker                        |
 
 ### Competencias técnicas que demuestra
 
@@ -282,22 +258,22 @@ erDiagram
 
 ### Para usar la aplicación (usuario final)
 
-| Requisito | Detalle |
-|---|---|
+| Requisito           | Detalle                                                                      |
+| ------------------- | ---------------------------------------------------------------------------- |
 | 🌐 Navegador actual | Chrome, Edge, Firefox o Safari. Se adapta a celulares desde 320 px de ancho. |
-| 🔑 Credenciales | No se necesitan: el sitio es público. |
-| 📝 Datos | Solo si quieres escribir al autor: nombre, email y mensaje. |
+| 🔑 Credenciales     | No se necesitan: el sitio es público.                                       |
+| 📝 Datos            | Solo si quieres escribir al autor: nombre, email y mensaje.                  |
 
 ### Para instalarla (perfil técnico)
 
-| Requisito | Versión | Para qué se necesita |
-|---|---|---|
-| Docker + Docker Compose | Compose v2 con BuildKit | **Obligatorio con la opción Docker.** En Windows, Docker Desktop con WSL 2. |
-| Node.js | 20.19+ o 22.12+ (el CI usa 24) | **Obligatorio sin Docker.** Compila el frontend. |
-| Python | 3.13 o superior (Docker y CI usan 3.14) | **Obligatorio sin Docker.** Ejecuta la API. |
-| uv | 0.13.7 | Opcional. Solo para regenerar los lockfiles de Python. |
-| Caddy | 2.11 o superior | Opcional. Solo para un despliegue en servidor propio sin Docker. |
-| Dominio con DNS apuntando al servidor | — | Opcional. Solo para HTTPS automático en producción (puertos 80 y 443 abiertos). |
+| Requisito                             | Versión                                | Para qué se necesita                                                              |
+| ------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
+| Docker + Docker Compose               | Compose v2 con BuildKit                 | **Obligatorio con la opción Docker.** En Windows, Docker Desktop con WSL 2. |
+| Node.js                               | 20.19+ o 22.12+ (el CI usa 24)          | **Obligatorio sin Docker.** Compila el frontend.                             |
+| Python                                | 3.13 o superior (Docker y CI usan 3.14) | **Obligatorio sin Docker.** Ejecuta la API.                                  |
+| uv                                    | 0.13.7                                  | Opcional. Solo para regenerar los lockfiles de Python.                             |
+| Caddy                                 | 2.11 o superior                         | Opcional. Solo para un despliegue en servidor propio sin Docker.                   |
+| Dominio con DNS apuntando al servidor | —                                      | Opcional. Solo para HTTPS automático en producción (puertos 80 y 443 abiertos).  |
 
 > [!TIP]
 > Activa `ENABLE_HSTS=1` solo cuando el sitio ya responda por HTTPS con tu dominio. HSTS obliga a los navegadores a usar HTTPS durante un año, así que activarlo antes de tiempo puede dejar el sitio inaccesible.
@@ -314,37 +290,37 @@ cp .env.example .env
 
 Ninguna variable es obligatoria: sin `.env`, el stack arranca en `http://localhost`. Estas son las que lee Docker Compose:
 
-| Variable | Obligatoria | Descripción | Por defecto |
-|---|:---:|---|---|
-| `SITE_ADDRESS` | — | Dirección que atiende Caddy. Con un dominio (`tudominio.cl`), Caddy obtiene HTTPS automáticamente. | `:80` |
-| `SITE_URL` | — | URL pública con `https://` y sin barra final (`https://tudominio.cl`). Se usa al compilar: imagen de vista previa absoluta (LinkedIn y WhatsApp la exigen), URL canónica y enlaces `hreflang` ES/EN. Vacía: la imagen queda relativa y se omiten canónica y `hreflang`. | vacía |
-| `HTTP_PORT` | — | Puerto HTTP del host. Cámbialo si el 80 está ocupado. | `80` |
-| `HTTPS_PORT` | — | Puerto HTTPS del host (TCP y UDP para HTTP/3). | `443` |
-| `ENABLE_HSTS` | — | `1` si el sitio se sirve solo por HTTPS. Caddy ya envía HSTS con `max-age=300` (ver `config/security-headers.json`); súbelo cuando HTTPS sea estable. | `0` |
-| `CONTACT_RATE_LIMIT` / `CONTACT_RATE_WINDOW_S` | — | Mensajes por cliente y ventana en segundos. | `5` / `600` |
-| `CONTACT_IPV6_PREFIX` | — | Las IPv6 comparten cupo por prefijo, para que rotar direcciones no evada el límite. | `64` |
-| `CONTACT_GLOBAL_LIMIT` | — | Tope de mensajes por hora entre todos los visitantes (`429` al superarlo). | `100` |
-| `CONTACT_LOG_MAX_MB` | — | Tamaño máximo del archivo de mensajes (`503` al superarlo). | `50` |
-| `CONTACT_RETENTION_DAYS` | — | Los mensajes más antiguos se borran solos (al arrancar y una vez al día). `0` lo desactiva. | `365` |
-| `CONTACT_NOTIFY_WEBHOOK` | — | URL `https` que recibe un aviso (sin datos personales) por cada mensaje nuevo. Vacío = desactivado. | vacío |
-| `METRICS_TOKEN` | — | Token Bearer opcional para proteger `GET /api/metrics` en producción. Vacío = abierto. | vacío |
-| `MIN_FREE_DISK_MB` | — | Espacio libre mínimo para que `/api/status` responda `ok`. | `100` |
+| Variable                                           | Obligatoria | Descripción                                                                                                                                                                                                                                                                        | Por defecto     |
+| -------------------------------------------------- | :---------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `SITE_ADDRESS`                                   |     —     | Dirección que atiende Caddy. Con un dominio (`tudominio.cl`), Caddy obtiene HTTPS automáticamente.                                                                                                                                                                              | `:80`         |
+| `SITE_URL`                                       |     —     | URL pública con `https://` y sin barra final (`https://tudominio.cl`). Se usa al compilar: imagen de vista previa absoluta (LinkedIn y WhatsApp la exigen), URL canónica y enlaces `hreflang` ES/EN. Vacía: la imagen queda relativa y se omiten canónica y `hreflang`. | vacía          |
+| `HTTP_PORT`                                      |     —     | Puerto HTTP del host. Cámbialo si el 80 está ocupado.                                                                                                                                                                                                                             | `80`          |
+| `HTTPS_PORT`                                     |     —     | Puerto HTTPS del host (TCP y UDP para HTTP/3).                                                                                                                                                                                                                                      | `443`         |
+| `ENABLE_HSTS`                                    |     —     | `1` si el sitio se sirve solo por HTTPS. Caddy ya envía HSTS con `max-age=300` (ver `config/security-headers.json`); súbelo cuando HTTPS sea estable.                                                                                                                       | `0`           |
+| `CONTACT_RATE_LIMIT` / `CONTACT_RATE_WINDOW_S` |     —     | Mensajes por cliente y ventana en segundos.                                                                                                                                                                                                                                         | `5` / `600` |
+| `CONTACT_IPV6_PREFIX`                            |     —     | Las IPv6 comparten cupo por prefijo, para que rotar direcciones no evada el límite.                                                                                                                                                                                                | `64`          |
+| `CONTACT_GLOBAL_LIMIT`                           |     —     | Tope de mensajes por hora entre todos los visitantes (`429` al superarlo).                                                                                                                                                                                                        | `100`         |
+| `CONTACT_LOG_MAX_MB`                             |     —     | Tamaño máximo del archivo de mensajes (`503` al superarlo).                                                                                                                                                                                                                     | `50`          |
+| `CONTACT_RETENTION_DAYS`                         |     —     | Los mensajes más antiguos se borran solos (al arrancar y una vez al día). `0` lo desactiva.                                                                                                                                                                                     | `365`         |
+| `CONTACT_NOTIFY_WEBHOOK`                         |     —     | URL `https` que recibe un aviso (sin datos personales) por cada mensaje nuevo. Vacío = desactivado.                                                                                                                                                                              | vacío          |
+| `METRICS_TOKEN`                                  |     —     | Token Bearer opcional para proteger `GET /api/metrics` en producción. Vacío = abierto.                                                                                                                                                                                          | vacío          |
+| `MIN_FREE_DISK_MB`                               |     —     | Espacio libre mínimo para que `/api/status` responda `ok`.                                                                                                                                                                                                                     | `100`         |
 
 <details>
 <summary><b>Variables del backend</b> (ejecución sin Docker; la imagen ya trae valores para contenedores)</summary>
 
-| Variable | Obligatoria | Descripción | Por defecto |
-|---|:---:|---|---|
-| `APP_ENV` | — | `development` activa recarga automática, `/docs` y CORS para Vite. | `production` |
-| `HOST` / `PORT` | — | Dirección de escucha. Usa `0.0.0.0` solo detrás de un proxy o firewall. | `127.0.0.1` / `8000` |
-| `CORS_ORIGINS` | — | Orígenes extra permitidos, separados por coma. | vacío |
-| `TRUST_PROXY` | — | `1` para tomar la IP del cliente desde `X-Forwarded-For` (solo detrás de un proxy confiable). | desactivado |
-| `FORWARDED_ALLOW_IPS` | — | Proxies confiables (IPs o CIDR). Usa `*` solo si el proxy sobrescribe la cabecera, como Caddy. | `127.0.0.1` |
-| `CLIENT_IP_HEADER` | — | Cabecera de un CDN con la IP real, por ejemplo `cf-connecting-ip`. Requiere `TRUST_PROXY=1`. | vacío |
-| `ENABLE_HSTS` | — | `1` envía `Strict-Transport-Security`. | desactivado |
-| `CONTACT_LOG` | — | Archivo donde se guardan los mensajes. | `backend/contact_messages.jsonl` |
-| `FRONTEND_DIST` | — | Carpeta del build del frontend. | `frontend/dist` |
-| `SECURITY_HEADERS_FILE` | — | Política de cabeceras HTTP. | `config/security-headers.json` |
+| Variable                  | Obligatoria | Descripción                                                                                       | Por defecto                        |
+| ------------------------- | :---------: | -------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `APP_ENV`               |     —     | `development` activa recarga automática, `/docs` y CORS para Vite.                            | `production`                     |
+| `HOST` / `PORT`       |     —     | Dirección de escucha. Usa `0.0.0.0` solo detrás de un proxy o firewall.                        | `127.0.0.1` / `8000`           |
+| `CORS_ORIGINS`          |     —     | Orígenes extra permitidos, separados por coma.                                                    | vacío                             |
+| `TRUST_PROXY`           |     —     | `1` para tomar la IP del cliente desde `X-Forwarded-For` (solo detrás de un proxy confiable). | desactivado                        |
+| `FORWARDED_ALLOW_IPS`   |     —     | Proxies confiables (IPs o CIDR). Usa `*` solo si el proxy sobrescribe la cabecera, como Caddy.   | `127.0.0.1`                      |
+| `CLIENT_IP_HEADER`      |     —     | Cabecera de un CDN con la IP real, por ejemplo `cf-connecting-ip`. Requiere `TRUST_PROXY=1`.   | vacío                             |
+| `ENABLE_HSTS`           |     —     | `1` envía `Strict-Transport-Security`.                                                        | desactivado                        |
+| `CONTACT_LOG`           |     —     | Archivo donde se guardan los mensajes.                                                             | `backend/contact_messages.jsonl` |
+| `FRONTEND_DIST`         |     —     | Carpeta del build del frontend.                                                                    | `frontend/dist`                  |
+| `SECURITY_HEADERS_FILE` |     —     | Política de cabeceras HTTP.                                                                       | `config/security-headers.json`   |
 
 </details>
 
@@ -431,10 +407,10 @@ Abre **http://localhost:8000**: FastAPI sirve la API y el build compilado. Si qu
 
 **Paso 7 · Escribir al autor.** En **Contacto**, pulsa **Enviar un correo** o la dirección: se abre tu aplicación de correo con el destinatario y el asunto listos. Si no se abre (equipo sin correo configurado), haz clic o toca la dirección para seleccionarla y cópiala.
 
-| Si ves este mensaje… | Qué hacer |
-|---|---|
-| «Esta sección no se pudo mostrar.» | Pulsa **Reintentar**. Si dice «Revisa tu conexión», es un problema de red. |
-| «Algo salió mal cargando el portafolio.» | Pulsa **Recargar página**. |
+| Si ves este mensaje…                       | Qué hacer                                                                          |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| «Esta sección no se pudo mostrar.»       | Pulsa **Reintentar**. Si dice «Revisa tu conexión», es un problema de red. |
+| «Algo salió mal cargando el portafolio.» | Pulsa **Recargar página**.                                                   |
 
 > [!TIP]
 > En la **Terminal.exe**, escribe `help` para ver todos los comandos. Prueba `open proyectos`, `hobbies`, `lang en`, `rrhh` o `recorrido`. Tu avance aparece en el trofeo de la barra superior; desde **Insignias** puedes empezar de cero con **Reiniciar progreso**.
@@ -443,22 +419,22 @@ Abre **http://localhost:8000**: FastAPI sirve la API y el build compilado. Si qu
 
 ## 🔒 Seguridad
 
-| Riesgo | Cómo se mitiga |
-|---|---|
-| Inyección de scripts (XSS) | CSP con `script-src 'self'` más el hash SHA-256 del único script en línea, nunca `'unsafe-inline'` para scripts. `object-src 'none'` y `base-uri 'self'`. Los estilos sí permiten `'unsafe-inline'` porque Framer Motion anima atributos `style`. |
-| Clickjacking | `X-Frame-Options: DENY` y `frame-ancestors 'none'`. |
-| Spam y bots | Campo honeypot invisible (`website`): si se completa, se responde `200` pero no se guarda nada. Además, límite de 5 envíos cada 10 minutos por IP (IPv6 agrupada por /64), cupo global de 100 por hora con `429` y `Retry-After`, y tope de 50 MB para el archivo de mensajes. |
-| Evadir el límite falsificando la IP | La IP se toma del último salto no confiable de `X-Forwarded-For`, y Caddy sobrescribe esa cabecera. Una cabecera de CDN solo se acepta si se configura explícitamente. |
-| Cuerpos enormes (agotar memoria) | Sin `Content-Length` se responde `411`, y sobre 16 KB se responde `413`, antes de leer el cuerpo. |
-| Texto engañoso o corrupto | Se eliminan los caracteres de control y de dirección bidi. El emoji y los saltos de línea se conservan. |
-| Exposición de datos personales | El archivo se crea con permisos `0600`, el log nunca incluye el contenido del mensaje y la API responde con `Cache-Control: no-store`. |
-| Superficie expuesta | `/docs` y `/openapi.json` solo existen en desarrollo. CORS se limita al origen de Vite en desarrollo. Cualquier `/api/*` desconocido devuelve JSON `404`/`405`. Caddy quita la cabecera `Server`. |
-| Lectura de archivos fuera del build | Las rutas se resuelven con `resolve()` + `is_relative_to`, y solo se sirven extensiones permitidas. Caddy responde `404` a `*.md`, `*.br` y `*.gz`. |
-| Contenedor comprometido | La API (uid 10001) y Caddy (uid 10002) corren como usuarios sin privilegios; la API no publica puertos al host. Ambos contenedores usan sistema de archivos de solo lectura, `cap_drop: ALL`, `no-new-privileges` y límites de 1 CPU y 256 MB. |
-| Dependencias alteradas | Python se instala con `--require-hashes`. El CI ejecuta `pip-audit` y `npm audit`, y verifica que los lockfiles estén al día. |
-| Navegación sin cifrar | Caddy envía HSTS con arranque gradual (`max-age=300`) y obtiene HTTPS automático al configurar un dominio. |
-| Datos personales en mensajes | El sitio no recoge datos: el contacto es por `mailto:`. La API heredada `POST /api/contact` (sin uso desde el sitio) borra lo guardado a los 12 meses y avisa por webhook sin datos personales. |
-| Exposición de métricas y cardinalidad | `GET /api/metrics` admite autenticación Bearer (`METRICS_TOKEN`, comparación en tiempo constante con `hmac.compare_digest`), responde `Cache-Control: no-store`, normaliza las rutas a un conjunto fijo (sin explosión de cardinalidad) y nunca expone PII. |
+| Riesgo                                  | Cómo se mitiga                                                                                                                                                                                                                                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inyección de scripts (XSS)             | CSP con `script-src 'self'` más el hash SHA-256 del único script en línea, nunca `'unsafe-inline'` para scripts. `object-src 'none'` y `base-uri 'self'`. Los estilos sí permiten `'unsafe-inline'` porque Framer Motion anima atributos `style`.                         |
+| Clickjacking                            | `X-Frame-Options: DENY` y `frame-ancestors 'none'`.                                                                                                                                                                                                                                   |
+| Spam y bots                             | Campo honeypot invisible (`website`): si se completa, se responde `200` pero no se guarda nada. Además, límite de 5 envíos cada 10 minutos por IP (IPv6 agrupada por /64), cupo global de 100 por hora con `429` y `Retry-After`, y tope de 50 MB para el archivo de mensajes. |
+| Evadir el límite falsificando la IP    | La IP se toma del último salto no confiable de `X-Forwarded-For`, y Caddy sobrescribe esa cabecera. Una cabecera de CDN solo se acepta si se configura explícitamente.                                                                                                                |
+| Cuerpos enormes (agotar memoria)        | Sin `Content-Length` se responde `411`, y sobre 16 KB se responde `413`, antes de leer el cuerpo.                                                                                                                                                                                   |
+| Texto engañoso o corrupto              | Se eliminan los caracteres de control y de dirección bidi. El emoji y los saltos de línea se conservan.                                                                                                                                                                                 |
+| Exposición de datos personales         | El archivo se crea con permisos `0600`, el log nunca incluye el contenido del mensaje y la API responde con `Cache-Control: no-store`.                                                                                                                                                |
+| Superficie expuesta                     | `/docs` y `/openapi.json` solo existen en desarrollo. CORS se limita al origen de Vite en desarrollo. Cualquier `/api/*` desconocido devuelve JSON `404`/`405`. Caddy quita la cabecera `Server`.                                                                             |
+| Lectura de archivos fuera del build     | Las rutas se resuelven con `resolve()` + `is_relative_to`, y solo se sirven extensiones permitidas. Caddy responde `404` a `*.md`, `*.br` y `*.gz`.                                                                                                                           |
+| Contenedor comprometido                 | La API (uid 10001) y Caddy (uid 10002) corren como usuarios sin privilegios; la API no publica puertos al host. Ambos contenedores usan sistema de archivos de solo lectura, `cap_drop: ALL`, `no-new-privileges` y límites de 1 CPU y 256 MB.                                       |
+| Dependencias alteradas                  | Python se instala con `--require-hashes`. El CI ejecuta `pip-audit` y `npm audit`, y verifica que los lockfiles estén al día.                                                                                                                                                     |
+| Navegación sin cifrar                  | Caddy envía HSTS con arranque gradual (`max-age=300`) y obtiene HTTPS automático al configurar un dominio.                                                                                                                                                                            |
+| Datos personales en mensajes            | El sitio no recoge datos: el contacto es por `mailto:`. La API heredada `POST /api/contact` (sin uso desde el sitio) borra lo guardado a los 12 meses y avisa por webhook sin datos personales.                                                                                       |
+| Exposición de métricas y cardinalidad | `GET /api/metrics` admite autenticación Bearer (`METRICS_TOKEN`, comparación en tiempo constante con `hmac.compare_digest`), responde `Cache-Control: no-store`, normaliza las rutas a un conjunto fijo (sin explosión de cardinalidad) y nunca expone PII.                    |
 
 ### Agregar tus fotos a Hobbies
 
@@ -565,24 +541,14 @@ Alcanzaste el límite de 5 mensajes en 10 minutos. El propio mensaje indica cuá
 
 ## 🔭 Limitaciones conocidas y próximos pasos
 
-| Hoy | Evolución propuesta |
-|---|---|
-| El rate limiter vive en memoria: obliga a 1 worker y se reinicia con la API. | Un adaptador `RateLimiter` sobre Redis para escalar horizontalmente sin tocar el dominio. |
-| Los mensajes se guardan en un archivo JSONL y se leen por consola. No hay aviso al recibirlos. | Un adaptador que además notifique por email, o un repositorio sobre PostgreSQL con un panel de lectura protegido. |
-| El frontend se valida con lint y build (incluida la verificación de layout), pero no hay pruebas E2E automáticas en el CI. | Incorporar al CI el script de Playwright que ya existe en `docs/auditoria/e2e.mjs`. |
-| Los textos del portafolio están en el código (`frontend/src/data/`), en dos archivos por idioma (`content.js` / `content.en.js`, `hr.js` / `hr.en.js`): un cambio debe hacerse en ambos y requiere un nuevo build. | Moverlos a archivos de contenido (JSON o Markdown) editables sin tocar componentes. |
-| El repositorio no declara una licencia. | Agregar un archivo `LICENSE` que indique cómo puede reutilizarse el código. |
+| Hoy                                                                                                                                                                                                                            | Evolución propuesta                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| El rate limiter vive en memoria: obliga a 1 worker y se reinicia con la API.                                                                                                                                                   | Un adaptador `RateLimiter` sobre Redis para escalar horizontalmente sin tocar el dominio.                        |
+| Los mensajes se guardan en un archivo JSONL y se leen por consola. No hay aviso al recibirlos.                                                                                                                                 | Un adaptador que además notifique por email, o un repositorio sobre PostgreSQL con un panel de lectura protegido. |
+| El frontend se valida con lint y build (incluida la verificación de layout), pero no hay pruebas E2E automáticas en el CI.                                                                                                   | Incorporar al CI el script de Playwright que ya existe en `docs/auditoria/e2e.mjs`.                              |
+| Los textos del portafolio están en el código (`frontend/src/data/`), en dos archivos por idioma (`content.js` / `content.en.js`, `hr.js` / `hr.en.js`): un cambio debe hacerse en ambos y requiere un nuevo build. | Moverlos a archivos de contenido (JSON o Markdown) editables sin tocar componentes.                                |
+| El repositorio no declara una licencia.                                                                                                                                                                                        | Agregar un archivo `LICENSE` que indique cómo puede reutilizarse el código.                                    |
 
 ---
 
 <div align="center">
-
-**Desarrollado por [Maximiliano Caniullan](https://github.com/maximiliano-andres)**
-
-[![GitHub](https://img.shields.io/badge/GitHub-maximiliano--andres-181717?style=flat-square&logo=github)](https://github.com/maximiliano-andres)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-maximiliano--andres-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/maximiliano-andres)
-[![Email](https://img.shields.io/badge/Email-max.andres1995%40outlook.com-0078D4?style=flat-square&logo=microsoftoutlook&logoColor=white)](mailto:max.andres1995@outlook.com)
-
-<sub>Backend en Python · Arquitectura hexagonal · Seguridad web · Optimización de rendimiento · React · Docker y CI/CD</sub>
-
-</div>

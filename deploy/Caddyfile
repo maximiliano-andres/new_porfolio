@@ -48,7 +48,7 @@
 	@fonts path /fonts/*
 	header @fonts Cache-Control "public, max-age=2592000"
 	@img path /img/*
-	header @img Cache-Control "public, max-age=3600"
+	header @img Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
 	@cv path /cv/*
 	header @cv Cache-Control "no-cache"
 
