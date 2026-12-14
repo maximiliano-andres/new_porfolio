@@ -6,10 +6,22 @@ import { CORE, HR_ACCENT, LANG } from "../styles/theme.js";
 
 export const NOTIFICATION_MESSAGES = [
   {
-    title: "Guía de Interacción",
-    titleEn: "How to use this site",
-    text: "¡Bienvenido! Haz clic en los iconos de la barra inferior (Dock) para abrir las ventanas. Puedes arrastrarlas, minimizarlas o maximizarlas a pantalla completa. ¡Prueba Terminal.exe para ejecutar comandos!",
-    textEn: "Welcome! Click the icons in the bottom bar (the Dock) to open windows. You can drag, minimize or maximize them. Try Terminal.exe to run commands!",
+    title: "Guía rápida de uso",
+    titleEn: "Quick usage guide",
+    text: "¡Bienvenido! Usa la barra inferior con nombres para abrir cada sección, pulsa Menú para ver Mi CV, Simulador e Insignias, o usa Inicio y Guía arriba a la izquierda cuando quieras.",
+    textEn: "Welcome! Use the labeled bottom bar to open any section, tap Menu for My CV, Simulator and Badges, or use Home and Guide at the top-left anytime.",
+  },
+  {
+    title: "¿Encajo con tu oferta? (RRHH / TI)",
+    titleEn: "Do I fit your role? (HR / Tech)",
+    text: "🎯 En «Para RRHH» puedes tocar requisitos o pegar tu aviso para ver qué respaldo con proyectos reales, además de leer el Screening Express de entrevista.",
+    textEn: "🎯 In “For recruiters”, tap requirements or paste your job post to see what's backed by real projects, plus quick Screening Express Q&A.",
+  },
+  {
+    title: "Contacto en 1 toque y códigos QR",
+    titleEn: "One-tap contact & QR codes",
+    text: "📱 En «Contacto» y «Para RRHH» tienes plantillas de correo listas en 1 toque, botón Compartir y códigos QR visibles al instante para escanear desde tu celular.",
+    textEn: "📱 In “Contact” and “For recruiters”, you'll find one-tap email templates, a Share button and ready-to-scan QR codes for your phone.",
   },
   {
     title: "Migración a BUK",

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import {
   ChevronLeft, Code2, Compass, FileText, FolderGit2, Github, HelpCircle,
-  Hexagon, Languages, Mail, Pause, Play, Search, Trophy, User, Users, Volume2, X,
+  Hexagon, Home, Languages, Mail, Pause, Play, Search, Trophy, User, Users, Volume2, X,
 } from "lucide-react";
 import { isTopTrap, useFocusTrap } from "../lib/useFocusTrap.js";
 import { useAudience, useLang, useT } from "../app/context.js";
@@ -72,6 +72,14 @@ export function ButtonGuideModal({
       action: () => setLang(lang === "es" ? "en" : "es"),
     },
     {
+      id: "home",
+      Icon: Home,
+      accent: CORE,
+      name: t("Inicio (cuando hay ventanas)", "Home (when windows are open)"),
+      what: t("Cierra las ventanas abiertas y te devuelve al instante a la portada principal.", "Closes open windows and returns you straight to the home screen."),
+      tip: t("Aparece arriba a la izquierda apenas abres cualquier sección.", "Appears at the top-left as soon as you open any section."),
+    },
+    {
       id: "guide",
       Icon: HelpCircle,
       accent: CORE,
@@ -118,7 +126,7 @@ export function ButtonGuideModal({
       accent: hr ? HR_ACCENT : CORE,
       name: hr ? t("Ficha para RRHH", "Recruiter summary") : t("Ver proyectos", "View projects"),
       what: hr
-        ? t("Abre el resumen ejecutivo con disponibilidad, resultados medibles, texto copiable para ATS y vCard.", "Opens the executive summary with availability, measured outcomes, ATS-ready summary and vCard.")
+        ? t("Abre la ficha ejecutiva con «¿Encajo con tu oferta?», Screening Express, resumen ATS, vCard y códigos QR listos para escanear.", "Opens the executive summary with “Do I fit your role?”, Express Screening, ATS summary, vCard and ready-to-scan QR codes.")
         : t("Abre el catálogo de casos de estudio reales (Push HR, BiceVida, PUMA, GyG, IACC) con enfoque técnico y métricas.", "Opens real case studies (Push HR, BiceVida, PUMA, GyG, IACC) with technical details and metrics."),
       tip: t("Es el punto de partida recomendado al entrar al portafolio.", "Recommended starting point when visiting the portfolio."),
       actionLabel: t("Abrir ahora", "Open now"),
@@ -169,8 +177,8 @@ export function ButtonGuideModal({
       id: "close-win",
       Icon: X,
       accent: "#f87171",
-      name: t("Cerrar (botón rojo / ✕)", "Close (red dot / ✕)"),
-      what: t("Cierra la ventana actual y te devuelve a la ventana anterior o a la portada.", "Closes the active window and returns to the previous window or home screen."),
+      name: t("Controles de ventana (× · − · +)", "Window controls (× · − · +)"),
+      what: t("Cierra (×), minimiza (−) o amplía (+) la ventana actual. También puedes cerrar con la tecla Esc.", "Closes (×), minimizes (−) or maximizes (+) the active window. You can also press Esc to close."),
       tip: t("En móvil aparece como un botón grande «Cerrar» arriba a la izquierda.", "On mobile it appears as a large “Close” button at the top-left."),
     },
     {
@@ -193,9 +201,9 @@ export function ButtonGuideModal({
       id: "core-hub",
       Icon: Hexagon,
       accent: CORE,
-      name: t("Menú / Núcleo CORE", "Menu / CORE Hub"),
-      what: t("Muestra los 14 módulos del portafolio juntos (incluyendo Simulador, Notas técnicas y Cómo está hecho).", "Shows all 14 portfolio modules together (including Simulator, Tech notes and How it's built)."),
-      tip: t("En móvil está al centro de la barra inferior; en PC, toca el hexágono CORE del fondo.", "On mobile it's centered in the bottom bar; on desktop, click the background CORE hexagon."),
+      name: t("Botón Menú (14 módulos)", "Menu button (14 modules)"),
+      what: t("Muestra los 14 módulos del portafolio juntos (incluyendo Mi CV, Simulador, Notas técnicas y Cómo está hecho).", "Shows all 14 portfolio modules together (including My CV, Simulator, Tech notes and How it's built)."),
+      tip: t("Visible siempre en la barra inferior tanto en PC (al final) como en móvil (al centro).", "Always visible in the bottom bar on both desktop (at the end) and mobile (in the center)."),
       actionLabel: t("Abrir Menú", "Open Menu"),
       action: () => runAndClose(onOpenCore),
     },

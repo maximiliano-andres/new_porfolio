@@ -2,7 +2,7 @@
    and composes the components, windows and overlays from the modules below. */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, m, MotionConfig } from "framer-motion";
-import { BookOpen, Code2, Compass, Cpu, FileText, FolderGit2, Github, HelpCircle, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { Bell, BookOpen, Code2, Compass, Cpu, FileText, FolderGit2, Github, HelpCircle, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { BootScreen } from "../components/BootScreen.jsx";
 import { CircuitBackground } from "../components/CircuitBackground.jsx";
 import { Dock } from "../components/Dock.jsx";
@@ -915,87 +915,116 @@ export default function PolyglotPortfolio() {
       {/* Toast Notification — on phones it sits just above the dock (58px tall + 8px gap) so it never
           covers a window's title bar and its close/minimize controls; top-right card on larger screens */}
       <AnimatePresence>
-        {activeToast && !autoTour && (
+        {activeToast && !autoTour && (() => {
+          const toastAccent = activeToast.accent ?? CORE;
+          const isWarm = toastAccent === HR_ACCENT;
+          return (
           <m.div
             initial={{ opacity: 0, x: 100, y: 0 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
             exit={{ opacity: 0, x: 100 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed bottom-[80px] sm:bottom-auto sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[400px] short:w-[330px] short:max-h-[calc(100dvh-150px)] short:overflow-y-auto rounded-xl border p-3 sm:p-4 short:p-3 pointer-events-auto flex items-start gap-3 sm:gap-4 shadow-2xl select-none"
+            role="status"
+            aria-label={t("Notificación guía", "Guide notification")}
+            className="fixed bottom-[80px] sm:bottom-auto sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[415px] short:w-[340px] short:max-h-[calc(100dvh-150px)] short:overflow-y-auto rounded-xl border p-3.5 sm:p-4 short:p-3 pointer-events-auto flex flex-col gap-2.5 shadow-2xl select-none"
             style={{
               zoom: uiScale,
-              // opaque enough that a backdrop blur would be invisible: skipping it saves a re-blur per frame (BG-1)
-              background: "rgba(10,14,20,0.96)",
-              borderColor: `${activeToast.accent ?? CORE}33`,
-              boxShadow: `0 10px 30px -10px rgba(0,0,0,0.5), 0 0 0 1px ${activeToast.accent ?? CORE}11`,
+              // Distinctive eye-friendly tinted surface so notifications stand out clearly from dark windows
+              background: isWarm
+                ? "linear-gradient(135deg, rgba(42,35,18,0.97) 0%, rgba(24,22,16,0.97) 100%)"
+                : "linear-gradient(135deg, rgba(20,38,58,0.97) 0%, rgba(14,26,42,0.97) 100%)",
+              borderColor: `${toastAccent}70`,
+              borderLeft: `4px solid ${toastAccent}`,
+              boxShadow: `0 16px 38px -10px rgba(0,0,0,0.72), 0 0 24px -8px ${toastAccent}44`,
             }}
           >
-            {/* Text area */}
-            <div className="flex-1 min-w-0 pr-5 flex flex-col justify-center">
-              <div className="text-[12.5px] font-semibold text-white/90 mb-1" style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}>
-                {loc(activeToast, "title", lang)}
+            {/* Header row with notification badge + unmistakable "Cerrar" button */}
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div
+                  className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider mb-1.5"
+                  style={{
+                    background: `${toastAccent}22`,
+                    color: toastAccent,
+                    fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace",
+                  }}
+                >
+                  <Bell size={11} aria-hidden="true" />
+                  <span>{t("Notificación guía", "Guide tip")}</span>
+                </div>
+                <div className="text-[13.5px] font-semibold text-white leading-tight" style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}>
+                  {loc(activeToast, "title", lang)}
+                </div>
               </div>
-              {activeToast.text && (
-                <p className="text-[11.5px] text-white/70 leading-5">
-                  {loc(activeToast, "text", lang)}
-                </p>
-              )}
-              {activeToast.profiles && (
-                <>
-                  <ul className="space-y-1.5 mt-0.5">
-                    {activeToast.profiles.map((pr) => {
-                      const a = AUDIENCES.find((x) => x.id === pr.id);
-                      return (
-                        <li key={pr.id} className="flex gap-2 text-[11.5px] leading-5 text-white/70">
-                          <a.Icon size={13} className="shrink-0 mt-[3px]" style={{ color: a.color }} />
-                          <span><span className="font-medium" style={{ color: a.color }}>{loc(pr, "name", lang)}:</span> {loc(pr, "text", lang)}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {activeToast.profiles.map((pr) => {
-                      const a = AUDIENCES.find((x) => x.id === pr.id);
-                      const current = audience === pr.id;
-                      return (
-                        <button
-                          key={pr.id}
-                          onClick={() => { setAudience(pr.id); setActiveToast(null); }}
-                          className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
-                          style={current
-                            ? { background: a.color, color: "#05070b" }
-                            : { border: `1px solid ${a.color}55`, color: a.color }}
-                        >
-                          <a.Icon size={12} /> {t("Ver como", "View as")} {loc(a, "label", lang)}{current && " ✓"}
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="text-[10px] text-white/60 mt-2 short:hidden" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-                    {t("Puedes cambiarlo cuando quieras desde la barra superior.", "You can change it anytime from the top bar.")}
-                  </p>
-                </>
-              )}
+              <button
+                type="button"
+                onClick={() => setActiveToast(null)}
+                className="shrink-0 inline-flex items-center gap-1 min-h-[32px] sm:min-h-[28px] px-2.5 py-1 rounded-lg border border-white/25 bg-white/[0.10] text-[11px] font-medium text-white hover:bg-red-500/25 hover:border-red-400/60 hover:text-red-100 active:scale-95 transition-colors focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+                aria-label={t("Cerrar notificación", "Close notification")}
+                title={t("Cerrar notificación", "Close notification")}
+              >
+                <span aria-hidden="true" className="text-[13px] leading-none">×</span>
+                <span>{t("Cerrar", "Close")}</span>
+              </button>
             </div>
 
-            {/* Image (right side, larger, no contour) */}
-            <img
-              src="/img/logo_max_andres_160.webp" width={107} height={160} decoding="async"
-              alt=""
-              onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
-              className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 object-contain select-none self-center short:hidden"
-            />
+            <div className="flex items-start gap-3">
+              {/* Text area */}
+              <div className="flex-1 min-w-0 flex flex-col justify-center">
+                {activeToast.text && (
+                  <p className="text-[12.5px] text-white/85 leading-5">
+                    {loc(activeToast, "text", lang)}
+                  </p>
+                )}
+                {activeToast.profiles && (
+                  <>
+                    <ul className="space-y-1.5 mt-0.5">
+                      {activeToast.profiles.map((pr) => {
+                        const a = AUDIENCES.find((x) => x.id === pr.id);
+                        return (
+                          <li key={pr.id} className="flex gap-2 text-[11.5px] leading-5 text-white/85">
+                            <a.Icon size={13} className="shrink-0 mt-[3px]" style={{ color: a.color }} />
+                            <span><span className="font-medium" style={{ color: a.color }}>{loc(pr, "name", lang)}:</span> {loc(pr, "text", lang)}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {activeToast.profiles.map((pr) => {
+                        const a = AUDIENCES.find((x) => x.id === pr.id);
+                        const current = audience === pr.id;
+                        return (
+                          <button
+                            key={pr.id}
+                            onClick={() => { setAudience(pr.id); setActiveToast(null); }}
+                            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-medium transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+                            style={current
+                              ? { background: a.color, color: "#05070b" }
+                              : { border: `1px solid ${a.color}66`, color: a.color, background: `${a.color}12` }}
+                          >
+                            <a.Icon size={12} /> {t("Ver como", "View as")} {loc(a, "label", lang)}{current && " ✓"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10.5px] text-white/70 mt-2 short:hidden" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+                      {t("Puedes cambiarlo cuando quieras desde la barra superior.", "You can change it anytime from the top bar.")}
+                    </p>
+                  </>
+                )}
+              </div>
 
-            {/* Close button (absolute top-right) */}
-            <button
-              onClick={() => setActiveToast(null)}
-              className="absolute top-1.5 right-1.5 w-7 h-7 flex items-center justify-center rounded-md text-white/60 hover:text-white transition-colors text-[18px] leading-none focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
-              aria-label={t("Cerrar notificación", "Close notification")}
-            >
-              &times;
-            </button>
+              {/* Image (right side, larger, no contour) */}
+              <img
+                src="/img/logo_max_andres_160.webp" width={107} height={160} decoding="async"
+                alt=""
+                onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+                className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 object-contain select-none self-center short:hidden"
+              />
+            </div>
           </m.div>
-        )}
+          );
+        })()}
       </AnimatePresence>
     </div>
     </SystemContext.Provider>

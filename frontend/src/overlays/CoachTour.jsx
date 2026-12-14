@@ -7,12 +7,12 @@ import { useLang, useT } from "../app/context.js";
 import { loc } from "../data/system.js";
 
 const COACH_STEPS = [
-  { target: '[data-tour="dock"]', title: "Tu barra de navegación", titleEn: "Your navigation bar", text: "Cada botón abre una sección como una ventana. En móvil tienes accesos directos con nombre y el botón central Menú.", textEn: "Each button opens a section as a window. On mobile you have labeled shortcuts plus the center Menu button." },
-  { target: '[data-tour="core-mobile"]', title: "Menú completo (14 módulos)", titleEn: "Full menu (14 modules)", text: "Toca Menú para ver todas las secciones con su descripción, además de Buscar, Insignias y Sonido.", textEn: "Tap Menu to see every section with its description, plus Search, Badges and Sound." },
-  { target: '[data-tour="audience"]', title: "Dos formas de leer", titleEn: "Two ways to read", text: "TI muestra el detalle técnico; RRHH lo explica en lenguaje de negocio. Cámbialo cuando quieras.", textEn: "Tech shows the technical detail; HR explains it in business terms. Switch anytime." },
+  { target: '[data-tour="dock"]', title: "Tu barra de navegación", titleEn: "Your navigation bar", text: "Cada botón con nombre abre una sección (Sobre mí, Para RRHH, Skills, Proyectos, Contacto…). Cuando abras ventanas, aparece el botón Inicio arriba para volver a la portada.", textEn: "Each labeled button opens a section (About, For recruiters, Skills, Projects, Contact…). When windows are open, a Home button appears at the top to return here." },
+  { target: '[data-tour="core-mobile"]', title: "Menú completo (14 módulos)", titleEn: "Full menu (14 modules)", text: "Toca Menú para ver todas las secciones (Mi CV, Simulador, Notas, Insignias), además de Buscar y Sonido.", textEn: "Tap Menu to see every section (My CV, Simulator, Notes, Badges), plus Search and Sound." },
+  { target: '[data-tour="core-desktop"]', title: "Más secciones (Menú CORE)", titleEn: "More sections (CORE Menu)", text: "Haz clic en Menú para abrir Mi CV, el Simulador interactivo, Notas técnicas, Cómo está hecho e Insignias.", textEn: "Click Menu to open My CV, the interactive Simulator, Tech notes, How it's built and Badges." },
+  { target: '[data-tour="audience"]', title: "Dos formas de leer (TI / RRHH)", titleEn: "Two ways to read (Tech / HR)", text: "TI muestra detalle técnico; RRHH incluye «¿Encajo con tu oferta?», Screening Express y códigos QR listos para escanear.", textEn: "Tech shows technical detail; HR includes “Do I fit your role?”, Express Screening and ready-to-scan QR codes." },
   { target: '[data-tour="lang"]', title: "Español o inglés", titleEn: "Spanish or English", text: "Todo el portafolio está disponible en ambos idiomas.", textEn: "The whole portfolio is available in both languages." },
-  { target: '[data-tour="core"]', title: "El núcleo CORE", titleEn: "The CORE hub", text: "Es el centro de control del sistema: tócalo para ver todos los módulos a la vez.", textEn: "The system's control center: tap it to see every module at once." },
-  { target: '[data-tour="palette"]', title: "Busca lo que quieras", titleEn: "Search for anything", text: "Escribe «contacto», «hobbies» o «simulador» y llega directo. Con teclado: Ctrl + K.", textEn: "Type “contact”, “hobbies” or “simulator” and go straight there. Keyboard: Ctrl + K." },
+  { target: '[data-tour="palette"]', title: "Busca lo que quieras", titleEn: "Search for anything", text: "Escribe «contacto», «cv», «hobbies» o «simulador» y llega directo. Con teclado: Ctrl + K.", textEn: "Type “contact”, “cv”, “hobbies” or “simulator” and go straight there. Keyboard: Ctrl + K." },
   { target: '[data-tour="progress"]', title: "Explora y gana insignias", titleEn: "Explore and earn badges", text: "Tu avance se guarda aquí. ¿Llegarás al 100%?", textEn: "Your progress is saved here. Can you reach 100%?" },
   { target: '[data-tour="guide"]', title: "Guía de cada botón", titleEn: "Guide to every button", text: "¿Dudas sobre para qué sirve un botón? Toca Guía cuando quieras para ver la explicación y probarlo.", textEn: "Unsure what a button does? Tap Guide anytime to read what it does and try it." },
 ];
@@ -89,8 +89,19 @@ export function CoachTour({ open, onClose, onFinish }) {
           borderColor: `${CORE}55`,
         }}
       >
-        <div className="text-[10px] uppercase tracking-wider mb-1" style={{ color: CORE, fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          {t("Paso", "Step")} {i + 1} {t("de", "of")} {steps.length}
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <div className="text-[10px] uppercase tracking-wider" style={{ color: CORE, fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+            {t("Paso", "Step")} {i + 1} {t("de", "of")} {steps.length}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1 min-h-[28px] px-2 py-0.5 rounded-md border border-white/20 bg-white/[0.08] text-[11px] font-medium text-white/90 hover:bg-red-500/20 hover:border-red-400/50 hover:text-red-100 transition-colors focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+            aria-label={t("Cerrar tour guiado", "Close guided tour")}
+          >
+            <span aria-hidden="true" className="text-[13px] leading-none">×</span>
+            <span>{t("Cerrar", "Close")}</span>
+          </button>
         </div>
         <div className="text-[14px] font-semibold text-white mb-1" style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}>{loc(step, "title", lang)}</div>
         <p className="text-[12.5px] text-white/70 leading-5">{loc(step, "text", lang)}</p>
