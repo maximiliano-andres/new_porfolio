@@ -128,7 +128,7 @@ export function FloatingWindow({
         >
           {title}
         </span>
-        <div className="ml-auto pl-1 shrink-0">
+        <div className="hidden sm:block ml-auto pl-1 shrink-0">
           <AudienceToggle />
         </div>
       </m.div>

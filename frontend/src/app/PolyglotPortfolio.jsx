@@ -926,7 +926,7 @@ export default function PolyglotPortfolio() {
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
             role="status"
             aria-label={t("Notificación guía", "Guide notification")}
-            className="fixed bottom-[80px] sm:bottom-auto sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[415px] short:w-[340px] short:max-h-[calc(100dvh-150px)] short:overflow-y-auto rounded-xl border p-3.5 sm:p-4 short:p-3 pointer-events-auto flex flex-col gap-2.5 shadow-2xl select-none"
+            className="fixed top-[56px] sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[415px] short:w-[340px] max-h-[calc(100dvh-145px)] overflow-y-auto rounded-xl border p-3.5 sm:p-4 short:p-3 pointer-events-auto flex flex-col gap-2.5 shadow-2xl select-none"
             style={{
               zoom: uiScale,
               // Distinctive eye-friendly tinted surface so notifications stand out clearly from dark windows

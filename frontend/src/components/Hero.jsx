@@ -9,7 +9,7 @@ import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
 
 /* Fitts: minimum 46px touch height on mobile (42px compact on low/short screens) */
 const heroBtn =
-  "flex items-center justify-center gap-2 rounded-xl sm:rounded-lg min-h-[46px] low:min-h-[40px] sm:min-h-0 px-4 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[14px] sm:text-[13.5px] 2xl:text-[15px] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
+  "flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-lg min-h-[46px] low:min-h-[40px] sm:min-h-0 px-3 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[13.5px] sm:text-[13.5px] 2xl:text-[15px] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
 
 /* insets: { top, bottom } — px numbers in the app, CSS variables in the prerendered shell.
    animateIn: false when taking over a prerendered shell, so the hero doesn't fade in a second time. */
@@ -73,7 +73,7 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
         {/* short: (landscape phones) the same switch is always in the top bar; hiding this copy is what lets the buttons
             below clear the dock on a 375px-tall screen */}
         <div
-          className="flex flex-col items-center gap-2 mb-5 low:mb-3 short:hidden pointer-events-auto rounded-2xl border px-3.5 py-2.5 low:px-3 low:py-2"
+          className="flex flex-col items-center gap-2 mb-5 low:mb-3 short:hidden pointer-events-auto w-full max-w-[360px] sm:w-auto sm:max-w-none rounded-2xl border px-2.5 sm:px-3.5 py-2.5 low:py-2"
           style={{
             borderColor: `${hr ? HR_ACCENT : CORE}40`,
             background: `linear-gradient(180deg, ${hr ? HR_ACCENT : CORE}12, rgba(11,16,24,0.82))`,

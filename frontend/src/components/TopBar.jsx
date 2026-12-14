@@ -82,10 +82,10 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
   return (
     <header
-      className="fixed top-0 inset-x-0 z-[90] flex items-center justify-between gap-2 px-3 sm:px-6 py-2 pointer-events-none"
+      className="fixed top-0 inset-x-0 z-[90] flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-2 pointer-events-none"
       style={{ zoom: scale, background: "linear-gradient(to bottom, rgba(5,7,11,0.86), rgba(5,7,11,0.35) 75%, transparent)" }}
     >
-      <div className="flex items-center gap-2 pointer-events-auto min-w-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto min-w-0">
         {openCount > 0 && onHome && (
           <button
             type="button"
@@ -94,8 +94,8 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
             aria-label={t("Volver a la portada principal", "Return to home screen")}
             title={t("Cerrar ventanas y volver al inicio", "Close windows and go home")}
           >
-            <Home size={13} className="shrink-0" style={{ color: CORE }} />
-            <span className="hidden min-[380px]:inline text-[11px] sm:text-[10.5px] font-medium" style={MONO}>{t("Inicio", "Home")}</span>
+            <Home size={14} className="shrink-0" style={{ color: CORE }} />
+            <span className="hidden sm:inline text-[10.5px] font-medium" style={MONO}>{t("Inicio", "Home")}</span>
           </button>
         )}
         <button
@@ -110,7 +110,7 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
         </button>
       </div>
       {audience !== "rrhh" && <LiveMetrics openCount={openCount} />}
-      <div className="flex items-center gap-2 sm:gap-2.5 pointer-events-auto shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto shrink-0">
         <button data-live data-tour="progress" onClick={onBadges} className={`hidden sm:inline-flex ${iconBtn}`} aria-label={t(`Exploración ${progress}%. Ver insignias`, `Explored ${progress}%. View badges`)} title={t("Progreso de exploración e insignias", "Exploration progress and badges")}>
           <Trophy size={13} style={{ color: HR_ACCENT }} />
           <span className="hidden sm:block w-10 h-1 rounded-full bg-white/10 overflow-hidden">
