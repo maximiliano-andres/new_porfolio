@@ -1,7 +1,9 @@
 /* Window contents for the RRHH view, including the dedicated recruiter summary. */
 import { useEffect, useRef, useState } from "react";
-import { Briefcase, Calendar, Check, CheckCircle2, ChevronRight, ClipboardCopy, Contact, Copy, FileText, Linkedin, MapPin, Target, TrendingUp } from "lucide-react";
+import { Briefcase, Calendar, Check, CheckCircle2, ChevronRight, ClipboardCopy, Contact, Copy, FileText, Linkedin, MapPin, Share2, Target, TrendingUp } from "lucide-react";
 import { BeforeAfter, CareerTimeline, Chip, CopyLinkButton, CountUp, SectionTitle, SimulatorBanner, Tilt } from "../components/ui.jsx";
+import { JobFitChecker, QrCard, ScreeningExpress } from "../components/RecruiterTools.jsx";
+import { shareOrCopy } from "../lib/qr.js";
 import { useCareerRows } from "../lib/career.js";
 import { useLang, useT } from "../app/context.js";
 import { useContent } from "../data/useContent.js";
@@ -93,6 +95,17 @@ export function HRSummaryContent({ onOpen }) {
   const { HR_FACTS, HR_KPIS, HR_SEEKING, HR_DOMAIN, HR_WORKSTYLE, HR_ROLES, ATS_KEYWORDS, HR_GLOSSARY } = useHR();
   const [copied, copy] = useCopied();
 
+  const shareSummary = async () => {
+    const res = await shareOrCopy({
+      title: t("Ficha RRHH · Maximiliano Caniullán", "Recruiter Summary · Maximiliano Caniullán"),
+      text: summary,
+      url: portfolioUrl(lang),
+    });
+    if (res === "shared" || res === "copied") {
+      copy("share", summary);
+    }
+  };
+
   // ready-to-paste summary for an ATS note or an email to the hiring manager
   const summary = [
     `${FULL_NAME} — Backend Developer (Java/Spring Boot, Python/FastAPI, Node.js)`,
@@ -138,11 +151,32 @@ export function HRSummaryContent({ onOpen }) {
             <Contact size={13} /> {t("Descargar contacto (vCard)", "Download contact (vCard)")}
           </button>
           <CopyLinkButton className="justify-center rounded-lg! py-2! text-[11.5px]!" params={{ vista: "rrhh", lang: lang === "en" ? "en" : null }} label={t("Copiar enlace a esta ficha", "Copy link to this summary")} />
+          <button type="button" onClick={shareSummary} className={kitBtn}>
+            {copied === "share" ? <Check size={13} style={{ color: LANG.node.c2 }} /> : <Share2 size={13} />}
+            {copied === "share" ? t("Listo para enviar", "Ready to share") : t("Compartir ficha", "Share summary")}
+          </button>
+          <button type="button" onClick={() => onOpen("contact")} className={`${kitBtn} @md:col-span-2`}>
+            <Calendar size={13} style={{ color: HR_ACCENT }} />
+            {t("Plantillas rápidas de correo", "Quick email templates")}
+          </button>
         </div>
+        <QrCard url={portfolioUrl(lang)} label={t("Ficha RRHH · Maximiliano Caniullán", "Recruiter summary · Maximiliano Caniullán")} />
         <details className="mt-2.5">
           <summary className="relative cursor-pointer text-[11px] text-white/55 hover:text-white/80 select-none after:absolute after:content-[''] after:inset-x-0 after:-inset-y-2" style={MONO}>{t("Ver el resumen que se copia", "Preview the copied summary")}</summary>
           <pre className="mt-2 whitespace-pre-wrap rounded-lg border border-white/10 bg-black/30 p-3 text-[11px] leading-5 text-white/70 select-text" style={MONO}>{summary}</pre>
         </details>
+      </section>
+
+      {/* interactive job fit checker */}
+      <section>
+        <SectionTitle>{t("Verificador rápido de vacante", "Quick role fit checker")}</SectionTitle>
+        <JobFitChecker onOpen={onOpen} />
+      </section>
+
+      {/* screening express Q&A */}
+      <section>
+        <SectionTitle>{t("Screening express · Preguntas frecuentes", "Express screening · Frequent Q&A")}</SectionTitle>
+        <ScreeningExpress onOpen={onOpen} />
       </section>
 
       <section>

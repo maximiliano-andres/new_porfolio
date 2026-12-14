@@ -1,6 +1,6 @@
 /* Boot sequence staged as a compile log; ends by asking which profile to explore. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
+import { m } from "framer-motion";
 import { AUDIENCES, BOOT_LINES } from "../data/shell.js";
 import { prefersReducedMotion } from "../lib/env.js";
 import { sound } from "../lib/sound.js";
@@ -91,7 +91,7 @@ export function BootScreen({ onDone, onChoose, current }) {
     >
       <div
         className="w-full max-w-xl rounded-lg border px-4 py-4 sm:px-6 sm:py-6 cursor-default"
-        onClick={(e) => done && e.stopPropagation()}
+        onClick={(e) => e.stopPropagation()}
         style={{
           borderColor: "rgba(34,211,238,0.25)",
           background: "rgba(10,14,20,0.92)",
@@ -106,7 +106,7 @@ export function BootScreen({ onDone, onChoose, current }) {
 
           <span onClick={(e) => e.stopPropagation()}><LangToggle /></span>
         </div>
-        <div className="text-[9.5px] min-[380px]:text-[11px] sm:text-[13px] leading-5 sm:leading-6 min-h-[180px] sm:min-h-[210px] short:min-h-0 overflow-x-auto" role="status" aria-live="polite">
+        <div className="text-[9.5px] min-[380px]:text-[10.5px] sm:text-[12px] leading-5 min-h-[110px] sm:min-h-[130px] short:min-h-0 overflow-x-auto" role="status" aria-live="polite">
           {BOOT_LINES.slice(0, count).map((line, i) => (
             <div
               key={i}
@@ -119,46 +119,44 @@ export function BootScreen({ onDone, onChoose, current }) {
             </div>
           ))}
         </div>
-        <AnimatePresence>
-          {done && (
-            <m.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="mt-4 pt-4 border-t border-white/10"
-            >
-              <p className="text-[12px] sm:text-[13px] mb-3" style={{ color: CORE }}>
-                $ select --profile <span className="animate-pulse">_</span>
-              </p>
-              <p className="text-[12.5px] text-white/70 mb-3" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif" }}>
-                {t("¿Cómo quieres explorar este portafolio?", "How would you like to explore this portfolio?")}
-              </p>
-              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5">
-                {AUDIENCES.map((a, i) => (
-                  <button
-                    key={a.id}
-                    ref={i === 0 ? firstChoiceRef : undefined}
-                    onClick={choose(a.id)}
-                    className="group text-left rounded-lg border px-3.5 py-3 transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
-                    style={{ borderColor: `${a.color}${current === a.id ? "88" : "40"}`, background: `${a.color}0f` }}
-                  >
-                    <span className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: a.color }}>
-                      <a.Icon size={15} /> {loc(a, "long", lang)}
-                    </span>
-                    <span className="block text-[11.5px] text-white/60 mt-1 leading-4" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif" }}>
-                      {a.id === "ti"
-                        ? t("Tecnologías, arquitectura y métricas.", "Technologies, architecture and metrics.")
-                        : t("Lenguaje de negocio, sin tecnicismos.", "Business language, no jargon.")}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
-        <p className="mt-3 text-right text-[10px] text-white/60" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          {done ? t("puedes cambiarlo después desde la barra superior", "you can change it later from the top bar") : <>{t("clic o Esc para saltar", "click or Esc to skip")} &rarr;</>}
-        </p>
+        <div className="mt-4 pt-4 border-t border-white/10">
+          <p className="text-[13px] font-medium text-white mb-1" style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}>
+            {t("¿Cómo quieres explorar este portafolio?", "How would you like to explore this portfolio?")}
+          </p>
+          <p className="text-[11.5px] text-white/60 mb-3" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif" }}>
+            {t("Elige la vista que te resulte más cómoda (puedes cambiarla después arriba).", "Pick whichever view feels easiest (you can switch anytime from the top bar).")}
+          </p>
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-2.5">
+            {AUDIENCES.map((a, i) => (
+              <button
+                key={a.id}
+                ref={i === 0 ? firstChoiceRef : undefined}
+                onClick={choose(a.id)}
+                className="group text-left rounded-lg border px-3.5 py-3 min-h-[68px] transition-all hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+                style={{ borderColor: `${a.color}${current === a.id ? "88" : "40"}`, background: `${a.color}0f` }}
+              >
+                <span className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: a.color }}>
+                  <a.Icon size={15} /> {loc(a, "long", lang)}
+                </span>
+                <span className="block text-[11.5px] text-white/65 mt-1 leading-4" style={{ fontFamily: "'Inter', 'Inter Fallback', sans-serif" }}>
+                  {a.id === "ti"
+                    ? t("Tecnologías, arquitectura y métricas.", "Technologies, architecture and metrics.")
+                    : t("Lenguaje de negocio, sin tecnicismos.", "Business language, no jargon.")}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="mt-3 flex items-center justify-between gap-2 text-[10.5px] text-white/60" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+          <span>{done ? t("Listo", "Ready") : t("Iniciando…", "Starting…")}</span>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); finish(); }}
+            className="text-white/70 hover:text-white underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden rounded-sm"
+          >
+            {t("Entrar directo (Esc)", "Skip (Esc)")} &rarr;
+          </button>
+        </div>
       </div>
     </m.div>
   );

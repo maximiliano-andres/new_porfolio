@@ -72,8 +72,19 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
         </p>
         {/* short: (landscape phones) the same switch is always in the top bar; hiding this copy is what lets the buttons
             below clear the dock on a 375px-tall screen */}
-        <div className="flex flex-col items-center gap-2 mb-6 low:mb-3 short:hidden pointer-events-auto">
-          <span className="text-[10.5px] uppercase tracking-wider text-white/60" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+        <div
+          className="flex flex-col items-center gap-2 mb-5 low:mb-3 short:hidden pointer-events-auto rounded-2xl border px-3.5 py-2.5 low:px-3 low:py-2"
+          style={{
+            borderColor: `${hr ? HR_ACCENT : CORE}40`,
+            background: `linear-gradient(180deg, ${hr ? HR_ACCENT : CORE}12, rgba(11,16,24,0.82))`,
+            boxShadow: `0 10px 30px -14px ${hr ? HR_ACCENT : CORE}55`,
+          }}
+        >
+          <span
+            className="inline-flex items-center gap-1.5 text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-wider text-white/90"
+            style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}
+          >
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: hr ? HR_ACCENT : CORE }} aria-hidden="true" />
             {t("Ver el portafolio como", "View the portfolio as")}
           </span>
           <AudienceToggle variant="long" />

@@ -422,6 +422,16 @@ export default function PolyglotPortfolio() {
     restoreFocusLater("project-detail");
     setProjectWin((p) => ({ ...p, open: false }));
   }, [restoreFocusLater]);
+  const closeAll = useCallback(() => {
+    setWindows((prev) => {
+      const next = {};
+      for (const [id, win] of Object.entries(prev)) {
+        next[id] = { ...win, open: false, minimized: false, maximized: false };
+      }
+      return next;
+    });
+    setProjectWin((p) => (p.open ? { ...p, open: false, minimized: false, maximized: false } : p));
+  }, []);
   const minimizeProject = useCallback(() => {
     if (!projectWinRef.current.minimized) restoreFocusLater("project-detail");
     setProjectWin((p) => ({ ...p, minimized: !p.minimized }));
@@ -714,6 +724,7 @@ export default function PolyglotPortfolio() {
         scale={uiScale}
         openCount={openCount}
         progress={progress}
+        onHome={closeAll}
         onPalette={() => setPaletteOpen(true)}
         onBadges={() => openWindow("badges")}
         onGuide={() => setGuideOpen(true)}

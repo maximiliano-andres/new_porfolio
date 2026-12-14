@@ -27,12 +27,22 @@ export function AudienceToggle({ variant = "compact", edge = false }) {
     setAudience(next.id);
     groupRef.current?.querySelector(`[data-audience-id="${next.id}"]`)?.focus();
   };
+  const activeObj = AUDIENCES.find((a) => a.id === audience) || AUDIENCES[0];
   return (
     <div
       ref={groupRef}
       role="radiogroup"
       aria-label={lang === "en" ? "Content profile" : "Lenguaje del contenido"}
-      className="inline-flex items-center shrink-0 rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 p-0.5"
+      className={
+        long
+          ? "inline-flex items-center shrink-0 rounded-full border p-1 bg-[#0b1018]/95 transition-shadow"
+          : "inline-flex items-center shrink-0 rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 p-0.5"
+      }
+      style={
+        long
+          ? { borderColor: `${activeObj.color}66`, boxShadow: `0 0 26px -6px ${activeObj.color}55` }
+          : undefined
+      }
       onPointerDown={(e) => e.stopPropagation()}
       onKeyDown={onKeyDown}
     >
@@ -47,20 +57,29 @@ export function AudienceToggle({ variant = "compact", edge = false }) {
             tabIndex={active ? 0 : -1}
             title={loc(a, "hint", lang)}
             onClick={() => setAudience(a.id)}
-            className={`relative inline-flex items-center rounded-full font-medium transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden ${edge ? EDGE_HIT : ""} ${long ? "gap-1.5 px-4 py-2 text-[12.5px]" : "gap-1 px-3 sm:px-2.5 py-2 sm:py-[7px] text-[11px] sm:text-[10px] leading-none"
-              }`}
-            style={{ color: active ? "#05070b" : "rgba(255,255,255,0.68)", fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}
+            className={`relative inline-flex items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden ${edge ? EDGE_HIT : ""} ${
+              long
+                ? `gap-2 min-h-[42px] low:min-h-[36px] px-4 sm:px-5 py-2 low:py-1.5 text-[13px] sm:text-[13.5px] font-semibold ${active ? "" : "hover:bg-white/[0.07]"}`
+                : "gap-1 px-3 sm:px-2.5 py-2 sm:py-[7px] text-[11px] sm:text-[10px] leading-none font-medium"
+            }`}
+            style={{
+              color: active ? "#05070b" : long ? "rgba(255,255,255,0.88)" : "rgba(255,255,255,0.68)",
+              fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace",
+            }}
           >
             {active && (
               <m.span
                 layoutId={`audience-pill-${uid}`}
                 className="absolute inset-0 rounded-full"
-                style={{ background: a.color }}
+                style={{
+                  background: a.color,
+                  boxShadow: long ? `0 4px 16px -2px ${a.color}77` : undefined,
+                }}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
             <span className="relative inline-flex items-center gap-1.5">
-              {long && <a.Icon size={13} />}
+              {long && <a.Icon size={15} />}
               {long ? loc(a, "long", lang) : loc(a, "label", lang)}
             </span>
           </button>

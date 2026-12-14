@@ -1,6 +1,6 @@
 /* Top bar: live-ish system metrics, exploration progress, search, guide, sound and profile toggle. */
 import { memo, useCallback, useEffect, useState } from "react";
-import { Cpu, Gauge, Github, HelpCircle, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
+import { Cpu, Gauge, Github, HelpCircle, Home, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
 import { AudienceToggle, LangToggle } from "./audience.jsx";
 import { useAudience, useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
@@ -69,7 +69,7 @@ const LiveClock = memo(function LiveClock() {
 });
 
 /* metrics follow what the visitor does: every open window is a "process" that adds load */
-export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBadges, onGuide, soundOn, onToggleSound }) {
+export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalette, onBadges, onGuide, soundOn, onToggleSound }) {
   const t = useT();
   const { audience } = useAudience();
   /* Fitts: desktop 28px pills / mobile 36px+ pills whose invisible ::after hit area reaches the top edge
@@ -86,6 +86,18 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onPalette, onBa
       style={{ zoom: scale, background: "linear-gradient(to bottom, rgba(5,7,11,0.86), rgba(5,7,11,0.35) 75%, transparent)" }}
     >
       <div className="flex items-center gap-2 pointer-events-auto min-w-0">
+        {openCount > 0 && onHome && (
+          <button
+            type="button"
+            onClick={onHome}
+            className={iconBtn}
+            aria-label={t("Volver a la portada principal", "Return to home screen")}
+            title={t("Cerrar ventanas y volver al inicio", "Close windows and go home")}
+          >
+            <Home size={13} className="shrink-0" style={{ color: CORE }} />
+            <span className="hidden min-[380px]:inline text-[11px] sm:text-[10.5px] font-medium" style={MONO}>{t("Inicio", "Home")}</span>
+          </button>
+        )}
         <button
           data-tour="guide"
           onClick={onGuide}

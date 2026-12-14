@@ -50,7 +50,7 @@ export function FloatingWindow({
   // light (gap-2.5 = 10px on phones → 5px, sm:gap-1.5 = 6px → 3px): wider areas overlapped, and the later light won
   // the overlap, so a click on the right edge of "close" minimized the window (Fitts: neighbours must not share area)
   const dotCls =
-    "relative w-3 h-3 rounded-full hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden after:absolute after:-inset-y-2 after:-inset-x-[5px] sm:after:-inset-x-[3px] after:content-['']";
+    "relative w-3.5 h-3.5 rounded-full inline-flex items-center justify-center text-[9px] font-bold leading-none text-black/75 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden after:absolute after:-inset-y-2 after:-inset-x-[5px] sm:after:-inset-x-[3px] after:content-['']";
 
   return (
     <m.div
@@ -110,9 +110,15 @@ export function FloatingWindow({
           </button>
         ) : (
           <div className="flex items-center gap-1.5 mr-1" onPointerDown={(e) => e.stopPropagation()}>
-            <button aria-label={`${t("Cerrar", "Close")} ${title}`} onClick={() => onClose(id)} className={`${dotCls} bg-[#ff5f56]`} />
-            <button aria-label={`${t("Minimizar", "Minimize")} ${title}`} onClick={() => onMinimize(id)} className={`${dotCls} bg-[#ffbd2e]`} />
-            <button aria-label={`${t("Maximizar", "Maximize")} ${title}`} onClick={() => onMaximize(id)} className={`${dotCls} bg-[#27c93f]`} />
+            <button aria-label={`${t("Cerrar", "Close")} ${title}`} title={t("Cerrar", "Close")} onClick={() => onClose(id)} className={`${dotCls} bg-[#ff5f56]`}>
+              <span aria-hidden="true">×</span>
+            </button>
+            <button aria-label={`${t("Minimizar", "Minimize")} ${title}`} title={t("Minimizar", "Minimize")} onClick={() => onMinimize(id)} className={`${dotCls} bg-[#ffbd2e]`}>
+              <span aria-hidden="true">−</span>
+            </button>
+            <button aria-label={`${isMaximized ? t("Restaurar", "Restore") : t("Maximizar", "Maximize")} ${title}`} title={isMaximized ? t("Restaurar tamaño", "Restore size") : t("Ampliar ventana", "Maximize window")} onClick={() => onMaximize(id)} className={`${dotCls} bg-[#27c93f]`}>
+              <span aria-hidden="true">{isMaximized ? "⤡" : "+"}</span>
+            </button>
           </div>
         )}
         <IconCmp size={14} className="shrink-0" style={{ color: accent }} />
@@ -145,8 +151,8 @@ export function FloatingWindow({
           className="@container flex flex-col overflow-y-auto overscroll-contain px-4 py-4 sm:px-5 sm:py-5 flex-1 min-h-0"
           style={{ scrollbarWidth: "thin", zoom: scale }}
         >
-          {/* cap line length when a window is maximized on wide screens */}
-          <div className="w-full max-w-[1080px] mx-auto flex flex-col flex-1">
+          {/* cap line length when a window is maximized on wide/4K screens (ISO 9241-303) */}
+          <div className="w-full max-w-[920px] mx-auto flex flex-col flex-1">
             <SectionBoundary name={title}>
               <Suspense fallback={<WindowSkeleton />}>{children}</Suspense>
             </SectionBoundary>

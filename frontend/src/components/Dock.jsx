@@ -105,8 +105,8 @@ export const Dock = memo(function Dock({ items, windows, onToggle, onOpenMenu, h
         })}
       </div>
 
-      {/* Desktop (sm+): classic 9-icon dock with shortcuts and circuit trace hover */}
-      <div className="hidden sm:flex items-center gap-1.5">
+      {/* Desktop (sm+): labeled 9-icon dock + visible Menu button (CORE hub) within the 62px height budget */}
+      <div className="hidden sm:flex items-center gap-1">
         {items.map((it, i) => {
           const w = windows[it.id];
           const active = w?.open && !w?.minimized;
@@ -122,34 +122,50 @@ export const Dock = memo(function Dock({ items, windows, onToggle, onOpenMenu, h
               aria-label={it.label}
               aria-keyshortcuts={shortcuts ? String(i + 1) : undefined}
               aria-pressed={active}
-              className={`group relative flex flex-col items-center justify-center w-11 h-11 shrink-0 rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden hover:-translate-y-1 ${DOCK_HIT}`}
+              className={`group relative flex flex-col items-center justify-center gap-1 h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 shrink-0 rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
               style={{
                 background: active ? `${it.accent}22` : "transparent",
               }}
               title={shortcuts ? `${it.label} (${i + 1})` : it.label}
             >
               <it.IconCmp
-                size={18}
-                style={{ color: active ? it.accent : "rgba(255,255,255,0.65)" }}
+                size={16}
+                style={{ color: active ? it.accent : "rgba(255,255,255,0.75)" }}
               />
               <span
-                className="absolute -top-1.5 w-1 h-1 rounded-full"
+                className="text-[9.5px] leading-none font-medium truncate max-w-[54px] md:max-w-[68px]"
+                style={{ color: active ? "#ffffff" : "rgba(255,255,255,0.72)" }}
+              >
+                {it.label}
+              </span>
+              <span
+                className="absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full"
                 style={{ background: w?.open ? it.accent : "transparent" }}
               />
-              <span
-                className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md px-2 py-1 text-[10px] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
-                style={{
-                  background: "rgba(10,14,20,0.95)",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                  color: "rgba(255,255,255,0.85)",
-                  fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace",
-                }}
-              >
-                {it.label}{shortcuts && <span className="text-white/60"> {i + 1}</span>}
-              </span>
             </button>
           );
         })}
+        <span className="w-px h-7 bg-white/12 mx-0.5 shrink-0" aria-hidden="true" />
+        <button
+          type="button"
+          data-tour="core-desktop"
+          onClick={() => onOpenMenu?.()}
+          aria-label={t("Abrir menú completo de secciones (CV, Simulador, Insignias)", "Open full sections menu (CV, Simulator, Badges)")}
+          title={t("Más secciones: Mi CV, Simulador, Notas, Insignias", "More sections: My CV, Simulator, Notes, Badges")}
+          className={`group relative flex flex-col items-center justify-center gap-1 h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 shrink-0 rounded-xl border transition-all duration-200 focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
+          style={{
+            background: `linear-gradient(180deg, ${CORE}22, ${CORE}0d)`,
+            borderColor: `${CORE}55`,
+          }}
+        >
+          <Hexagon size={16} style={{ color: CORE }} />
+          <span
+            className="text-[9.5px] leading-none font-semibold"
+            style={{ color: CORE, fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}
+          >
+            {t("Menú", "Menu")}
+          </span>
+        </button>
       </div>
     </nav>
   );
