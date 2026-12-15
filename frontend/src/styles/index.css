@@ -62,6 +62,7 @@ body,
   height: 100%;
 }
 html {
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -108,3 +109,48 @@ html[data-boot] [data-shell-hero] { visibility: hidden; }
 /* the animation engine (lazy chunk) could not be downloaded and no reload was possible: show the UI without
    animations instead of leaving it frozen at the `initial` opacity 0 of every animated element */
 html[data-nomotion] #root [style*="opacity: 0"]:not([aria-hidden="true"] *) { opacity: 1 !important; transform: none !important; }
+
+/* ---------- ISO/IEC 40500 (WCAG 1.4.11) & device contrast resilience ---------- */
+/* On narrow mobile screens (budget LCDs / outdoor sunlight), keep interactive control borders clearly visible */
+@media (max-width: 639px) {
+  button[class*="border-white/1"],
+  a[class*="border-white/1"],
+  input[class*="border-white/1"],
+  textarea[class*="border-white/1"] {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+}
+
+/* Automatic OS High Contrast (prefers-contrast: more) AND manual High Contrast toggle (data-contrast="high") */
+@media (prefers-contrast: more) {
+  body { background-color: #000000; color: #ffffff; }
+  [data-motion] { opacity: 0.18; }
+  [data-win], nav[data-tour="dock"] { background: #000000 !important; border-color: rgba(255, 255, 255, 0.72) !important; }
+  button, a, input, textarea { border-color: rgba(255, 255, 255, 0.65); }
+  [class*="text-white/5"], [class*="text-white/6"], [class*="text-white/7"] { color: rgba(255, 255, 255, 0.94) !important; }
+  :focus-visible { outline: 2px solid #22d3ee !important; outline-offset: 2px; }
+}
+
+html[data-contrast="high"] body { background-color: #000000; color: #ffffff; }
+html[data-contrast="high"] [data-motion] { opacity: 0.18; }
+html[data-contrast="high"] [data-win],
+html[data-contrast="high"] nav[data-tour="dock"] { background: #000000 !important; border-color: rgba(255, 255, 255, 0.75) !important; }
+html[data-contrast="high"] button[class*="border"],
+html[data-contrast="high"] a[class*="border"],
+html[data-contrast="high"] input,
+html[data-contrast="high"] textarea { border-color: rgba(255, 255, 255, 0.68) !important; }
+html[data-contrast="high"] [class*="bg-white/[0.0"] { background-color: #0f172a !important; }
+html[data-contrast="high"] [class*="text-white/5"],
+html[data-contrast="high"] [class*="text-white/6"],
+html[data-contrast="high"] [class*="text-white/7"] { color: rgba(255, 255, 255, 0.94) !important; }
+html[data-contrast="high"] :focus-visible { outline: 2px solid #22d3ee !important; outline-offset: 2px; }
+
+/* System Forced Colors mode (Windows High Contrast / Android accessibility overrides) */
+@media (forced-colors: active) {
+  [data-motion] { display: none; }
+  button, a, [data-win], nav[data-tour="dock"] {
+    border: 1px solid ButtonText !important;
+    forced-color-adjust: auto;
+  }
+  :focus-visible { outline: 2px solid Highlight !important; outline-offset: 2px; }
+}

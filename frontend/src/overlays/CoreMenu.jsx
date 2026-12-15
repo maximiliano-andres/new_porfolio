@@ -1,7 +1,7 @@
 /* CORE control hub: radial menu on desktop, ergonomic labeled Bottom Sheet on mobile. */
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { HelpCircle, Hexagon, Search, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { Contrast, HelpCircle, Hexagon, Search, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { isTopTrap, useFocusTrap } from "../lib/useFocusTrap.js";
 import { CORE, HR_ACCENT } from "../styles/theme.js";
 import { useT } from "../app/context.js";
@@ -81,8 +81,8 @@ function coreLayout(n, area, topReserve) {
 
 export function CoreMenu({
   open, onClose, origin, area, items, onPick,
-  isMobile = false, windows = {}, progress = 0, soundOn = false,
-  onPalette, onBadges, onToggleSound, onGuide,
+  isMobile = false, windows = {}, progress = 0, soundOn = false, highContrast = false,
+  onPalette, onBadges, onToggleSound, onToggleContrast, onGuide,
 }) {
   const t = useT();
   const [hover, setHover] = useState(null);
@@ -143,28 +143,37 @@ export function CoreMenu({
 
           <div className="overflow-y-auto overscroll-contain px-4 py-3 space-y-3" style={{ scrollbarWidth: "thin" }}>
             {/* Quick tools moved into the thumb zone on mobile */}
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => { onClose(); onPalette?.(); }}
-                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2 flex flex-col items-center justify-center gap-1 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 flex items-center justify-center gap-2 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
               >
                 <Search size={16} style={{ color: CORE }} />
-                <span className="text-[11px] font-medium">{t("Buscar", "Search")}</span>
+                <span className="text-[11.5px] font-medium">{t("Buscar", "Search")}</span>
               </button>
               <button
                 onClick={() => { onClose(); onBadges?.(); }}
-                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2 flex flex-col items-center justify-center gap-1 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 flex items-center justify-center gap-2 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
               >
                 <Trophy size={16} style={{ color: HR_ACCENT }} />
-                <span className="text-[11px] font-medium tabular-nums">{t("Insignias", "Badges")} · {progress}%</span>
+                <span className="text-[11.5px] font-medium tabular-nums">{t("Insignias", "Badges")} · {progress}%</span>
               </button>
               <button
                 onClick={() => onToggleSound?.()}
                 aria-pressed={soundOn}
-                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2 py-2 flex flex-col items-center justify-center gap-1 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 flex items-center justify-center gap-2 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
               >
                 {soundOn ? <Volume2 size={16} style={{ color: CORE }} /> : <VolumeX size={16} className="text-white/60" />}
-                <span className="text-[11px] font-medium">{soundOn ? t("Sonido: Sí", "Sound: On") : t("Sonido: No", "Sound: Off")}</span>
+                <span className="text-[11.5px] font-medium">{soundOn ? t("Sonido: Sí", "Sound: On") : t("Sonido: No", "Sound: Off")}</span>
+              </button>
+              <button
+                onClick={() => onToggleContrast?.()}
+                aria-pressed={highContrast}
+                className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 flex items-center justify-center gap-2 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
+                style={highContrast ? { borderColor: `${HR_ACCENT}aa`, background: `${HR_ACCENT}1f` } : undefined}
+              >
+                <Contrast size={16} style={{ color: highContrast ? HR_ACCENT : CORE }} />
+                <span className="text-[11.5px] font-medium">{highContrast ? t("Contraste: Alto", "Contrast: High") : t("Alto contraste", "High contrast")}</span>
               </button>
             </div>
 

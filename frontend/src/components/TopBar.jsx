@@ -1,6 +1,6 @@
 /* Top bar: live-ish system metrics, exploration progress, search, guide, sound and profile toggle. */
 import { memo, useCallback, useEffect, useState } from "react";
-import { Cpu, Gauge, Github, HelpCircle, Home, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
+import { Contrast, Cpu, Gauge, Github, HelpCircle, Home, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
 import { AudienceToggle, LangToggle } from "./audience.jsx";
 import { useAudience, useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
@@ -69,7 +69,7 @@ const LiveClock = memo(function LiveClock() {
 });
 
 /* metrics follow what the visitor does: every open window is a "process" that adds load */
-export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalette, onBadges, onGuide, soundOn, onToggleSound }) {
+export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalette, onBadges, onGuide, soundOn, onToggleSound, highContrast = false, onToggleContrast }) {
   const t = useT();
   const { audience } = useAudience();
   /* Fitts: desktop 28px pills / mobile 36px+ pills whose invisible ::after hit area reaches the top edge
@@ -125,6 +125,11 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
         <button data-live onClick={onToggleSound} className={`hidden sm:inline-flex ${iconBtn}`} aria-pressed={soundOn} aria-label={soundOn ? t("Desactivar sonidos", "Turn sounds off") : t("Activar sonidos", "Turn sounds on")} title={soundOn ? t("Sonidos activados", "Sounds on") : t("Sonidos desactivados", "Sounds off")}>
           {soundOn ? <Volume2 size={13} style={{ color: CORE }} /> : <VolumeX size={13} />}
         </button>
+        {onToggleContrast && (
+          <button data-live onClick={onToggleContrast} className={`hidden sm:inline-flex ${iconBtn}`} aria-pressed={highContrast} aria-label={highContrast ? t("Desactivar alto contraste", "Turn off high contrast") : t("Activar alto contraste", "Turn on high contrast")} title={highContrast ? t("Alto contraste activado", "High contrast on") : t("Activar alto contraste", "Enable high contrast")}>
+            <Contrast size={13} style={{ color: highContrast ? HR_ACCENT : undefined }} />
+          </button>
+        )}
         <div data-tour="lang"><LangToggle edge /></div>
         {/* On mobile home screen, the large Hero profile card is already visible; show compact switch when a window is open */}
         <div data-tour="audience" className={openCount === 0 ? "hidden sm:block" : ""}><AudienceToggle edge /></div>

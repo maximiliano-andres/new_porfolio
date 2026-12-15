@@ -2,7 +2,7 @@
    and composes the components, windows and overlays from the modules below. */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LazyMotion, m, MotionConfig } from "framer-motion";
-import { Bell, BookOpen, Code2, Compass, Cpu, FileText, FolderGit2, Github, HelpCircle, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
+import { Bell, BookOpen, Code2, Compass, Contrast, Cpu, FileText, FolderGit2, Github, HelpCircle, Hexagon, Keyboard, Languages, Link2, Linkedin, Mail, Route, Trophy, Users, Volume2, VolumeX, Zap } from "lucide-react";
 import { BootScreen } from "../components/BootScreen.jsx";
 import { CircuitBackground } from "../components/CircuitBackground.jsx";
 import { Dock } from "../components/Dock.jsx";
@@ -190,6 +190,19 @@ export default function PolyglotPortfolio() {
 
   const [activeToast, setActiveToast] = useState(null);
   const profileToastPending = useRef(false);
+
+  const [highContrast, setHighContrastState] = useState(() => storage.get("contrast") === "high");
+  const toggleContrast = useCallback(() => {
+    setHighContrastState((prev) => {
+      const next = !prev;
+      storage.set("contrast", next ? "high" : "normal");
+      return next;
+    });
+  }, []);
+  useEffect(() => {
+    if (highContrast) document.documentElement.dataset.contrast = "high";
+    else delete document.documentElement.dataset.contrast;
+  }, [highContrast]);
 
   // audience: ?vista=rrhh (shareable link for recruiters) > last choice > technical view
   const [audience, setAudienceState] = useState(() => {
@@ -668,6 +681,7 @@ export default function PolyglotPortfolio() {
     { id: "simulator", group: G.experiences, label: t("Simulador de optimización", "Optimization simulator"), Icon: Zap, keywords: "juego game optimizar optimize proceso migracion buk simular", action: () => openWindow("simulator") },
     { id: "badges", group: G.experiences, label: t("Insignias y progreso", "Badges and progress"), Icon: Trophy, color: HR_ACCENT, keywords: "logros progreso achievements explorar badges", action: () => openWindow("badges") },
     { id: "autotour", group: G.experiences, label: t("Recorrido guiado de 60 segundos", "60-second guided walkthrough"), Icon: Route, color: HR_ACCENT, keywords: "tour presentacion resumen rapido walkthrough", action: startAutoTour },
+    { id: "contrast", group: G.prefs, label: highContrast ? t("Desactivar alto contraste", "Turn off high contrast") : t("Activar alto contraste", "Turn on high contrast"), Icon: Contrast, color: CORE, keywords: "contraste accesibilidad brillo sol lectura high contrast", action: toggleContrast },
     { id: "coach", group: G.experiences, label: t("Tour por la interfaz", "Interface tour"), Icon: Compass, hint: singleKeys ? "?" : undefined, keywords: "ayuda help guia tutorial como funciona", action: startCoachTour },
     { id: "button-guide", group: G.experiences, label: t("Guía específica de cada botón", "Button-by-button guide"), Icon: HelpCircle, color: CORE, keywords: "guia botones ayuda manual controles como usar button guide help", action: () => setGuideOpen(true) },
     { id: "core", group: G.experiences, label: t("Centro de control CORE", "CORE control center"), Icon: Hexagon, keywords: "nucleo menu modulos modules", action: openCore },
@@ -687,7 +701,7 @@ export default function PolyglotPortfolio() {
     { id: "github", group: G.links, label: t("Abrir GitHub", "Open GitHub"), Icon: Github, keywords: "codigo code repositorios repos", action: () => window.open(SOCIAL_LINKS.github, "_blank", "noopener") },
     { id: "email", group: G.links, label: t("Enviar un email", "Send an email"), Icon: Mail, keywords: "correo email mail", action: () => { window.location.href = SOCIAL_LINKS.email; } },
   ].map((c) => ({ ...c, action: () => { unlock("navigator"); c.action(); } }));
-  }, [dockItems, hr, en, t, soundOn, singleKeys, openWindow, startAutoTour, startCoachTour, openCore, setAudience, setLang, setSoundOn, setSingleKeys, copyLink, unlock]);
+  }, [dockItems, hr, en, t, soundOn, highContrast, toggleContrast, singleKeys, openWindow, startAutoTour, startCoachTour, openCore, setAudience, setLang, setSoundOn, setSingleKeys, copyLink, unlock]);
 
   const systemCtx = useMemo(() => ({
     unlock, openWindow, openProject, startCoachTour, startAutoTour, closeWindow, soundOn, setSoundOn, copyLink,
@@ -733,6 +747,8 @@ export default function PolyglotPortfolio() {
         onGuide={() => setGuideOpen(true)}
         soundOn={soundOn}
         onToggleSound={() => setSoundOn(!soundOn)}
+        highContrast={highContrast}
+        onToggleContrast={toggleContrast}
       />
 
       {/* bounds container for draggable windows */}
@@ -852,9 +868,11 @@ export default function PolyglotPortfolio() {
                 windows={windows}
                 progress={progress}
                 soundOn={soundOn}
+                highContrast={highContrast}
                 onPalette={() => setPaletteOpen(true)}
                 onBadges={() => openWindow("badges")}
                 onToggleSound={() => setSoundOn(!soundOn)}
+                onToggleContrast={toggleContrast}
                 onGuide={() => setGuideOpen(true)}
                 onPick={(id) => { setCoreOpen(false); openWindow(id); }}
               />
