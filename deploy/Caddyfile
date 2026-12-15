@@ -19,6 +19,12 @@
 		format json
 	}
 
+	# ISO 27001: keep /api/metrics internal to the Docker network (scrape api:8000 directly; never expose on public edge)
+	@metrics path /api/metrics /api/metrics/*
+	handle @metrics {
+		respond 404
+	}
+
 	# API → FastAPI (rate limits, validation and contact storage live there); "/api" too, so it never gets the SPA
 	@api path /api /api/*
 	handle @api {
