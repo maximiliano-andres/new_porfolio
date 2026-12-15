@@ -247,12 +247,15 @@ export default function PolyglotPortfolio() {
         if (!autoTourRef.current) setCoachOpen(true); // the 60 s tour already started: don't stack the coach on it
         return;
       }
+      // ISO 9241-112: avoid unsolicited floating toasts on narrow mobile screens (Guide button is always on-demand)
+      if (window.innerWidth < 640) return;
       setActiveToast(NOTIFICATION_MESSAGES[0]);
       profileToastPending.current = !storage.get("audience_chosen");
       msgIndex = 1;
     }, firstVisit ? 900 : 3000);
 
     const interval = setInterval(() => {
+      if (window.innerWidth < 640) return;
       setActiveToast(NOTIFICATION_MESSAGES[msgIndex]);
       msgIndex = (msgIndex + 1) % NOTIFICATION_MESSAGES.length;
     }, 300000); // 5 minutes

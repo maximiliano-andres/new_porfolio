@@ -61,14 +61,25 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
         >
           Maximiliano Andrés Caniullán Lefiñir
         </h1>
-        <p className="text-[14px] sm:text-[16px] 2xl:text-[19px] leading-relaxed low:leading-[1.55] text-white/65 max-w-md sm:max-w-xl 2xl:max-w-2xl mb-6 2xl:mb-8 low:mb-4 short:mb-3 short:text-[13.5px] text-pretty">
-          {hr ? t(
-            <>Construyo la parte invisible de las aplicaciones —la que procesa cada solicitud de los usuarios— y me especializo en que <span className="text-white/85">funcione más rápido y cueste menos operar</span>. Resultados medidos en Push HR, BiceVida y proyectos para PUMA, GyG e IACC.</>,
-            <>I build the invisible part of applications —the part that handles every user request— and I specialize in making it <span className="text-white/85">run faster and cost less to operate</span>. Measured results at Push HR, BiceVida and projects for PUMA, GyG and IACC.</>
-          ) : t(
-            <>Backend Developer enfocado en crear sistemas rápidos y eficientes usando <span style={{ color: LANG.java.c1 }}>Java / Spring Boot</span>, <span style={{ color: LANG.python.c2 }}>Python</span> y <span style={{ color: LANG.node.c2 }}>Node.js</span>. Transformo procesos lentos y pesados en sistemas rápidos, estables y con menor consumo de recursos.</>,
-            <>Backend Developer focused on building fast, efficient systems with <span style={{ color: LANG.java.c1 }}>Java / Spring Boot</span>, <span style={{ color: LANG.python.c2 }}>Python</span> and <span style={{ color: LANG.node.c2 }}>Node.js</span>. I turn slow, heavy processes into fast, stable systems that use fewer resources.</>
-          )}
+        <p className="text-[14px] sm:text-[16px] 2xl:text-[19px] leading-relaxed low:leading-[1.55] text-white/70 sm:text-white/65 max-w-md sm:max-w-xl 2xl:max-w-2xl mb-5 sm:mb-6 2xl:mb-8 low:mb-4 short:mb-3 short:text-[13.5px] text-pretty">
+          <span className="sm:hidden">
+            {hr ? t(
+              <>Desarrollo sistemas backend <span className="text-white">más rápidos y económicos de operar</span>. Resultados medidos en Push HR y BiceVida.</>,
+              <>I build <span className="text-white">faster, leaner</span> backend systems. Measured results at Push HR and BiceVida.</>
+            ) : t(
+              <>Backend Developer en <span style={{ color: LANG.java.c1 }}>Java</span>, <span style={{ color: LANG.python.c2 }}>Python</span> y <span style={{ color: LANG.node.c2 }}>Node.js</span>. Especialista en optimización de rendimiento.</>,
+              <>Backend Developer in <span style={{ color: LANG.java.c1 }}>Java</span>, <span style={{ color: LANG.python.c2 }}>Python</span> and <span style={{ color: LANG.node.c2 }}>Node.js</span>. Performance optimization specialist.</>
+            )}
+          </span>
+          <span className="hidden sm:inline">
+            {hr ? t(
+              <>Construyo la parte invisible de las aplicaciones —la que procesa cada solicitud de los usuarios— y me especializo en que <span className="text-white/85">funcione más rápido y cueste menos operar</span>. Resultados medidos en Push HR, BiceVida y proyectos para PUMA, GyG e IACC.</>,
+              <>I build the invisible part of applications —the part that handles every user request— and I specialize in making it <span className="text-white/85">run faster and cost less to operate</span>. Measured results at Push HR, BiceVida and projects for PUMA, GyG and IACC.</>
+            ) : t(
+              <>Backend Developer enfocado en crear sistemas rápidos y eficientes usando <span style={{ color: LANG.java.c1 }}>Java / Spring Boot</span>, <span style={{ color: LANG.python.c2 }}>Python</span> y <span style={{ color: LANG.node.c2 }}>Node.js</span>. Transformo procesos lentos y pesados en sistemas rápidos, estables y con menor consumo de recursos.</>,
+              <>Backend Developer focused on building fast, efficient systems with <span style={{ color: LANG.java.c1 }}>Java / Spring Boot</span>, <span style={{ color: LANG.python.c2 }}>Python</span> and <span style={{ color: LANG.node.c2 }}>Node.js</span>. I turn slow, heavy processes into fast, stable systems that use fewer resources.</>
+            )}
+          </span>
         </p>
         {/* short: (landscape phones) the same switch is always in the top bar; hiding this copy is what lets the buttons
             below clear the dock on a 375px-tall screen */}
@@ -110,17 +121,18 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
               <FolderGit2 size={16} /> {t("Ver proyectos", "View projects")}
             </button>
           )}
+          {/* Hidden on mobile (<sm): "Sobre mí" and "CV" already live permanently in the bottom thumb-zone Dock (ISO 9241-112) */}
           <button
             data-hero-action="about"
             onClick={onAbout}
-            className={`${heroBtn} border border-white/20 sm:border-white/15 bg-white/[0.04] sm:bg-transparent text-white/90 sm:text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`${heroBtn} hidden sm:flex border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <User size={15} /> {t("Sobre mí", "About me")}
           </button>
           <button
             data-hero-action="cv"
             onClick={onCv}
-            className={`${heroBtn} border border-white/20 sm:border-white/15 bg-white/[0.04] sm:bg-transparent text-white/90 sm:text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`${heroBtn} hidden sm:flex border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <FileText size={15} /> {t("Ver CV", "View CV")}
           </button>
@@ -150,14 +162,9 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             <Play size={15} /> {t("Recorrido de 60 s", "60-second tour")}
           </button>
         </div>
-        <p className="mt-5 sm:mt-8 low:mt-3 short:mt-3 text-[11px] sm:text-[10.5px] 2xl:text-[12px] text-white/65 max-w-[320px] sm:max-w-none" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          <span className="sm:hidden">
-            {t("usa la barra inferior, toca", "use the bottom bar, tap")} <span style={{ color: CORE }}>{t("Menú", "Menu")}</span> {t("o abre", "or open")} <span style={{ color: CORE }}>{t("Guía", "Guide")}</span> {t("arriba", "above")}
-          </span>
-          <span className="hidden sm:inline">
-            {t("explora desde el dock inferior o toca el núcleo", "explore from the bottom dock or tap the")} <span style={{ color: CORE }}>CORE</span>{t("", " hub")}
-            {" · "}{t("pulsa", "press")} <kbd className="text-white/75">Ctrl K</kbd> {t("para buscar", "to search")}
-          </span>
+        <p className="hidden sm:block mt-8 low:mt-3 short:mt-3 text-[10.5px] 2xl:text-[12px] text-white/65" style={{ fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+          {t("explora desde el dock inferior o toca el núcleo", "explore from the bottom dock or tap the")} <span style={{ color: CORE }}>CORE</span>{t("", " hub")}
+          {" · "}{t("pulsa", "press")} <kbd className="text-white/75">Ctrl K</kbd> {t("para buscar", "to search")}
         </p>
       </div>
     </m.div>

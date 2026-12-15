@@ -94,6 +94,14 @@ export function HRSummaryContent({ onOpen }) {
   const { lang } = useLang();
   const { HR_FACTS, HR_KPIS, HR_SEEKING, HR_DOMAIN, HR_WORKSTYLE, HR_ROLES, ATS_KEYWORDS, HR_GLOSSARY } = useHR();
   const [copied, copy] = useCopied();
+  /* ISO 9241-112 progressive disclosure on mobile (< @lg): splits the long summary into 3 scannable tabs */
+  const [mobileTab, setMobileTab] = useState("summary");
+  const showTab = (id) => (mobileTab === id ? "block" : "hidden @lg:block");
+  const hrTabs = [
+    { id: "summary", label: t("Resumen", "Summary") },
+    { id: "fit", label: t("¿Encajo?", "Role fit") },
+    { id: "more", label: t("Más info", "Details") },
+  ];
 
   const shareSummary = async () => {
     const res = await shareOrCopy({
@@ -139,8 +147,32 @@ export function HRSummaryContent({ onOpen }) {
         </dl>
       </div>
 
+      {/* Mobile-only progressive disclosure tabs (< @lg) so each view stays concise and scannable */}
+      <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/12 bg-black/35 p-1 @lg:hidden" role="tablist" aria-label={t("Secciones de la ficha RRHH", "HR summary sections")}>
+        {hrTabs.map((tab) => {
+          const active = mobileTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setMobileTab(tab.id)}
+              className="min-h-[40px] rounded-lg px-2 py-1.5 text-[12px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+              style={
+                active
+                  ? { background: HR_ACCENT, color: "#05070b" }
+                  : { color: "rgba(255,255,255,0.75)" }
+              }
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* recruiter kit */}
-      <section>
+      <section className={showTab("summary")}>
         <SectionTitle>{t("Kit para el reclutador", "Recruiter kit")}</SectionTitle>
         <div className="grid grid-cols-1 @md:grid-cols-3 gap-2">
           <button type="button" onClick={() => copy("summary", summary)} className={kitBtn}>
@@ -168,18 +200,18 @@ export function HRSummaryContent({ onOpen }) {
       </section>
 
       {/* interactive job fit checker */}
-      <section>
+      <section className={showTab("fit")}>
         <SectionTitle>{t("Verificador rápido de vacante", "Quick role fit checker")}</SectionTitle>
         <JobFitChecker onOpen={onOpen} />
       </section>
 
       {/* screening express Q&A */}
-      <section>
+      <section className={showTab("fit")}>
         <SectionTitle>{t("Screening express · Preguntas frecuentes", "Express screening · Frequent Q&A")}</SectionTitle>
         <ScreeningExpress onOpen={onOpen} />
       </section>
 
-      <section>
+      <section className={showTab("summary")}>
         <SectionTitle>{t("En 30 segundos", "In 30 seconds")}</SectionTitle>
         <p className="text-[13px] leading-6 text-white/75">
           {t(
@@ -195,12 +227,12 @@ export function HRSummaryContent({ onOpen }) {
         </p>
       </section>
 
-      <section>
+      <section className={showTab("summary")}>
         <SectionTitle>{t("Resultados medibles", "Measurable results")}</SectionTitle>
         <KpiGrid />
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <SectionTitle>{t("Qué busco", "What I'm looking for")}</SectionTitle>
         <p className="text-[12.5px] leading-6 text-white/70 mb-2.5">{HR_SEEKING.text}</p>
         <ul className="grid grid-cols-1 @md:grid-cols-2 gap-2">
@@ -212,7 +244,7 @@ export function HRSummaryContent({ onOpen }) {
         </ul>
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <SectionTitle>{t("Conozco el negocio de RRHH", "I know the HR business")}</SectionTitle>
         <p className="text-[12.5px] leading-6 text-white/70 mb-3">{HR_DOMAIN.intro}</p>
         <dl className="grid grid-cols-1 @lg:grid-cols-2 gap-x-5 gap-y-3">
@@ -225,7 +257,7 @@ export function HRSummaryContent({ onOpen }) {
         </dl>
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <SectionTitle>{t("Cómo trabajo", "How I work")}</SectionTitle>
         <ul className="grid grid-cols-1 @lg:grid-cols-2 gap-2.5">
           {HR_WORKSTYLE.map(({ Icon, title, evidence }) => (
@@ -242,14 +274,14 @@ export function HRSummaryContent({ onOpen }) {
         </ul>
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <SectionTitle>{t("Cargos donde encajo", "Roles I fit")}</SectionTitle>
         <div className="flex flex-wrap gap-2">
           {HR_ROLES.map((r) => <Chip key={r} color={HR_ACCENT}>{r}</Chip>)}
         </div>
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <div className="flex items-center justify-between gap-3 mb-3">
           <SectionTitle className="mb-0!">{t("Palabras clave para filtros (ATS)", "Keywords for ATS filters")}</SectionTitle>
           <button
@@ -267,7 +299,7 @@ export function HRSummaryContent({ onOpen }) {
         </div>
       </section>
 
-      <section>
+      <section className={showTab("more")}>
         <SectionTitle>{t("Glosario express", "Quick glossary")}</SectionTitle>
         <dl className="grid grid-cols-1 @lg:grid-cols-2 gap-x-5 gap-y-3">
           {HR_GLOSSARY.map((g) => (

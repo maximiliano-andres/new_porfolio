@@ -126,7 +126,8 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
           {soundOn ? <Volume2 size={13} style={{ color: CORE }} /> : <VolumeX size={13} />}
         </button>
         <div data-tour="lang"><LangToggle edge /></div>
-        <div data-tour="audience"><AudienceToggle edge /></div>
+        {/* On mobile home screen, the large Hero profile card is already visible; show compact switch when a window is open */}
+        <div data-tour="audience" className={openCount === 0 ? "hidden sm:block" : ""}><AudienceToggle edge /></div>
         <div className="hidden sm:flex items-center gap-3 pl-1 pr-3 border-r border-white/10">
           <a
             href={SOCIAL_LINKS.github}
