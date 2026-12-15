@@ -38,13 +38,13 @@ export function isCompactViewport({ width, height }) {
    CSS `zoom` on the dock scales both its height and its `bottom` offset. */
 export function dockSpaceFor({ width }, scale) {
   const wide = width >= 640;
-  return ((wide ? 62 : 64) + (wide ? 16 : 8)) * scale;
+  return ((wide ? 62 : 68) + (wide ? 16 : 8)) * scale;
 }
 
 /* extraBottom: room reserved above the dock (e.g. the guided-tour narration bar) */
 export function deskArea(size, compact, scale, extraBottom = 0) {
   const { width, height } = size;
-  const top = compact ? 54 : Math.round(48 * scale);
+  const top = compact ? 58 : Math.round(48 * scale);
   const bottom = Math.round(dockSpaceFor(size, scale) + (compact ? 8 : TILE_GAP) + extraBottom);
   const padX = compact ? 8 : 16;
   return {

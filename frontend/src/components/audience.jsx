@@ -9,7 +9,7 @@ import { loc } from "../data/system.js";
 /* Fitts, top bar only (`edge`): each segment's hit area (an invisible ::after) reaches up to the screen edge
    and down to where windows start. Segments touch each other, so their areas never grow sideways.
    Not used in window title bars or the hero, where there is no edge to lean on. */
-const EDGE_HIT = "after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-2";
+const EDGE_HIT = "after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-[3px]";
 
 /* radiogroup with a roving tabindex: one Tab stop, arrow keys switch the profile (WAI-ARIA radio pattern) */
 export function AudienceToggle({ variant = "compact", edge = false }) {

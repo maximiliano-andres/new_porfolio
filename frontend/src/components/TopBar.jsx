@@ -1,6 +1,6 @@
 /* Top bar: live-ish system metrics, exploration progress, search, guide, sound and profile toggle. */
 import { memo, useCallback, useEffect, useState } from "react";
-import { Contrast, Cpu, Gauge, Github, HelpCircle, Home, Linkedin, MemoryStick, Search, ShieldCheck, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
+import { Contrast, Cpu, Gauge, Github, HelpCircle, Home, Linkedin, MemoryStick, Moon, Search, ShieldCheck, Sun, Trophy, Volume2, VolumeX, Zap } from "lucide-react";
 import { AudienceToggle, LangToggle } from "./audience.jsx";
 import { useAudience, useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
@@ -69,13 +69,14 @@ const LiveClock = memo(function LiveClock() {
 });
 
 /* metrics follow what the visitor does: every open window is a "process" that adds load */
-export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalette, onBadges, onGuide, soundOn, onToggleSound, highContrast = false, onToggleContrast }) {
+export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalette, onBadges, onGuide, soundOn, onToggleSound, themeMode = "dark", onCycleTheme }) {
   const t = useT();
   const { audience } = useAudience();
   /* Fitts: desktop 28px pills / mobile 36px+ pills whose invisible ::after hit area reaches the top edge
-     of the screen and fills half the gap to each neighbour without overlapping */
-  const iconBtn = "relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-7 min-w-[36px] sm:min-w-[28px] rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 px-2.5 sm:px-2 text-white/80 sm:text-white/70 hover:text-white hover:border-white/30 transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-2 sm:after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
-  const guideBtn = "relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-7 rounded-full border border-cyan-400/40 bg-cyan-400/12 px-3 sm:px-2.5 text-[11.5px] sm:text-[10.5px] font-medium text-cyan-200 hover:bg-cyan-400/20 hover:border-cyan-300/60 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-2 sm:after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
+     of the screen and fills half the gap to each neighbour without overlapping.
+     No `inline-flex` here: callers pass `inline-flex` or `hidden sm:inline-flex` so display never overrides `hidden`. */
+  const iconBtn = "relative items-center justify-center gap-1.5 h-9 sm:h-7 min-w-[36px] sm:min-w-[28px] rounded-full border border-white/20 sm:border-white/10 bg-[#0d131c]/90 sm:bg-black/40 px-2.5 sm:px-2 text-white/80 sm:text-white/70 hover:text-white hover:border-white/30 transition-colors focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
+  const guideBtn = "relative inline-flex items-center justify-center gap-1.5 h-9 sm:h-7 rounded-full border border-cyan-400/40 bg-cyan-400/12 px-3 sm:px-2.5 text-[11.5px] sm:text-[10.5px] font-medium text-cyan-200 hover:bg-cyan-400/20 hover:border-cyan-300/60 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus:outline-hidden after:absolute after:content-[''] after:-top-3 after:-bottom-[3px] after:-inset-x-[3px] sm:after:-inset-x-[5px]";
   // GitHub / LinkedIn (desktop): same reach to the top edge. Their -m-1.5 already makes the two boxes touch,
   // so their areas don't grow sideways
   const socialHit = "relative after:absolute after:content-[''] after:inset-x-0 after:-top-3 after:-bottom-[3px]";
@@ -90,7 +91,7 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
           <button
             type="button"
             onClick={onHome}
-            className={iconBtn}
+            className={`inline-flex ${iconBtn}`}
             aria-label={t("Volver a la portada principal", "Return to home screen")}
             title={t("Cerrar ventanas y volver al inicio", "Close windows and go home")}
           >
@@ -125,9 +126,33 @@ export function TopBar({ scale = 1, openCount = 0, progress = 0, onHome, onPalet
         <button data-live onClick={onToggleSound} className={`hidden sm:inline-flex ${iconBtn}`} aria-pressed={soundOn} aria-label={soundOn ? t("Desactivar sonidos", "Turn sounds off") : t("Activar sonidos", "Turn sounds on")} title={soundOn ? t("Sonidos activados", "Sounds on") : t("Sonidos desactivados", "Sounds off")}>
           {soundOn ? <Volume2 size={13} style={{ color: CORE }} /> : <VolumeX size={13} />}
         </button>
-        {onToggleContrast && (
-          <button data-live onClick={onToggleContrast} className={`hidden sm:inline-flex ${iconBtn}`} aria-pressed={highContrast} aria-label={highContrast ? t("Desactivar alto contraste", "Turn off high contrast") : t("Activar alto contraste", "Turn on high contrast")} title={highContrast ? t("Alto contraste activado", "High contrast on") : t("Activar alto contraste", "Enable high contrast")}>
-            <Contrast size={13} style={{ color: highContrast ? HR_ACCENT : undefined }} />
+        {onCycleTheme && (
+          <button
+            data-live
+            onClick={onCycleTheme}
+            className={`hidden sm:inline-flex ${iconBtn}`}
+            aria-label={
+              themeMode === "light"
+                ? t("Tema: Claro. Pulsar para alto contraste", "Theme: Light. Click for high contrast")
+                : themeMode === "high"
+                  ? t("Tema: Alto contraste. Pulsar para modo oscuro", "Theme: High contrast. Click for dark mode")
+                  : t("Tema: Oscuro. Pulsar para modo claro", "Theme: Dark. Click for light mode")
+            }
+            title={
+              themeMode === "light"
+                ? t("Modo claro (clic → alto contraste)", "Light mode (click → high contrast)")
+                : themeMode === "high"
+                  ? t("Alto contraste (clic → modo oscuro)", "High contrast (click → dark mode)")
+                  : t("Modo oscuro (clic → modo claro)", "Dark mode (click → light mode)")
+            }
+          >
+            {themeMode === "light" ? (
+              <Sun size={13} style={{ color: "#d97706" }} />
+            ) : themeMode === "high" ? (
+              <Contrast size={13} style={{ color: HR_ACCENT }} />
+            ) : (
+              <Moon size={13} />
+            )}
           </button>
         )}
         <div data-tour="lang"><LangToggle edge /></div>

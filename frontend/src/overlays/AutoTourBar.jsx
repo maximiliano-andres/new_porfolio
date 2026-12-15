@@ -34,20 +34,22 @@ export function AutoTourBar({ tour, bottom, onNext, onTogglePlay, onStop }) {
       className="w-full max-w-[560px] rounded-xl border px-3.5 py-2.5 shadow-2xl pointer-events-auto"
       style={{ background: "rgba(10,14,20,0.96)", borderColor: `${HR_ACCENT}44` }}
     >
-      <div className="flex items-center gap-3">
-        <span className="shrink-0 text-[10.5px] tabular-nums" style={{ color: HR_ACCENT, fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
-          {tour.i + 1}/{tour.steps.length}
-        </span>
-        <p className="flex-1 min-w-0 text-[12px] sm:text-[12.5px] text-white/85 leading-5" aria-live="polite">{loc(step, "text", lang)}</p>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button onClick={onTogglePlay} aria-label={tour.playing ? t("Pausar recorrido", "Pause walkthrough") : t("Reanudar recorrido", "Resume walkthrough")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
-            {tour.playing ? <Pause size={16} /> : <Play size={16} />}
+      <div className="flex flex-col min-[420px]:flex-row min-[420px]:items-center gap-2.5 min-[420px]:gap-3">
+        <div className="flex items-start gap-2.5 flex-1 min-w-0">
+          <span className="shrink-0 text-[10.5px] tabular-nums mt-0.5" style={{ color: HR_ACCENT, fontFamily: "'JetBrains Mono', 'JetBrains Mono Fallback', monospace" }}>
+            {tour.i + 1}/{tour.steps.length}
+          </span>
+          <p className="flex-1 min-w-0 text-[12px] sm:text-[12.5px] text-white/85 leading-5" aria-live="polite">{loc(step, "text", lang)}</p>
+        </div>
+        <div className="flex items-center justify-end gap-1.5 shrink-0">
+          <button onClick={onTogglePlay} aria-label={tour.playing ? t("Pausar recorrido", "Pause walkthrough") : t("Reanudar recorrido", "Resume walkthrough")} className="w-10 h-9 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
+            {tour.playing ? <Pause size={15} /> : <Play size={15} />}
           </button>
-          <button onClick={onNext} aria-label={t("Siguiente paso", "Next step")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
-            <SkipForward size={16} />
+          <button onClick={onNext} aria-label={t("Siguiente paso", "Next step")} className="w-10 h-9 sm:w-9 sm:h-9 rounded-lg border border-white/15 bg-white/[0.05] flex items-center justify-center text-white/85 hover:bg-white/10 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden">
+            <SkipForward size={15} />
           </button>
-          <button onClick={onStop} aria-label={t("Terminar recorrido", "End walkthrough")} className="w-11 h-11 sm:w-9 sm:h-9 rounded-lg border border-red-400/25 bg-red-500/10 flex items-center justify-center text-red-200 hover:bg-red-500/20 active:scale-95 focus-visible:ring-2 focus-visible:ring-red-300/50 focus:outline-hidden">
-            <X size={16} />
+          <button onClick={onStop} aria-label={t("Terminar recorrido", "End walkthrough")} className="w-10 h-9 sm:w-9 sm:h-9 rounded-lg border border-red-400/25 bg-red-500/10 flex items-center justify-center text-red-200 hover:bg-red-500/20 active:scale-95 focus-visible:ring-2 focus-visible:ring-red-300/50 focus:outline-hidden">
+            <X size={15} />
           </button>
         </div>
       </div>

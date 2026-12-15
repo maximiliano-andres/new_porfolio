@@ -6,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-I0jKRCndsXY5oHFmcrDxK3F806dyTnaF17j27cM1QOE=' 'sha256-FX1i9Idsj3B8r4QBGLrzTNiTsN7DDg0Hrm4mAWOLFBg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-9fSkQOEWzSQxq8JbvI6+OeXA4m8CcMgX0TRxy6Gv2lo=' 'sha256-FX1i9Idsj3B8r4QBGLrzTNiTsN7DDg0Hrm4mAWOLFBg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "X-Content-Type-Options",

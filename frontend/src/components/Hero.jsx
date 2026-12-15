@@ -7,9 +7,10 @@ import { AudienceToggle } from "./audience.jsx";
 import { useT } from "../app/context.js";
 import { CORE, HR_ACCENT, LANG, SOCIAL_LINKS } from "../styles/theme.js";
 
-/* Fitts: minimum 46px touch height on mobile (42px compact on low/short screens) */
+/* Fitts: minimum 46px touch height on mobile (40px compact on low/short screens); rem typography for WCAG 1.4.4.
+   No `flex` here so callers can pass `flex` or `hidden sm:flex` without display-class cascade conflicts. */
 const heroBtn =
-  "flex items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-lg min-h-[46px] low:min-h-[40px] sm:min-h-0 px-3 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[13.5px] sm:text-[13.5px] 2xl:text-[15px] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
+  "items-center justify-center gap-1.5 sm:gap-2 rounded-xl sm:rounded-lg min-h-[2.875rem] low:min-h-[2.5rem] sm:min-h-0 px-3 sm:px-5 py-2.5 low:py-2 2xl:py-3 text-[0.84375rem] 2xl:text-[0.9375rem] font-medium active:scale-[0.98] transition-all focus:outline-hidden whitespace-nowrap";
 
 /* insets: { top, bottom } — px numbers in the app, CSS variables in the prerendered shell.
    animateIn: false when taking over a prerendered shell, so the hero doesn't fade in a second time. */
@@ -56,12 +57,12 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
           <span>{t("Disponible para nuevos proyectos", "Open to new roles")}<span className="hidden min-[380px]:inline">{t(" · inicio inmediato", " · available now")}</span></span>
         </span>
         <h1
-          className="text-[28px] min-[380px]:text-[32px] sm:text-[44px] lg:text-[52px] 2xl:text-[64px] short:text-[26px] font-semibold text-white mb-3 2xl:mb-5 low:mb-2 short:mb-2 leading-[1.1] max-w-4xl text-balance"
+          className="text-[1.75rem] min-[380px]:text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem] 2xl:text-[4rem] short:text-[1.625rem] font-semibold text-white mb-3 2xl:mb-5 low:mb-2 short:mb-2 leading-[1.1] max-w-4xl text-balance"
           style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif" }}
         >
           Maximiliano Andrés Caniullán Lefiñir
         </h1>
-        <p className="text-[14px] sm:text-[16px] 2xl:text-[19px] leading-relaxed low:leading-[1.55] text-white/70 sm:text-white/65 max-w-md sm:max-w-xl 2xl:max-w-2xl mb-5 sm:mb-6 2xl:mb-8 low:mb-4 short:mb-3 short:text-[13.5px] text-pretty">
+        <p className="text-[0.875rem] sm:text-[1rem] 2xl:text-[1.1875rem] leading-relaxed low:leading-[1.55] text-white/70 sm:text-white/65 max-w-md sm:max-w-xl 2xl:max-w-2xl mb-5 sm:mb-6 2xl:mb-8 low:mb-4 short:mb-3 short:text-[0.84375rem] text-pretty">
           <span className="sm:hidden">
             {hr ? t(
               <>Desarrollo sistemas backend <span className="text-white">más rápidos y económicos de operar</span>. Resultados medidos en Push HR y BiceVida.</>,
@@ -106,7 +107,7 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             <button
               data-hero-action="primary"
               onClick={onPrimary}
-              className={`${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
+              className={`flex ${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
               style={{ background: `linear-gradient(90deg, ${HR_ACCENT}, ${LANG.java.c1})`, color: "#05070b" }}
             >
               <Users size={16} /> {t("Ficha para RRHH", "Recruiter summary")}
@@ -115,7 +116,7 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             <button
               data-hero-action="primary"
               onClick={onPrimary}
-              className={`${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
+              className={`flex ${heroBtn} col-span-2 sm:col-span-1 hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60 shadow-lg`}
               style={{ background: `linear-gradient(90deg, ${CORE}, ${LANG.node.c1})`, color: "#05070b" }}
             >
               <FolderGit2 size={16} /> {t("Ver proyectos", "View projects")}
@@ -125,14 +126,14 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
           <button
             data-hero-action="about"
             onClick={onAbout}
-            className={`${heroBtn} hidden sm:flex border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`hidden sm:flex ${heroBtn} border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <User size={15} /> {t("Sobre mí", "About me")}
           </button>
           <button
             data-hero-action="cv"
             onClick={onCv}
-            className={`${heroBtn} hidden sm:flex border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`hidden sm:flex ${heroBtn} border border-white/15 bg-transparent text-white/80 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <FileText size={15} /> {t("Ver CV", "View CV")}
           </button>
@@ -140,7 +141,7 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             href={SOCIAL_LINKS.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${heroBtn} text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60`}
+            className={`flex ${heroBtn} text-white hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white/60`}
             style={{ background: "#0077b5" }}
           >
             <Linkedin size={15} /> LinkedIn
@@ -149,14 +150,14 @@ export function Hero({ hr, insets, animateIn = true, onPrimary, onAbout, onCv, o
             href={SOCIAL_LINKS.github}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${heroBtn} border border-white/25 sm:border-white/20 bg-black/50 sm:bg-black/40 text-white hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`flex ${heroBtn} border border-white/25 sm:border-white/20 bg-black/50 sm:bg-black/40 text-white hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-white/50`}
           >
             <Github size={15} /> GitHub
           </a>
           <button
             data-hero-action="tour"
             onClick={onTour}
-            className={`${heroBtn} col-span-2 sm:col-span-1 border bg-amber-400/[0.07] sm:bg-transparent hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
+            className={`flex ${heroBtn} col-span-2 sm:col-span-1 border bg-amber-400/[0.07] sm:bg-transparent hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/50`}
             style={{ borderColor: `${HR_ACCENT}77`, color: HR_ACCENT }}
           >
             <Play size={15} /> {t("Recorrido de 60 s", "60-second tour")}

@@ -122,7 +122,7 @@ export const Dock = memo(function Dock({ items, windows, onToggle, onOpenMenu, h
               aria-label={it.label}
               aria-keyshortcuts={shortcuts ? String(i + 1) : undefined}
               aria-pressed={active}
-              className={`group relative flex flex-col items-center justify-center gap-1 h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 shrink-0 rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
+              className={`group relative flex flex-col items-center justify-center gap-1 min-h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 py-1 shrink-0 rounded-xl transition-all duration-200 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
               style={{
                 background: active ? `${it.accent}22` : "transparent",
               }}
@@ -152,7 +152,7 @@ export const Dock = memo(function Dock({ items, windows, onToggle, onOpenMenu, h
           onClick={() => onOpenMenu?.()}
           aria-label={t("Abrir menú completo de secciones (CV, Simulador, Insignias)", "Open full sections menu (CV, Simulator, Badges)")}
           title={t("Más secciones: Mi CV, Simulador, Notas, Insignias", "More sections: My CV, Simulator, Notes, Badges")}
-          className={`group relative flex flex-col items-center justify-center gap-1 h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 shrink-0 rounded-xl border transition-all duration-200 focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
+          className={`group relative flex flex-col items-center justify-center gap-1 min-h-[46px] min-w-[52px] md:min-w-[58px] px-1.5 py-1 shrink-0 rounded-xl border transition-all duration-200 focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus:outline-hidden hover:-translate-y-0.5 ${DOCK_HIT}`}
           style={{
             background: `linear-gradient(180deg, ${CORE}22, ${CORE}0d)`,
             borderColor: `${CORE}55`,

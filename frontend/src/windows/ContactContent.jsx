@@ -131,11 +131,19 @@ export function ContactContent() {
           href={SOCIAL_LINKS.email}
           onClick={onMail}
           aria-describedby={MAIL_HINT_ID}
-          className={`mt-4 w-full flex items-center justify-center gap-2 rounded-lg py-3 sm:py-2.5 text-[13.5px] sm:text-[13px] font-medium transition-all hover:brightness-110 active:scale-[0.98] ${ring}`}
-          style={{ background: `linear-gradient(90deg, ${CORE}, ${LANG.node.c1})`, color: "#05070b" }}
+          className={`mt-4 w-full min-h-[44px] sm:min-h-[40px] flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] sm:text-[13.5px] font-semibold shadow-md transition-all hover:brightness-105 active:scale-[0.98] ${ring}`}
+          style={{
+            background: hr
+              ? `linear-gradient(90deg, ${HR_ACCENT}, ${LANG.java.c1})`
+              : `linear-gradient(90deg, ${CORE}, #38bdf8)`,
+            color: "#05070b",
+          }}
         >
-          <Mail size={15} aria-hidden="true" /> {hr ? t("Escribir para coordinar una entrevista", "Write to schedule an interview") : t("Enviar un correo", "Send an email")}
-          <ArrowUpRight size={14} aria-hidden="true" className="opacity-70" />
+          <Mail size={15} className="shrink-0" aria-hidden="true" />
+          <span className="text-center leading-tight">
+            {hr ? t("Escribir para coordinar entrevista", "Write to schedule an interview") : t("Enviar un correo", "Send an email")}
+          </span>
+          <ArrowUpRight size={14} className="shrink-0 opacity-75" aria-hidden="true" />
         </a>
         <p id={MAIL_HINT_ID} className="mt-2 text-[11px] leading-4 text-white/65">
           {t("Se abrirá tu aplicación de correo con el destinatario y el asunto listos. Si no se abre, copia la dirección de arriba.", "Your email app will open with the address and subject filled in. If it doesn't, copy the address above.")}
@@ -195,6 +203,12 @@ export function ContactContent() {
           <Mail size={18} />
         </a>
       </div>
+      <p className="mt-3 text-center text-[0.6875rem] leading-4 text-white/60">
+        {t(
+          "Privacidad (ISO 27701): este sitio no usa cookies ni rastreadores; tus preferencias se guardan solo en tu navegador.",
+          "Privacy (ISO 27701): this site uses no cookies or trackers; your preferences stay strictly in your browser."
+        )}
+      </p>
     </div>
   );
 }

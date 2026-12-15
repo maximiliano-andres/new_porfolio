@@ -191,18 +191,48 @@ export default function PolyglotPortfolio() {
   const [activeToast, setActiveToast] = useState(null);
   const profileToastPending = useRef(false);
 
-  const [highContrast, setHighContrastState] = useState(() => storage.get("contrast") === "high");
-  const toggleContrast = useCallback(() => {
-    setHighContrastState((prev) => {
-      const next = !prev;
-      storage.set("contrast", next ? "high" : "normal");
+  const [themeMode, setThemeMode] = useState(() => {
+    const saved = storage.get("theme_mode");
+    if (saved === "light" || saved === "high" || saved === "dark") return saved;
+    if (storage.get("contrast") === "high") return "high";
+    return "dark";
+  });
+  const cycleTheme = useCallback(() => {
+    setThemeMode((prev) => {
+      const next = prev === "dark" ? "light" : prev === "light" ? "high" : "dark";
+      storage.set("theme_mode", next);
       return next;
     });
   }, []);
   useEffect(() => {
-    if (highContrast) document.documentElement.dataset.contrast = "high";
-    else delete document.documentElement.dataset.contrast;
-  }, [highContrast]);
+    const d = document.documentElement.dataset;
+    if (themeMode === "light") {
+      d.theme = "light";
+      delete d.contrast;
+    } else if (themeMode === "high") {
+      delete d.theme;
+      d.contrast = "high";
+    } else {
+      delete d.theme;
+      delete d.contrast;
+    }
+  }, [themeMode]);
+
+  // Hide the bottom Dock on mobile while a text input/textarea has focus (virtual keyboard open)
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  useEffect(() => {
+    const isField = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+    const onIn = (e) => { if (isField(e.target)) setKeyboardOpen(true); };
+    const onOut = () => {
+      requestAnimationFrame(() => setKeyboardOpen(Boolean(isField(document.activeElement))));
+    };
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
 
   // audience: ?vista=rrhh (shareable link for recruiters) > last choice > technical view
   const [audience, setAudienceState] = useState(() => {
@@ -681,7 +711,7 @@ export default function PolyglotPortfolio() {
     { id: "simulator", group: G.experiences, label: t("Simulador de optimización", "Optimization simulator"), Icon: Zap, keywords: "juego game optimizar optimize proceso migracion buk simular", action: () => openWindow("simulator") },
     { id: "badges", group: G.experiences, label: t("Insignias y progreso", "Badges and progress"), Icon: Trophy, color: HR_ACCENT, keywords: "logros progreso achievements explorar badges", action: () => openWindow("badges") },
     { id: "autotour", group: G.experiences, label: t("Recorrido guiado de 60 segundos", "60-second guided walkthrough"), Icon: Route, color: HR_ACCENT, keywords: "tour presentacion resumen rapido walkthrough", action: startAutoTour },
-    { id: "contrast", group: G.prefs, label: highContrast ? t("Desactivar alto contraste", "Turn off high contrast") : t("Activar alto contraste", "Turn on high contrast"), Icon: Contrast, color: CORE, keywords: "contraste accesibilidad brillo sol lectura high contrast", action: toggleContrast },
+    { id: "contrast", group: G.prefs, label: themeMode === "dark" ? t("Cambiar a modo claro", "Switch to light mode") : themeMode === "light" ? t("Cambiar a alto contraste", "Switch to high contrast") : t("Volver a modo oscuro", "Return to dark mode"), Icon: Contrast, color: CORE, keywords: "tema claro oscuro contraste accesibilidad brillo sol lectura light dark high contrast", action: cycleTheme },
     { id: "coach", group: G.experiences, label: t("Tour por la interfaz", "Interface tour"), Icon: Compass, hint: singleKeys ? "?" : undefined, keywords: "ayuda help guia tutorial como funciona", action: startCoachTour },
     { id: "button-guide", group: G.experiences, label: t("Guía específica de cada botón", "Button-by-button guide"), Icon: HelpCircle, color: CORE, keywords: "guia botones ayuda manual controles como usar button guide help", action: () => setGuideOpen(true) },
     { id: "core", group: G.experiences, label: t("Centro de control CORE", "CORE control center"), Icon: Hexagon, keywords: "nucleo menu modulos modules", action: openCore },
@@ -701,7 +731,7 @@ export default function PolyglotPortfolio() {
     { id: "github", group: G.links, label: t("Abrir GitHub", "Open GitHub"), Icon: Github, keywords: "codigo code repositorios repos", action: () => window.open(SOCIAL_LINKS.github, "_blank", "noopener") },
     { id: "email", group: G.links, label: t("Enviar un email", "Send an email"), Icon: Mail, keywords: "correo email mail", action: () => { window.location.href = SOCIAL_LINKS.email; } },
   ].map((c) => ({ ...c, action: () => { unlock("navigator"); c.action(); } }));
-  }, [dockItems, hr, en, t, soundOn, highContrast, toggleContrast, singleKeys, openWindow, startAutoTour, startCoachTour, openCore, setAudience, setLang, setSoundOn, setSingleKeys, copyLink, unlock]);
+  }, [dockItems, hr, en, t, soundOn, themeMode, cycleTheme, singleKeys, openWindow, startAutoTour, startCoachTour, openCore, setAudience, setLang, setSoundOn, setSingleKeys, copyLink, unlock]);
 
   const systemCtx = useMemo(() => ({
     unlock, openWindow, openProject, startCoachTour, startAutoTour, closeWindow, soundOn, setSoundOn, copyLink,
@@ -747,8 +777,8 @@ export default function PolyglotPortfolio() {
         onGuide={() => setGuideOpen(true)}
         soundOn={soundOn}
         onToggleSound={() => setSoundOn(!soundOn)}
-        highContrast={highContrast}
-        onToggleContrast={toggleContrast}
+        themeMode={themeMode}
+        onCycleTheme={cycleTheme}
       />
 
       {/* bounds container for draggable windows */}
@@ -852,7 +882,7 @@ export default function PolyglotPortfolio() {
         </AnimatePresence>
       </main>
 
-      {booted && <Dock items={dockItems} windows={windows} onToggle={toggleFromDock} onOpenMenu={openCore} hr={hr} scale={uiScale} shortcuts={singleKeys} />}
+      {booted && !(isMobile && keyboardOpen) && <Dock items={dockItems} windows={windows} onToggle={toggleFromDock} onOpenMenu={openCore} hr={hr} scale={uiScale} shortcuts={singleKeys} />}
 
       <AnimatePresence>
         {coreOpen && (
@@ -868,11 +898,11 @@ export default function PolyglotPortfolio() {
                 windows={windows}
                 progress={progress}
                 soundOn={soundOn}
-                highContrast={highContrast}
+                themeMode={themeMode}
                 onPalette={() => setPaletteOpen(true)}
                 onBadges={() => openWindow("badges")}
                 onToggleSound={() => setSoundOn(!soundOn)}
-                onToggleContrast={toggleContrast}
+                onCycleTheme={cycleTheme}
                 onGuide={() => setGuideOpen(true)}
                 onPick={(id) => { setCoreOpen(false); openWindow(id); }}
               />
@@ -946,6 +976,7 @@ export default function PolyglotPortfolio() {
             exit={{ opacity: 0, x: 100 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
             role="status"
+            data-toast={isWarm ? "warm" : "info"}
             aria-label={t("Notificación guía", "Guide notification")}
             className="fixed top-[56px] sm:top-14 inset-x-2 sm:inset-x-auto sm:right-4 z-[999] sm:w-[415px] short:w-[340px] max-h-[calc(100dvh-145px)] overflow-y-auto rounded-xl border p-3.5 sm:p-4 short:p-3 pointer-events-auto flex flex-col gap-2.5 shadow-2xl select-none"
             style={{
@@ -979,6 +1010,7 @@ export default function PolyglotPortfolio() {
               </div>
               <button
                 type="button"
+                data-toast-close=""
                 onClick={() => setActiveToast(null)}
                 className="shrink-0 inline-flex items-center gap-1 min-h-[32px] sm:min-h-[28px] px-2.5 py-1 rounded-lg border border-white/25 bg-white/[0.10] text-[11px] font-medium text-white hover:bg-red-500/25 hover:border-red-400/60 hover:text-red-100 active:scale-95 transition-colors focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
                 aria-label={t("Cerrar notificación", "Close notification")}

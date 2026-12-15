@@ -318,18 +318,17 @@ export function HRSummaryContent({ onOpen }) {
           bar); in an engine that doesn't, only the bar's own bottom padding would go out of view. Narrow windows keep
           it to one row: LinkedIn and CV become 42px icon buttons; from 580px of width all three show their text. */}
       <div
-        className="sticky -bottom-4 sm:-bottom-5 z-10 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 px-4 sm:px-5 pt-3 pb-4 sm:pb-5 border-t border-white/10 flex gap-2.5 @min-[580px]:flex-wrap"
-        style={{ background: "linear-gradient(to bottom, rgba(13,17,23,0.9), rgba(13,17,23,0.98) 12px)" }}
+        className="sticky -bottom-4 sm:-bottom-5 z-10 -mx-4 sm:-mx-5 -mb-4 sm:-mb-5 px-4 sm:px-5 pt-3 pb-4 sm:pb-5 border-t border-white/10 bg-[#0d1117]/95 flex gap-2 @min-[580px]:flex-wrap"
       >
         <button
           onClick={() => onOpen("contact")}
-          className="flex-1 min-w-0 @min-[580px]:min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg py-2.5 text-[12.5px] font-medium hover:brightness-110 active:scale-[0.98] transition-all focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
+          className="flex-1 min-w-0 @min-[580px]:min-w-[180px] inline-flex items-center justify-center gap-2 rounded-lg px-2.5 py-2.5 text-[12px] sm:text-[12.5px] font-medium hover:brightness-110 active:scale-[0.98] transition-all focus-visible:ring-2 focus-visible:ring-white/60 focus:outline-hidden"
           style={{ background: `linear-gradient(90deg, ${HR_ACCENT}, ${LANG.java.c1})`, color: "#05070b" }}
         >
           <Calendar size={14} className="shrink-0" />
           {/* under 360px of width the full label wrapped to two lines: a shorter one keeps the bar at one row */}
-          <span className="whitespace-nowrap @max-[359px]:hidden">{t("Coordinar una entrevista", "Schedule an interview")}</span>
-          <span className="whitespace-nowrap hidden @max-[359px]:inline">{t("Coordinar entrevista", "Schedule interview")}</span>
+          <span className="truncate @max-[359px]:hidden">{t("Coordinar una entrevista", "Schedule an interview")}</span>
+          <span className="truncate hidden @max-[359px]:inline">{t("Coordinar entrevista", "Schedule interview")}</span>
         </button>
         <a
           href={SOCIAL_LINKS.linkedin}

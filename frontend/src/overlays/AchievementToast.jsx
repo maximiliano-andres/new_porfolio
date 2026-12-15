@@ -22,6 +22,7 @@ export function AchievementToast({ id, onDone }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -10 }}
       // announced through the shell's persistent live region (a region mounted with its text is often skipped)
+      data-toast="achievement"
       className="w-full max-w-[340px] flex items-center gap-3 rounded-xl border px-3.5 py-2.5 shadow-2xl"
       style={{ background: "rgba(10,14,20,0.96)", borderColor: `${HR_ACCENT}66`, boxShadow: `0 10px 30px -10px rgba(0,0,0,0.6), 0 0 24px ${HR_ACCENT}22` }}
     >

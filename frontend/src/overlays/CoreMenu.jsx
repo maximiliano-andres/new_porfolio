@@ -1,7 +1,7 @@
 /* CORE control hub: radial menu on desktop, ergonomic labeled Bottom Sheet on mobile. */
 import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
-import { Contrast, HelpCircle, Hexagon, Search, Trophy, Volume2, VolumeX, X } from "lucide-react";
+import { Contrast, HelpCircle, Hexagon, Moon, Search, Sun, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { isTopTrap, useFocusTrap } from "../lib/useFocusTrap.js";
 import { CORE, HR_ACCENT } from "../styles/theme.js";
 import { useT } from "../app/context.js";
@@ -81,8 +81,8 @@ function coreLayout(n, area, topReserve) {
 
 export function CoreMenu({
   open, onClose, origin, area, items, onPick,
-  isMobile = false, windows = {}, progress = 0, soundOn = false, highContrast = false,
-  onPalette, onBadges, onToggleSound, onToggleContrast, onGuide,
+  isMobile = false, windows = {}, progress = 0, soundOn = false, themeMode = "dark",
+  onPalette, onBadges, onToggleSound, onCycleTheme, onGuide,
 }) {
   const t = useT();
   const [hover, setHover] = useState(null);
@@ -167,13 +167,24 @@ export function CoreMenu({
                 <span className="text-[11.5px] font-medium">{soundOn ? t("Sonido: Sí", "Sound: On") : t("Sonido: No", "Sound: Off")}</span>
               </button>
               <button
-                onClick={() => onToggleContrast?.()}
-                aria-pressed={highContrast}
+                onClick={() => onCycleTheme?.()}
                 className="min-h-[48px] rounded-xl border border-white/15 bg-white/[0.04] px-2.5 py-2 flex items-center justify-center gap-2 text-white/85 active:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 focus:outline-hidden"
-                style={highContrast ? { borderColor: `${HR_ACCENT}aa`, background: `${HR_ACCENT}1f` } : undefined}
+                style={themeMode !== "dark" ? { borderColor: `${HR_ACCENT}aa`, background: `${HR_ACCENT}1f` } : undefined}
               >
-                <Contrast size={16} style={{ color: highContrast ? HR_ACCENT : CORE }} />
-                <span className="text-[11.5px] font-medium">{highContrast ? t("Contraste: Alto", "Contrast: High") : t("Alto contraste", "High contrast")}</span>
+                {themeMode === "light" ? (
+                  <Sun size={16} style={{ color: "#d97706" }} />
+                ) : themeMode === "high" ? (
+                  <Contrast size={16} style={{ color: HR_ACCENT }} />
+                ) : (
+                  <Moon size={16} style={{ color: CORE }} />
+                )}
+                <span className="text-[11.5px] font-medium">
+                  {themeMode === "light"
+                    ? t("Tema: Claro", "Theme: Light")
+                    : themeMode === "high"
+                      ? t("Contraste: Alto", "Contrast: High")
+                      : t("Tema: Oscuro", "Theme: Dark")}
+                </span>
               </button>
             </div>
 
